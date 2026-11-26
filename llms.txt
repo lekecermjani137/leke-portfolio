@@ -1,0 +1,27 @@
+# Leke Cermjani, Web Developer in Kosovo
+
+> Leke Cermjani is a web developer based in Pristina, Kosovo. He builds custom WordPress themes from Figma and Adobe XD designs, makes them editable with Advanced Custom Fields (ACF), and develops WooCommerce stores and AI-powered site features. 5+ years of experience and 200+ completed projects.
+
+## Profile
+- Location: Pristina, Kosovo (works with clients in Kosovo and remotely with teams abroad)
+- Current role: Web Developer at Hennessey Digital (remote, USA), Mar 2022 to present
+- Previous: Frakton, Pristina (Sep 2021 to Apr 2022); BBROS, Pristina (Jun 2020 to Sep 2021)
+- Education: Bachelor in Computer Science and Engineering, University of Business and Technology
+
+## Services
+- Custom WordPress theme development (HTML, SCSS, JavaScript, PHP)
+- Dynamic content with Advanced Custom Fields and custom post types
+- WooCommerce development
+- Figma and Adobe XD to WordPress
+- Speed (Core Web Vitals) and technical SEO
+- AI-powered features using OpenAI and other AI APIs
+
+## Links
+- [Portfolio and full profile](https://leke.dev/)
+- [Selected work](https://leke.dev/#work)
+- [FAQ](https://leke.dev/#faq)
+- [LinkedIn](https://www.linkedin.com/in/lekecermjani)
+
+## Contact
+- Email: lekecermjani@gmail.com
+- Phone: +383 45 665 669
