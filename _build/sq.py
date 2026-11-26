@@ -29,12 +29,12 @@ FAQ=[
 ("A punoni me klientë jashtë Kosovës?","Po. Pjesa më e madhe e punës sime aktuale është për ekipe në SHBA, plotësisht në distancë, me Git, Jira dhe sprinte Agile."),
 ("Sa kushton një faqe WordPress me porosi?","Varet nga numri i shablloneve të faqeve, nëse ju duhet WooCommerce, funksionalitete të veçanta apo veçori me AI, dhe nëse keni dizajn të gatshëm. Më dërgoni skedarin Figma ose Adobe XD, ose një përshkrim të shkurtër, dhe do t’ju kthej një ofertë fikse me afat kohor."),
 ("Sa kohë duhet për ndërtimin e një faqeje WordPress?","Varet nga vëllimi: një faqe e vogël prezantuese nga një dizajn i gatshëm përfundon shumë më shpejt se një faqe me shumë shabllone ose një dyqan i plotë WooCommerce. Çdo ofertë përfshin një plan të qartë me faza për ndërtimin, rishikimin dhe lansimin."),
-("Pse një temë WordPress me porosi në vend të një page builder-i?","Një temë e koduar me dorë ngarkon vetëm kodin që i duhet faqes suaj, gjë që zakonisht do të thotë faqe më të shpejta dhe Core Web Vitals më të mira. Me ACF flexible content, ekipi juaj ka sërish një editor të lehtë, pa kodin shtesë që shtojnë page builder-at. Punoj edhe me Elementor kur klienti e preferon."),
+("Pse një temë WordPress me porosi në vend të një page builder-i?","Një temë e ndërtuar nga fillimi deri në fund për faqen tuaj ngarkon vetëm kodin që i duhet faqes suaj, gjë që zakonisht do të thotë faqe më të shpejta dhe Core Web Vitals më të mira. Me ACF flexible content, ekipi juaj ka sërish një editor të lehtë, pa kodin shtesë që shtojnë page builder-at. Punoj edhe me Elementor kur klienti e preferon."),
 ("A mund ta përditësoj vetë faqen pas lansimit?","Po. Ndërtoj seksione të editueshme me Advanced Custom Fields, custom post types dhe opsione të temës, që ekipi juaj të shtojë faqe, të ndërrojë foto dhe të përditësojë tekste pa prekur kodin."),
 ("A mund ta përmirësoni shpejtësinë dhe SEO-në e faqes ekzistuese?","Po. Analizoj dhe rregulloj problemet e Core Web Vitals dhe PageSpeed, pastroj kodin e temës, shtoj schema markup dhe sigurohem që HTML-ja të jetë semantike dhe e lexueshme nga motorët e kërkimit. Mund të mirëmbaj dhe zgjeroj edhe një faqe WordPress ekzistuese."),
 ]
 STEPS=[("Brief dhe dizajn","Më dërgoni një dizajn Figma ose Adobe XD, ose një përshkrim. E shqyrtoj, bëj pyetje dhe ju dërgoj ofertë fikse me afat kohor."),
-("Ndërtimi i temës","Kodoj me dorë një temë WordPress me porosi në HTML, SCSS, JavaScript dhe PHP, të përshtatur me dizajnin në çdo madhësi ekrani."),
+("Ndërtimi i temës","Ndërtoj temën WordPress nga fillimi deri në fund në HTML, SCSS, JavaScript dhe PHP, të përshtatur me dizajnin në çdo madhësi ekrani."),
 ("Përmbajtje e editueshme","Konfiguroj fusha ACF, blloqe flexible content dhe custom post types që ekipi juaj të menaxhojë çdo seksion."),
 ("Shpejtësia dhe SEO","Faqet optimizohen për Core Web Vitals, me schema markup dhe HTML të pastër e semantik."),
 ("Testimi dhe lansimi","Testoj në shfletues dhe pajisje të ndryshme, e lansoj faqen dhe ju tregoj si ta editoni.")]
@@ -70,7 +70,7 @@ pairs=[
 ('Currently at Hennessey Digital','Aktualisht në Hennessey Digital'),
 ('<span class="tag">About</span>','<span class="tag">Rreth meje</span>'),
 ('A web developer in Kosovo, faithful to the design.','Web developer në Kosovë, besnik ndaj dizajnit.'),
-('I build custom WordPress themes by hand in HTML, CSS, JavaScript and PHP, and make them fully editable with Advanced Custom Fields.','Ndërtoj me dorë tema WordPress me porosi në HTML, CSS, JavaScript dhe PHP, dhe i bëj plotësisht të editueshme me Advanced Custom Fields.'),
+('I build custom WordPress themes by hand in HTML, CSS, JavaScript and PHP, and make them fully editable with Advanced Custom Fields.','Ndërtoj tema WordPress nga fillimi deri në fund në HTML, CSS, JavaScript dhe PHP, dhe i bëj plotësisht të editueshme me Advanced Custom Fields.'),
 ]
 for a,b in pairs: R(a,b)
 h=re.sub(r'<p style="margin-top:28px">Every build.*?</p>','<p style="margin-top:28px">Çdo projekt nis nga një dizajn Figma ose Adobe XD dhe përfundon si temë që klientët e përditësojnë vetë, me custom post types, fusha fleksibile ACF dhe WooCommerce kur nevojitet dyqan. AI e përdor gjatë gjithë punës, nga shkrimi dhe debug-imi i kodit deri te ndërtimi i veçorive me AI në faqet e klientëve.</p>',h,1,flags=re.S)
@@ -84,7 +84,7 @@ pairs=[
 ('<dt>Specialty</dt><dd>Custom themes &amp; ACF</dd>','<dt>Specialiteti</dt><dd>Tema me porosi &amp; ACF</dd>'),
 ('<span class="tag">Services</span>','<span class="tag">Shërbimet</span>'),
 ('What I can build for you.','Çfarë mund të ndërtoj për ju.'),
-('<h3>Custom WordPress theme development</h3><p>Themes coded by hand in HTML, CSS, SCSS, JavaScript and PHP, with no page-builder bloat unless you want it.</p>','<h3>Zhvillim i temave WordPress me porosi</h3><p>Tema të koduara me dorë në HTML, CSS, SCSS, JavaScript dhe PHP, pa kodin e tepërt të page builder-ave, përveç nëse e dëshironi.</p>'),
+('<h3>Custom WordPress theme development</h3><p>Themes coded by hand in HTML, CSS, SCSS, JavaScript and PHP, with no page-builder bloat unless you want it.</p>','<h3>Zhvillim i temave WordPress me porosi</h3><p>Tema të ndërtuara nga fillimi deri në fund në HTML, CSS, SCSS, JavaScript dhe PHP, pa kodin e tepërt të page builder-ave, përveç nëse e dëshironi.</p>'),
 ('<h3>Dynamic content with ACF</h3><p>Advanced Custom Fields, flexible content blocks and custom post types so your team can build and update pages without a developer.</p>','<h3>Përmbajtje dinamike me ACF</h3><p>Advanced Custom Fields, blloqe flexible content dhe custom post types që ekipi juaj të ndërtojë dhe përditësojë faqe pa developer.</p>'),
 ('<h3>WooCommerce development</h3><p>Online stores built from scratch, with custom product pages, cart and checkout styling that matches your brand.</p>','<h3>Zhvillim WooCommerce</h3><p>Dyqane online të ndërtuara nga zeroja, me faqe produktesh, shportë dhe checkout në stilin e brendit tuaj.</p>'),
 ('<h3>Figma &amp; Adobe XD to WordPress</h3><p>Pixel-perfect, responsive conversion of your designs, tested across modern browsers and screen sizes.</p>','<h3>Nga Figma &amp; Adobe XD në WordPress</h3><p>Konvertim preciz dhe responsiv i dizajneve tuaja, i testuar në shfletues modernë dhe madhësi të ndryshme ekranesh.</p>'),
