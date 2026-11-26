@@ -2,8 +2,8 @@
 User-agent: *
 Allow: /
 
-# Allow search indexing and AI answer engines to read and cite this site.
-# ai-train is intentionally left unset; change to yes or no if you want to declare it.
-Content-Signal: search=yes, ai-input=yes
+# Content signals (search=yes, ai-input=yes) are kept as a comment because
+# standard robots.txt parsers, including Lighthouse, flag the directive as unknown.
+# Content-Signal: search=yes, ai-input=yes
 
 Sitemap: https://leke.dev/sitemap.xml

@@ -276,7 +276,7 @@ section{position:relative}
 .sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:clamp(48px,6vw,80px);align-items:baseline}
 .sec-head .tag{font-size:14px;color:var(--gold);display:flex;gap:12px;align-items:center}
 .sec-head .tag::before{content:"";width:24px;height:1px;background:currentColor}
-.light .sec-head .tag{color:#8a6f25}
+.light .sec-head .tag{color:#735a1b}
 .sec-head h2{font-size:clamp(36px,5vw,68px);letter-spacing:-.015em;max-width:16ch}
 
 .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -351,11 +351,11 @@ section{position:relative}
 .projects a:hover .name,.projects a:focus-visible .name{transform:translateX(18px);color:var(--noir)}
 .projects a:hover .meta,.projects a:hover .url,.projects a:focus-visible .meta,.projects a:focus-visible .url{color:var(--noir)}
 .projects a:hover .url svg{transform:rotate(45deg)}
-.note{margin:28px 0 0 232px;font-size:14px;color:rgba(248,245,239,.5)}
+.note{margin:28px 0 0 232px;font-size:14px;color:rgba(248,245,239,.68)}
 
 /* ---------- education ---------- */
 .edu{background:#FFFFFF;color:var(--noir)}
-.edu .sec-head .tag{color:#8a6f25}
+.edu .sec-head .tag{color:#735a1b}
 .edu-card{margin-left:232px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
 .edu-card h3{font-size:clamp(28px,3.6vw,46px);max-width:18ch}
 .edu-card p{margin:14px 0 0;color:#3b3b3b}
@@ -413,14 +413,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .hero h1 .kw{display:block;margin-top:18px;font-family:var(--sans);font-size:clamp(18px,1.8vw,22px);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fade .9s .6s forwards}
 .steps{list-style:none;margin:0 0 0 232px;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(24px,3vw,40px)}
 .steps li{counter-increment:s;border-top:1px solid rgba(17,17,17,.18);padding-top:22px}
-.steps li::before{content:"0" counter(s);font-family:var(--serif);font-style:italic;font-size:22px;color:#8a6f25;display:block;margin-bottom:10px}
+.steps li::before{content:"0" counter(s);font-family:var(--serif);font-style:italic;font-size:22px;color:#735a1b;display:block;margin-bottom:10px}
 .steps h3{font-size:clamp(20px,1.8vw,24px)}
 .steps p{margin:8px 0 0;color:#3b3b3b;font-size:16px}
 .faq-list{margin:0 0 0 232px;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);border-top:1px solid rgba(232,214,179,.18)}
 .faq-list div{padding:30px 0 32px;border-bottom:1px solid rgba(232,214,179,.18)}
 .faq-list h3{font-size:clamp(20px,2vw,26px)}
 .faq-list p{margin:10px 0 0;color:rgba(248,245,239,.74);max-width:36em}
-footer nav a{color:inherit;text-decoration:none;margin-left:18px}
+footer nav a{color:inherit;text-decoration:none;margin-left:18px;display:inline-block;padding:8px 0}
 footer nav a:hover{color:var(--gold)}
 @media (max-width:960px){.steps,.faq-list{margin-left:0}.faq-list{grid-template-columns:1fr}}
 
@@ -431,7 +431,7 @@ footer nav a:hover{color:var(--gold)}
 <a class="skip" href="#main">Kalo te përmbajtja</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#main" class="mono" aria-label="Leke Cermjani, kthehu lart"><span>LC</span></a>
+    <a href="#main" class="mono" aria-label="LC, Leke Cermjani, kthehu lart"><span>LC</span></a>
     <nav aria-label="Main">
       <ul id="menu">
         <li><a href="#about">Rreth meje</a></li>

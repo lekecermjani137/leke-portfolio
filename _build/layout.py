@@ -38,7 +38,7 @@ EXTRA_CSS = r"""
 .prose pre code{background:none;padding:0;color:inherit}
 .layout{display:grid;grid-template-columns:200px 1fr;gap:32px}
 .toc{font-size:14px;position:sticky;top:110px;align-self:start}
-.toc b{display:block;color:#8a6f25;font-weight:400;margin-bottom:10px}
+.toc b{display:block;color:#735a1b;font-weight:400;margin-bottom:10px}
 .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .toc a{color:#555;text-decoration:none}.toc a:hover{color:var(--noir)}
 .author{display:flex;gap:18px;align-items:center;margin-top:3em;padding-top:2em;border-top:1px solid rgba(17,17,17,.14)}
@@ -57,7 +57,7 @@ EXTRA_CSS = r"""
 .cta-band .contact-row{margin-top:40px}
 .lang a{border:1px solid rgba(201,168,76,.5);border-radius:999px;padding:3px 10px !important;font-size:13px !important}
 .lang a::after{display:none}
-footer nav a{color:inherit;text-decoration:none;margin-left:18px}
+footer nav a{color:inherit;text-decoration:none;margin-left:18px;display:inline-block;padding:8px 0}
 footer nav a:hover{color:var(--gold)}
 @media (max-width:960px){.layout{grid-template-columns:1fr}.toc{position:static;display:none}}
 """
@@ -168,7 +168,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="/" class="mono" aria-label="Leke Cermjani, home"><span>LC</span></a>
+    <a href="/" class="mono" aria-label="LC, Leke Cermjani, home"><span>LC</span></a>
     <nav aria-label="Main">
       <ul id="menu">
 {nav}

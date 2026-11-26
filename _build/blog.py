@@ -35,7 +35,7 @@ inner=f'''<p class="answer">A custom WordPress theme is coded for one site and l
 <p>A <strong>page builder</strong> is a plugin that adds a visual, drag-and-drop editor to WordPress. Elementor is the best-known example. Editors can create new layouts without code, using the builder's widgets.</p>
 <h2 id="comparison">Side-by-side comparison</h2>
 <table>
-<thead><tr><th></th><th>Custom theme + ACF</th><th>Page builder</th></tr></thead>
+<thead><tr><th scope="col">Aspect</th><th scope="col">Custom theme + ACF</th><th scope="col">Page builder</th></tr></thead>
 <tbody>
 <tr><td>Code loaded per page</td><td>Only what the design needs</td><td>Builder framework plus widget code</td></tr>
 <tr><td>Editing</td><td>Structured fields and blocks, hard to break the design</td><td>Full visual freedom, easier to drift off-brand</td></tr>
