@@ -1,0 +1,28 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from layout import *
+import services, blog
+build_assets()
+urls=[]
+for pg in services.pages + blog.posts_all:
+    write(pg["path"], page(**pg)); urls.append(pg["path"])
+print("\n".join(urls))
+
+# ---- sitemap ----
+entries=[("/",[("en","/"),("sq","/sq/"),("x-default","/")]),("/sq/",[("en","/"),("sq","/sq/"),("x-default","/")])]+[(u,None) for u in urls]
+xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+for u,alts in entries:
+    xml.append('  <url>'); xml.append(f'    <loc>{SITE}{u}</loc>'); xml.append(f'    <lastmod>{TODAY}</lastmod>')
+    for hl,au in (alts or []): xml.append(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{SITE}{au}"/>')
+    if u=="/": xml.append(f'    <image:image><image:loc>{SITE}/images/leke-cermjani-web-developer-kosovo.jpg</image:loc></image:image>')
+    xml.append('  </url>')
+xml.append('</urlset>')
+open(os.path.join(ROOT,"sitemap.xml"),"w").write("\n".join(xml)+"\n")
+
+# ---- llms.txt ----
+llms=open(os.path.join(ROOT,"llms.txt"),encoding="utf-8").read()
+if "## Pages" not in llms:
+    pages_md="\n".join(f"- [{pg['title']}]({SITE}{pg['path']}): {pg['desc']}" for pg in services.pages+blog.posts_all)
+    llms=llms.replace("## Contact", f"## Pages\n- [Albanian version / Shqip]({SITE}/sq/)\n{pages_md}\n\n## Contact")
+    open(os.path.join(ROOT,"llms.txt"),"w",encoding="utf-8").write(llms)
+print("sitemap + llms done")

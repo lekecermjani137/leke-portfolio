@@ -22,6 +22,18 @@
 - [FAQ](https://leke.dev/#faq)
 - [LinkedIn](https://www.linkedin.com/in/lekecermjani)
 
+## Pages
+- [Albanian version / Shqip](https://leke.dev/sq/)
+- [WordPress Developer in Kosovo | Leke Cermjani, Pristina](https://leke.dev/wordpress-developer-kosovo/): Hire a WordPress web developer in Kosovo. Leke Cermjani builds custom themes, ACF and WooCommerce sites from Pristina for local and remote clients.
+- [Custom WordPress Theme Development | Leke Cermjani](https://leke.dev/services/custom-wordpress-theme-development/): Hand-coded custom WordPress themes built from your Figma or Adobe XD design and made editable with ACF. Fast, clean code from a web developer in Kosovo.
+- [WooCommerce Development | Leke Cermjani, Kosovo](https://leke.dev/services/woocommerce-development/): Custom WooCommerce stores with branded product, cart and checkout pages, built on hand-coded WordPress themes by Leke Cermjani, web developer in Kosovo.
+- [Figma to WordPress Development | Leke Cermjani](https://leke.dev/services/figma-to-wordpress/): Turn your Figma or Adobe XD design into a responsive, pixel-accurate WordPress site, editable with ACF. Built by Leke Cermjani, web developer in Kosovo.
+- [WordPress Development Services | Leke Cermjani, Kosovo](https://leke.dev/services/): WordPress development services from Leke Cermjani, web developer in Kosovo: custom themes, WooCommerce, Figma to WordPress, ACF, speed and AI features.
+- [Custom WordPress Theme vs Page Builder: Which to Choose?](https://leke.dev/blog/custom-wordpress-theme-vs-page-builder/): Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.
+- [ACF Flexible Content: A Practical Guide for WordPress](https://leke.dev/blog/acf-flexible-content-guide/): What ACF flexible content is, how to plan layouts, build the field group and render sections in a WordPress theme, with code and editor tips.
+- [How to Hire a Web Developer in Kosovo (Checklist)](https://leke.dev/blog/how-to-hire-a-web-developer-in-kosovo/): A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.
+- [WordPress Development Blog | Leke Cermjani](https://leke.dev/blog/): Practical articles on WordPress development, ACF, WooCommerce and hiring a web developer in Kosovo, by Leke Cermjani.
+
 ## Contact
 - Email: lekecermjani@gmail.com
 - Phone: +383 45 665 669
