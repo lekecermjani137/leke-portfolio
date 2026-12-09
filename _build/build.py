@@ -9,10 +9,18 @@ for pg in services.pages + blog.posts_all:
 print("\n".join(urls))
 
 # ---- sitemap ----
+# lastmod = date of the last commit that touched the page, or today if it has uncommitted changes
+import subprocess, datetime
+def lastmod(u):
+    f = os.path.join(ROOT, u.lstrip("/"), "index.html")
+    run = lambda *a: subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True).stdout.strip()
+    if run("status", "--porcelain", "--", f) or not run("log", "-1", "--format=%cs", "--", f):
+        return datetime.date.today().isoformat()
+    return run("log", "-1", "--format=%cs", "--", f)
 entries=[("/",[("en","/"),("sq","/sq/"),("x-default","/")]),("/sq/",[("en","/"),("sq","/sq/"),("x-default","/")])]+[(u,None) for u in urls]
 xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for u,alts in entries:
-    xml.append('  <url>'); xml.append(f'    <loc>{SITE}{u}</loc>'); xml.append(f'    <lastmod>{TODAY}</lastmod>')
+    xml.append('  <url>'); xml.append(f'    <loc>{SITE}{u}</loc>'); xml.append(f'    <lastmod>{lastmod(u)}</lastmod>')
     for hl,au in (alts or []): xml.append(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{SITE}{au}"/>')
     if u=="/": xml.append(f'    <image:image><image:loc>{SITE}/images/leke-cermjani-web-developer-kosovo.jpg</image:loc></image:image>')
     xml.append('  </url>')

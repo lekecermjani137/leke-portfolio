@@ -24,7 +24,7 @@
 
 ## Pages
 - [Albanian version / Shqip](https://leke.dev/sq/)
-- [WordPress Developer in Kosovo | Leke Cermjani, Pristina](https://leke.dev/wordpress-developer-kosovo/): Hire a WordPress web developer in Kosovo. Leke Cermjani builds custom themes, ACF and WooCommerce sites from Pristina for local and remote clients.
+- [WordPress Developer in Kosovo | Leke Cermjani, Prishtina](https://leke.dev/wordpress-developer-kosovo/): Hire a WordPress developer in Kosovo. Leke Cermjani builds custom WordPress themes, ACF and WooCommerce sites from Prishtina for local and remote clients.
 - [Custom WordPress Theme Development | Leke Cermjani](https://leke.dev/services/custom-wordpress-theme-development/): Hand-coded custom WordPress themes built from your Figma or Adobe XD design and made editable with ACF. Fast, clean code from a web developer in Kosovo.
 - [WooCommerce Development | Leke Cermjani, Kosovo](https://leke.dev/services/woocommerce-development/): Custom WooCommerce stores with branded product, cart and checkout pages, built on hand-coded WordPress themes by Leke Cermjani, web developer in Kosovo.
 - [Figma to WordPress Development | Leke Cermjani](https://leke.dev/services/figma-to-wordpress/): Turn your Figma or Adobe XD design into a responsive, pixel-accurate WordPress site, editable with ACF. Built by Leke Cermjani, web developer in Kosovo.

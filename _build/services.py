@@ -4,7 +4,7 @@ def service_ld(path, name, desc, stype):
     url = SITE + path
     return [
       {"@type":"WebPage","@id":url+"#webpage","url":url,"name":name,"description":desc,"inLanguage":"en",
-       "isPartOf":{"@id":SITE+"/#website"},"about":{"@id":url+"#service"},"dateModified":TODAY},
+       "isPartOf":{"@id":SITE+"/#website"},"about":{"@id":url+"#service"},"dateModified":MODIFIED},
       {"@type":"Service","@id":url+"#service","name":name,"serviceType":stype,"description":desc,
        "provider":{"@id":PERSON},"url":url,
        "areaServed":[{"@type":"Country","name":"Kosovo"},{"@type":"Place","name":"Worldwide (remote)"}]},
@@ -50,7 +50,7 @@ faq=[
 ("How do I hire a WordPress developer in Kosovo?",
  "Send a short brief or your design file by email. I reply with questions, then a fixed quote and timeline. Work starts once the scope is agreed, and you get progress updates at each milestone."),
 ("Do you work with businesses in Pristina and the rest of Kosovo?",
- "Yes. I'm based in Pristina and work with businesses anywhere in Kosovo. Most projects run fully online, and we can meet in person in Pristina when that helps."),
+ "Yes. I'm based in Prishtina (Pristina) and work with businesses anywhere in Kosovo. Most projects run fully online, and we can meet in person in Prishtina when that helps."),
 ("Can you work with agencies outside Kosovo?",
  "Yes. Since 2022 I've worked remotely with US teams at Hennessey Digital, using Git, Jira and Agile sprints. Kosovo uses Central European Time, which overlaps with UK, EU and US East Coast working hours."),
 ("What do I need before we start?",
@@ -58,7 +58,8 @@ faq=[
 ("Will I own the website and code?",
  "Yes. The theme is built for your project and handed over with the site. You keep full access to WordPress, hosting and the code."),
 ]
-body = section(f'''<p class="answer">I'm Leke Cermjani, a WordPress web developer in Kosovo based in Pristina. I build custom WordPress themes from Figma and Adobe XD designs, make them editable with Advanced Custom Fields, and develop WooCommerce stores for businesses in Kosovo and teams abroad.</p>
+body = section(f'''<p class="answer">I'm Leke Cermjani, a WordPress developer in Kosovo based in Prishtina (Pristina). I build custom WordPress themes from Figma and Adobe XD designs, make them editable with Advanced Custom Fields, and develop WooCommerce stores for businesses in Kosovo and teams abroad.</p>
+<p>This page covers my WordPress work. For an overview of everything I build as a <a href="/">web developer in Prishtina</a>, including PHP, JavaScript and API integrations, see the home page.</p>
 <h2 id="what-i-build">What I build</h2>
 <p>Every project is a hand-coded WordPress theme, not a reskinned template. That keeps pages fast and gives your team an editor built around your content.</p>
 <ul>
@@ -91,10 +92,10 @@ body = section(f'''<p class="answer">I'm Leke Cermjani, a WordPress web develope
 </ol>
 <h2 id="faq">Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
-pages.append(dict(path=p, title="WordPress Developer in Kosovo | Leke Cermjani, Pristina",
-  desc="Hire a WordPress web developer in Kosovo. Leke Cermjani builds custom themes, ACF and WooCommerce sites from Pristina for local and remote clients.",
-  eyebrow="Web developer in Kosovo", h1="WordPress developer in Kosovo.",
-  lede="Custom WordPress themes, ACF and WooCommerce from Pristina, for businesses in Kosovo and teams abroad.",
+pages.append(dict(path=p, title="WordPress Developer in Kosovo | Leke Cermjani, Prishtina",
+  desc="Hire a WordPress developer in Kosovo. Leke Cermjani builds custom WordPress themes, ACF and WooCommerce sites from Prishtina for local and remote clients.",
+  eyebrow="WordPress developer, Prishtina", h1="WordPress developer in Kosovo.",
+  lede="Custom WordPress themes, ACF and WooCommerce from Prishtina, for businesses in Kosovo and teams abroad.",
   body=body, crumbs=[("/","Home"),(p,"WordPress developer in Kosovo")],
   ld_nodes=service_ld(p,"WordPress Developer in Kosovo","WordPress web development in Kosovo: custom themes, ACF and WooCommerce sites built in Pristina.","WordPress development")+[faq_ld(SITE+p,faq)],
   ))
@@ -110,6 +111,10 @@ faq=[
  "Yes. I use ACF flexible content so your team can add, reorder and edit sections such as heroes, text blocks, galleries and calls to action from the WordPress editor."),
 ("Do you build Gutenberg blocks?",
  "Yes. I work with Gutenberg and can build editable sections as ACF blocks when you prefer the block editor."),
+("How long does a custom theme take?",
+ "It depends on how many unique templates the design has and which integrations the site needs. After reviewing your design, I send a fixed timeline together with the quote."),
+("How much does a custom WordPress theme cost?",
+ "Each project gets a fixed quote based on the number of templates, the content model and any integrations. Send your design or a brief and I'll reply with a price before any work starts."),
 ]
 body = section(f'''<p class="answer">Custom WordPress theme development means coding a theme specifically for your site, from your own design, instead of adapting a pre-built template. I hand-code themes in HTML, SCSS, JavaScript and PHP and make every section editable with Advanced Custom Fields.</p>
 <h2>What's included</h2>
@@ -126,6 +131,30 @@ body = section(f'''<p class="answer">Custom WordPress theme development means co
 <p>It also gives your editors a simpler admin: fields are labelled for your content, so the person updating the site sees "Hero heading" and "Team member photo" instead of generic widget settings.</p>
 <h2>Tools I use</h2>
 <p>WordPress, PHP, ACF Pro, Gutenberg, SCSS, JavaScript, jQuery where needed, Tailwind CSS or Bootstrap when a project calls for them, Git, Gulp and Webpack for builds, and Docker for local environments.</p>
+<h2>Who a custom theme is for</h2>
+<ul>
+<li>Businesses with a finished brand and design that a template can't reproduce faithfully.</li>
+<li>Marketing teams that publish often and need a simple, labelled editor rather than a page builder.</li>
+<li>Agencies that need a developer to turn their designs into themes their clients can maintain.</li>
+<li>Sites where speed and Core Web Vitals directly affect leads or sales.</li>
+</ul>
+<h2>Example project</h2>
+<p><a href="https://anthonyellislaw.com" target="_blank" rel="noopener">Anthony Ellis Law</a>: a custom WordPress theme built from a Figma design, with ACF templates for each page type and schema markup.</p>
+<h2>Integrations and custom features</h2>
+<p>A custom theme can do more than display content. I connect WordPress to third-party services through the REST API, custom endpoints and AJAX, including OpenAI-powered features, CRM and form integrations, and custom post type data that feeds filters and listings.</p>
+<h2>How a theme project runs</h2>
+<ol>
+<li><strong>Review the design.</strong> I go through every template and component and list questions before quoting.</li>
+<li><strong>Plan the content model.</strong> We agree on post types, taxonomies and the ACF fields each section needs.</li>
+<li><strong>Build and test.</strong> I code the theme in Git, test it across browsers and devices, and check Core Web Vitals.</li>
+<li><strong>Staging review.</strong> You review the site on a staging link and request changes.</li>
+<li><strong>Launch and handover.</strong> I deploy to production and walk your team through editing.</li>
+</ol>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
+<li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
+</ul>
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
 pages.append(dict(path=p, title="Custom WordPress Theme Development | Leke Cermjani",
@@ -146,6 +175,10 @@ faq=[
  "Yes. I can redesign templates, fix layout and speed issues, and add new features to an existing store."),
 ("Which payment gateways can you set up?",
  "That depends on where your business is registered and which providers support your country. I'll help you confirm what's available and integrate the gateway you choose through its official WooCommerce plugin."),
+("Can you set up hosting and launch the store?",
+ "Yes. I handle site setup, migrations and staging-to-production deployments, so the store is tested on staging before it goes live."),
+("How much does a WooCommerce store cost?",
+ "Every store gets a fixed quote based on the number of templates, products and integrations it needs. Send your design or a list of requirements and I'll reply with a price and timeline."),
 ]
 body = section(f'''<p class="answer">I build WooCommerce stores on custom WordPress themes, with product, cart and checkout pages styled to match your brand. Store content stays editable with ACF, so you can update banners, categories and promotions without a developer.</p>
 <h2>What I can build</h2>
@@ -166,6 +199,22 @@ body = section(f'''<p class="answer">I build WooCommerce stores on custom WordPr
 <li><strong>Handover.</strong> I show your team how to add products, manage orders and edit store content.</li>
 </ol>
 <p>Learn more about the platform in the <a href="https://woocommerce.com/documentation/woocommerce/" rel="noopener" target="_blank">official WooCommerce documentation</a>.</p>
+<h2>Example project</h2>
+<p><a href="https://dentimed.ch" target="_blank" rel="noopener">Dentimed</a>: a custom WooCommerce theme with custom store functionality built around the client's catalogue.</p>
+<h2>Who it's for</h2>
+<ul>
+<li>Shops in Kosovo and abroad that want a store matching their brand rather than a stock template.</li>
+<li>Businesses already on WordPress that want to add a store without moving platforms.</li>
+<li>Existing WooCommerce stores that need redesigned templates, speed fixes or new features.</li>
+</ul>
+<h2>Store setup and operations</h2>
+<p>Beyond templates, I configure what the store needs to run day to day: payment gateways, shipping zones and rates, inventory settings, tax options and order emails. Custom product data and store features are built in PHP so they stay maintainable as the store grows.</p>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
+<li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
 pages.append(dict(path=p, title="WooCommerce Development | Leke Cermjani, Kosovo",
@@ -186,6 +235,10 @@ faq=[
  "I'll build sensible tablet and mobile layouts based on the desktop design and your brand, and flag any decisions for you to review."),
 ("Will the site look exactly like the design?",
  "That's the goal. I match spacing, typography and layout closely, then test across modern browsers and screen sizes. Where a design detail would hurt performance or accessibility, I'll suggest an alternative."),
+("Can I work with my designer during the build?",
+ "Yes. I can share a staging link early so your designer can review pages as they're built, and I'll raise questions about missing states or breakpoints as they come up."),
+("Do you build Figma designs with Elementor?",
+ "I usually hand-code the theme for speed and a cleaner editor, but I can build with Elementor when a client prefers it. I explain the trade-offs in <a href=\"/blog/custom-wordpress-theme-vs-page-builder/\">this comparison</a>."),
 ]
 body = section(f'''<p class="answer">Figma to WordPress is the process of turning a website design made in Figma into a working WordPress site. I convert Figma, Adobe XD and Photoshop designs into responsive, pixel-accurate custom themes, with every section editable in WordPress.</p>
 <h2>What you get</h2>
@@ -205,6 +258,27 @@ body = section(f'''<p class="answer">Figma to WordPress is the process of turnin
 <li><strong>Share export access</strong> to images and icons, or include them in the file.</li>
 <li><strong>Note interactions</strong> such as hover states, menus and sliders.</li>
 </ol>
+<h2>Example project</h2>
+<p><a href="https://anthonyellislaw.com" target="_blank" rel="noopener">Anthony Ellis Law</a>: a custom WordPress theme built from a Figma design, with ACF templates and schema markup.</p>
+<h2>Who it's for</h2>
+<ul>
+<li>Designers and agencies who need a developer to build their Figma designs in WordPress.</li>
+<li>Businesses that commissioned a design and now need it turned into an editable site.</li>
+<li>Teams moving from a template theme to a design of their own.</li>
+</ul>
+<h2>Quality checks before launch</h2>
+<ul>
+<li>Side-by-side comparison with the design at desktop, tablet and mobile widths.</li>
+<li>Testing in Chrome, Safari, Firefox and Edge on desktop and mobile.</li>
+<li>Lighthouse and Core Web Vitals checks, with images compressed and lazy-loaded.</li>
+<li>Heading structure, alt text and keyboard navigation reviewed for accessibility and SEO.</li>
+</ul>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
 pages.append(dict(path=p, title="Figma to WordPress Development | Leke Cermjani",

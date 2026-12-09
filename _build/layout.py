@@ -4,6 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://leke.dev"
 PERSON = SITE + "/#person"
 TODAY = "2026-11-26"
+MODIFIED = "2026-12-09"  # dateModified for pages edited in the Dec 2026 SEO pass
 OGI = SITE + "/images/og-leke-cermjani-web-developer-kosovo.jpg"
 
 EXTRA_CSS = r"""
@@ -131,6 +132,14 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0HBZBQ1VY0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-0HBZBQ1VY0');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
