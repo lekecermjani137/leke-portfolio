@@ -139,6 +139,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
   gtag('config', 'G-0HBZBQ1VY0');
+  document.addEventListener('click', function(e){{ var a = e.target.closest && e.target.closest('a[href]'); if(!a) return; var h = a.getAttribute('href'); if(h.indexOf('mailto:')===0) gtag('event','contact_email'); else if(h.indexOf('tel:')===0) gtag('event','contact_phone'); }});
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

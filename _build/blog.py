@@ -1,10 +1,10 @@
 from layout import *
 from services import section
 
-def article_ld(path, headline, desc, date=TODAY):
+def article_ld(path, headline, desc, date=TODAY, modified=None):
     url=SITE+path
     return [{"@type":"BlogPosting","@id":url+"#article","mainEntityOfPage":url,"url":url,"headline":headline,"description":desc,
-             "image":OGI,"datePublished":date,"dateModified":date,"inLanguage":"en",
+             "image":OGI,"datePublished":date,"dateModified":modified or date,"inLanguage":"en",
              "author":{"@id":PERSON},"publisher":{"@id":PERSON},"isPartOf":{"@id":SITE+"/blog/#blog"}}]
 
 def toc(items):
@@ -69,7 +69,69 @@ posts.append(dict(path=p,title="Custom WordPress Theme vs Page Builder: Which to
 
 # ---------- B ----------
 p="/blog/acf-flexible-content-guide/"
-inner='''<p class="answer">ACF flexible content is a field type in Advanced Custom Fields that lets editors build a page from a list of predefined layouts, such as a hero, a text block or a gallery, in any order. Developers design and code each layout once; editors then mix and reorder them without touching code.</p>
+B_REGISTER = r'''add_action( 'acf/init', function () {
+  acf_add_local_field_group( array(
+    'key'      => 'group_page_sections',
+    'title'    => 'Page sections',
+    'fields'   => array(
+      array(
+        'key'          => 'field_sections',
+        'label'        => 'Sections',
+        'name'         => 'sections',
+        'type'         => 'flexible_content',
+        'button_label' => 'Add section',
+        'layouts'      => array(
+          'layout_hero' => array(
+            'key'        => 'layout_hero',
+            'name'       => 'hero',
+            'label'      => 'Hero',
+            'display'    => 'block',
+            'sub_fields' => array(
+              array( 'key' => 'field_hero_heading', 'label' => 'Heading', 'name' => 'heading', 'type' => 'text' ),
+              array( 'key' => 'field_hero_text', 'label' => 'Text', 'name' => 'text', 'type' => 'textarea' ),
+              array( 'key' => 'field_hero_image', 'label' => 'Image', 'name' => 'image', 'type' => 'image', 'return_format' => 'id' ),
+              array( 'key' => 'field_hero_button', 'label' => 'Button', 'name' => 'button', 'type' => 'link' ),
+            ),
+          ),
+          // Add more layouts here: text_image, cards, faq, cta...
+        ),
+      ),
+    ),
+    'location' => array(
+      array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'page' ) ),
+    ),
+  ) );
+} );'''
+B_HERO = r'''<?php
+$heading = get_sub_field( 'heading' );
+$text    = get_sub_field( 'text' );
+$image   = get_sub_field( 'image' );  // Image ID
+$button  = get_sub_field( 'button' ); // Link array: url, title, target
+?>
+<section class="section-hero">
+  <h1><?php echo esc_html( $heading ); ?></h1>
+  <?php if ( $text ) : ?>
+    <p><?php echo esc_html( $text ); ?></p>
+  <?php endif; ?>
+  <?php if ( $image ) : ?>
+    <?php echo wp_get_attachment_image( $image, 'large', false, array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
+  <?php endif; ?>
+  <?php if ( $button ) : ?>
+    <a class="btn" href="<?php echo esc_url( $button['url'] ); ?>" target="<?php echo esc_attr( $button['target'] ?: '_self' ); ?>">
+      <?php echo esc_html( $button['title'] ); ?>
+    </a>
+  <?php endif; ?>
+</section>'''
+B_TITLE = r'''add_filter( 'acf/fields/flexible_content/layout_title/name=sections', function ( $title, $field, $layout, $i ) {
+  $heading = get_sub_field( 'heading' );
+  return $heading ? $title . ': ' . esc_html( $heading ) : $title;
+}, 10, 4 );'''
+faq=[("Is ACF flexible content free?","No. Flexible Content is part of ACF Pro, the paid version of Advanced Custom Fields. The free version includes basic fields but not Flexible Content or Repeater."),
+("Should I use flexible content or ACF blocks?","Use flexible content when you want a structured, form-based editor that keeps every page on-brand. Use ACF blocks when your editors prefer the Gutenberg block editor. The same section templates can often power both."),
+("What happens if I rename a layout?","Each saved row stores its layout name, so renaming a layout's name (not just its label) can make existing rows stop rendering. Change the label freely, but treat the name as permanent once content exists."),
+("Can I register flexible content fields in code?","Yes. Use acf_add_local_field_group() on the acf/init hook, as in the example above, or use ACF's Local JSON feature. Both keep your fields in version control.")]
+inner='''<aside class="answer"><strong>Need flexible content built for your site?</strong> I set up ACF-powered themes for agencies and businesses. See <a href="/services/custom-wordpress-theme-development/">custom WordPress theme development</a> or <a href="mailto:lekecermjani@gmail.com">email me your project</a>.</aside>
+<p class="answer">ACF flexible content is a field type in Advanced Custom Fields that lets editors build a page from a list of predefined layouts, such as a hero, a text block or a gallery, in any order. Developers design and code each layout once; editors then mix and reorder them without touching code.</p>
 <h2 id="what">What is ACF flexible content?</h2>
 <p><a href="https://www.advancedcustomfields.com/resources/flexible-content/" rel="noopener" target="_blank">Flexible Content</a> is an ACF Pro field. It holds a set of <strong>layouts</strong>, and each layout has its own sub-fields. On the edit screen, editors click "Add row", pick a layout and fill in its fields. The theme then renders each row with a matching template.</p>
 <h2 id="plan">Plan your layouts first</h2>
@@ -92,29 +154,46 @@ inner='''<p class="answer">ACF flexible content is a field type in Advanced Cust
   endwhile;
 endif; ?&gt;</code></pre>
 <p>Then create <code>template-parts/sections/hero.php</code>, <code>text_image.php</code> and so on. Inside each, read sub-fields with <code>get_sub_field()</code> and escape output with functions such as <code>esc_html()</code> and <code>esc_url()</code>.</p>
+<h2 id="example">Complete example: register a hero layout in code</h2>
+<p>Registering the field group in PHP keeps it in version control with your theme. Add this to your theme's <code>functions.php</code> or a small plugin:</p>
+<pre><code>''' + esc(B_REGISTER) + '''</code></pre>
+<p>Then create <code>template-parts/sections/hero.php</code> to render it. The file name matches the layout name, so the loop above finds it automatically:</p>
+<pre><code>''' + esc(B_HERO) + '''</code></pre>
+<p>The hero uses <code>fetchpriority="high"</code> and eager loading because it's usually the largest element above the fold, which helps Largest Contentful Paint. Images in lower sections can keep WordPress's default lazy loading.</p>
 <h2 id="tips">Tips for editors and performance</h2>
 <ul>
 <li><strong>Name layouts the way editors talk.</strong> "Testimonials" beats "Quote slider v2".</li>
-<li><strong>Customize row titles</strong> with the <code>acf/fields/flexible_content/layout_title</code> filter so collapsed rows on long pages are easy to scan.</li>
+<li><strong>Customize row titles</strong> with the <code>acf/fields/flexible_content/layout_title</code> filter so collapsed rows on long pages are easy to scan:
+<pre><code>''' + esc(B_TITLE) + '''</code></pre></li>
 <li><strong>Load assets per section</strong> where you can, so a slider script only loads on pages that use the slider.</li>
 <li><strong>Keep heading levels consistent.</strong> Give the hero the page's only H1 and use H2s for section titles.</li>
 <li><strong>Consider ACF blocks</strong> if your editors prefer Gutenberg. The same layouts can be registered as blocks.</li>
 </ul>
-<p>Need flexible content set up on your site? See <a href="/services/custom-wordpress-theme-development/">custom WordPress theme development</a>.</p>'''
-posts.append(dict(path=p,title="ACF Flexible Content: A Practical Guide for WordPress",
-  desc="What ACF flexible content is, how to plan layouts, build the field group and render sections in a WordPress theme, with code and editor tips.",
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Using <code>get_field()</code> inside a row.</strong> Inside <code>have_rows()</code>, read values with <code>get_sub_field()</code>.</li>
+<li><strong>Renaming layout names after launch.</strong> Saved rows reference the name, so change labels instead.</li>
+<li><strong>Duplicate field keys.</strong> Every key in a code-registered group must be unique across the site.</li>
+<li><strong>Unescaped output.</strong> Escape every value with <code>esc_html()</code>, <code>esc_url()</code> or <code>esc_attr()</code>, or allow safe HTML with <code>wp_kses_post()</code>.</li>
+<li><strong>Too many near-identical layouts.</strong> Merge them and add a select field for the variation instead.</li>
+</ul>
+<p>Need flexible content set up on your site? See <a href="/services/custom-wordpress-theme-development/">custom WordPress theme development</a>, or read how a <a href="/blog/custom-wordpress-theme-vs-page-builder/">custom theme compares with a page builder</a>.</p>
+<h2 id="faq">FAQ</h2>
+''' + faq_html(faq)
+posts.append(dict(path=p,title="ACF Flexible Content: A Practical Guide with Code Examples",
+  desc="How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.",
   eyebrow="Blog", h1="ACF flexible content: a practical guide.",
   lede="How to plan, build and render editable page sections in WordPress with Advanced Custom Fields.",
-  body=art_section([("what","What it is"),("plan","Plan layouts"),("build","Build the field group"),("render","Render in your theme"),("tips","Tips")],inner),
+  body=art_section([("what","What it is"),("plan","Plan layouts"),("build","Build the field group"),("render","Render in your theme"),("example","Complete example"),("tips","Tips"),("mistakes","Common mistakes"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"ACF flexible content guide")],
-  ld_nodes=article_ld(p,"ACF Flexible Content: A Practical Guide for WordPress","How to plan, build and render ACF flexible content layouts in a WordPress theme.")+[
+  ld_nodes=article_ld(p,"ACF Flexible Content: A Practical Guide with Code Examples","How to plan, build, register and render ACF flexible content layouts in a WordPress theme.",modified="2026-12-09")+[faq_ld(SITE+p,faq),
    {"@type":"HowTo","@id":SITE+p+"#howto","name":"How to build an ACF flexible content field group","step":[
     {"@type":"HowToStep","position":1,"text":"Go to ACF, Field Groups and add a new group."},
     {"@type":"HowToStep","position":2,"text":"Add a Flexible Content field named sections."},
     {"@type":"HowToStep","position":3,"text":"Add one layout per section type with a clear label and short name."},
     {"@type":"HowToStep","position":4,"text":"Add sub-fields to each layout."},
     {"@type":"HowToStep","position":5,"text":"Set the location rule to the page templates that should use it."}]}],
-  og_type="article", meta_line=META))
+  og_type="article", meta_line=META+' · Updated <time datetime="2026-12-09">December 9, 2026</time>'))
 
 # ---------- C ----------
 p="/blog/how-to-hire-a-web-developer-in-kosovo/"

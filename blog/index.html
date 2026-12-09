@@ -8,6 +8,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-0HBZBQ1VY0');
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a) return; var h = a.getAttribute('href'); if(h.indexOf('mailto:')===0) gtag('event','contact_email'); else if(h.indexOf('tel:')===0) gtag('event','contact_phone'); });
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -123,7 +124,7 @@
       <ul class="cards">
 <li><a href="/blog/why-hire-a-web-developer-in-kosovo/"><span class="kicker">December 9, 2026</span><h2>Why hire a web developer in Kosovo.</h2><p>Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.</p></a></li>
 <li><a href="/blog/custom-wordpress-theme-vs-page-builder/"><span class="kicker">November 26, 2026</span><h2>Custom WordPress theme vs. page builder.</h2><p>Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.</p></a></li>
-<li><a href="/blog/acf-flexible-content-guide/"><span class="kicker">November 26, 2026</span><h2>ACF flexible content: a practical guide.</h2><p>What ACF flexible content is, how to plan layouts, build the field group and render sections in a WordPress theme, with code and editor tips.</p></a></li>
+<li><a href="/blog/acf-flexible-content-guide/"><span class="kicker">November 26, 2026</span><h2>ACF flexible content: a practical guide.</h2><p>How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.</p></a></li>
 <li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/"><span class="kicker">November 26, 2026</span><h2>How to hire a web developer in Kosovo.</h2><p>A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.</p></a></li>
       </ul>
     </div>
