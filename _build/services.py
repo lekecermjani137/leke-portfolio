@@ -4,7 +4,7 @@ def service_ld(path, name, desc, stype):
     url = SITE + path
     return [
       {"@type":"WebPage","@id":url+"#webpage","url":url,"name":name,"description":desc,"inLanguage":"en",
-       "isPartOf":{"@id":SITE+"/#website"},"about":{"@id":url+"#service"},"dateModified":MODIFIED},
+       "isPartOf":{"@id":SITE+"/#website"},"about":{"@id":url+"#service"},"primaryImageOfPage":img_url(path),"dateModified":MODIFIED},
       {"@type":"Service","@id":url+"#service","name":name,"serviceType":stype,"description":desc,
        "provider":{"@id":PERSON},"url":url,
        "areaServed":[{"@type":"Country","name":"Kosovo"},{"@type":"Place","name":"Worldwide (remote)"}]},
@@ -49,7 +49,7 @@ p="/wordpress-developer-kosovo/"
 faq=[
 ("How do I hire a WordPress developer in Kosovo?",
  "Send a short brief or your design file by email. I reply with questions, then a fixed quote and timeline. Work starts once the scope is agreed, and you get progress updates at each milestone."),
-("Do you work with businesses in Pristina and the rest of Kosovo?",
+("Do you work with businesses in Prishtina and the rest of Kosovo?",
  "Yes. I'm based in Prishtina (Pristina) and work with businesses anywhere in Kosovo. Most projects run fully online, and we can meet in person in Prishtina when that helps."),
 ("Can you work with agencies outside Kosovo?",
  "Yes. Since 2022 I've worked remotely with US teams at Hennessey Digital, using Git, Jira and Agile sprints. Kosovo uses Central European Time, which overlaps with UK, EU and US East Coast working hours."),
@@ -82,7 +82,7 @@ body = section(f'''<p class="answer">I'm Leke Cermjani, a WordPress developer in
 </tbody>
 </table>
 <h2 id="experience">Experience</h2>
-<p>I've worked as a web developer since June 2020: first at two Pristina agencies, <strong>BBROS</strong> and <strong>Frakton</strong>, and since March 2022 remotely at <strong>Hennessey Digital</strong>, a US digital marketing agency. Across those roles I've completed 200+ WordPress projects. I hold a Bachelor in Computer Science and Engineering from the University of Business and Technology in Pristina.</p>
+<p>I've worked as a web developer since June 2020: first at two Prishtina agencies, <strong>BBROS</strong> and <strong>Frakton</strong>, and since March 2022 remotely at <strong>Hennessey Digital</strong>, a US digital marketing agency. Across those roles I've completed 200+ WordPress projects. I hold a Bachelor in Computer Science and Engineering from the University of Business and Technology in Prishtina.</p>
 <h2 id="process">How a project works</h2>
 <ol>
 <li><strong>Brief and quote.</strong> You send a design or brief. I ask questions and reply with a fixed quote and timeline.</li>
@@ -97,7 +97,7 @@ pages.append(dict(path=p, title="WordPress Developer in Kosovo | Leke Cermjani, 
   eyebrow="WordPress developer, Prishtina", h1="WordPress developer in Kosovo.",
   lede="Custom WordPress themes, ACF and WooCommerce from Prishtina, for businesses in Kosovo and teams abroad.",
   body=body, crumbs=[("/","Home"),(p,"WordPress developer in Kosovo")],
-  ld_nodes=service_ld(p,"WordPress Developer in Kosovo","WordPress web development in Kosovo: custom themes, ACF and WooCommerce sites built in Pristina.","WordPress development")+[faq_ld(SITE+p,faq)],
+  ld_nodes=service_ld(p,"WordPress Developer in Kosovo","WordPress web development in Kosovo: custom themes, ACF and WooCommerce sites built in Prishtina.","WordPress development")+[faq_ld(SITE+p,faq)],
   ))
 
 # ---------- 2. Custom themes ----------
@@ -291,18 +291,66 @@ pages.append(dict(path=p, title="Figma to WordPress Development | Leke Cermjani"
 # ---------- services hub ----------
 p="/services/"
 cards = "\n".join(f'<li><a href="{u}"><span class="kicker">Service</span><h2>{t}</h2><p>{d}</p></a></li>' for u,(_,t,d) in SVC.items())
-body = f'''
+hub_faq=[
+("Which WordPress service do I need?",
+ "If you have a finished design, start with Figma to WordPress. If you need a full site with an editor built around your content, choose custom theme development. If you sell online, choose WooCommerce development. Not sure? Send a short brief and I'll recommend a scope."),
+("Do you work with agencies as well as businesses?",
+ "Yes. I build sites directly for businesses in Kosovo and work with agencies and in-house teams abroad that need an extra WordPress developer for design-to-code builds."),
+("Can you take over an existing WordPress site?",
+ "Yes. I can review an existing theme and plugins, fix speed and technical SEO issues, and add new templates or ACF sections without rebuilding everything."),
+]
+body = section(f'''<p class="answer">I offer four WordPress development services: custom WordPress themes, WooCommerce stores, Figma and Adobe XD to WordPress builds, and WordPress development for businesses in Kosovo. Every project is hand-coded, editable with Advanced Custom Fields (ACF), and built for speed and technical SEO.</p>
+<p>All four services share the same foundation. I write the theme in HTML, SCSS, JavaScript and PHP, set up ACF fields and custom post types so your team can manage content, and test every template across browsers and screen sizes before launch. The difference is the starting point and the main goal of the project.</p>
+<h2 id="choose">Which service fits your project?</h2>
+<table>
+<thead><tr><th scope="col">Your situation</th><th scope="col">Best fit</th></tr></thead>
+<tbody>
+<tr><td>You have a Figma or Adobe XD design and need it built exactly as drawn.</td><td><a href="/services/figma-to-wordpress/">Figma &amp; Adobe XD to WordPress</a></td></tr>
+<tr><td>You need a new site with a content editor designed around your pages.</td><td><a href="/services/custom-wordpress-theme-development/">Custom WordPress theme development</a></td></tr>
+<tr><td>You sell products online or want to move a store to WordPress.</td><td><a href="/services/woocommerce-development/">WooCommerce development</a></td></tr>
+<tr><td>You're a business in Kosovo looking for a local developer you can meet.</td><td><a href="/wordpress-developer-kosovo/">WordPress developer in Kosovo</a></td></tr>
+</tbody>
+</table>
+<h2 id="included">What every project includes</h2>
+<ul>
+<li>A custom theme built for your site, not a modified template.</li>
+<li>Editable sections with ACF, so new pages don't need a developer.</li>
+<li>Responsive layouts checked at desktop, tablet and mobile widths.</li>
+<li>Core Web Vitals and Lighthouse checks before launch.</li>
+<li>Semantic headings, schema markup and clean URLs for search.</li>
+<li>A walkthrough of the editor, plus full ownership of the code.</li>
+</ul>
+<h2 id="process">How a project runs</h2>
+<ol>
+<li><strong>Brief:</strong> you send a design or a short brief, and I ask questions.</li>
+<li><strong>Quote:</strong> you get a fixed price and a schedule with milestones.</li>
+<li><strong>Build:</strong> I build the theme and share a staging link for review.</li>
+<li><strong>Launch:</strong> I test, launch and show your team how to edit the site.</li>
+</ol>
+<p>For background reading, see <a href="/blog/custom-wordpress-theme-vs-page-builder/">custom WordPress theme vs. page builder</a> and the <a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>.</p>
+<h2 id="faq">Frequently asked questions</h2>
+{faq_html(hub_faq)}''') + f'''
   <section class="sec services">
     <div class="wrap">
+      <div class="sec-head"><span class="tag">Services</span><h2>All WordPress services.</h2></div>
       <ul class="cards">
-{cards}
+{cards.replace("<h2>","<h3>").replace("</h2>","</h3>")}
       </ul>
     </div>
   </section>'''
 pages.append(dict(path=p, title="WordPress Development Services | Leke Cermjani, Kosovo",
   desc="WordPress development services from Leke Cermjani, web developer in Kosovo: custom themes, WooCommerce, Figma to WordPress, ACF, speed and AI features.",
   eyebrow="Services", h1="WordPress development services.",
-  lede="Custom themes, WooCommerce stores and design-to-code builds, from a web developer in Pristina, Kosovo.",
-  body=body, crumbs=[("/","Home"),(p,"Services")],
+  lede="Custom themes, WooCommerce stores and design-to-code builds, from a web developer in Prishtina, Kosovo.",
+  body=body, crumbs=[("/","Home"),(p,"Services")], image_alt="Four WordPress services by Leke Cermjani: custom themes, WooCommerce, Figma to WordPress and local development in Kosovo",
   ld_nodes=[{"@type":"CollectionPage","@id":SITE+p+"#webpage","url":SITE+p,"name":"WordPress development services","isPartOf":{"@id":SITE+"/#website"},"inLanguage":"en",
-    "hasPart":[{"@id":SITE+u+"#service"} for u in SVC]}]))
+    "hasPart":[{"@id":SITE+u+"#service"} for u in SVC]},faq_ld(SITE+p,hub_faq)]))
+
+SVC_ALT = {
+ "/wordpress-developer-kosovo/": "Working-hours overlap chart: 9:00 to 17:00 in Prishtina (CET) compared with London and New York in winter time",
+ "/services/custom-wordpress-theme-development/": "Custom WordPress theme process: design, theme build in HTML, SCSS, JavaScript and PHP, ACF fields, speed and SEO, launch",
+ "/services/woocommerce-development/": "WooCommerce store flow with custom templates for the shop, product page, cart, checkout and order emails",
+ "/services/figma-to-wordpress/": "Figma to WordPress workflow: a Figma design built into a responsive theme for desktop, tablet and mobile, editable in WordPress",
+}
+for _pg in pages:
+    _pg.setdefault("image_alt", SVC_ALT.get(_pg["path"]))

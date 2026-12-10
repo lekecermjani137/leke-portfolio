@@ -27,14 +27,15 @@
 <meta property="og:url" content="https://leke.dev/blog/custom-wordpress-theme-vs-page-builder/">
 <meta property="og:title" content="Custom WordPress Theme vs Page Builder: Which to Choose?">
 <meta property="og:description" content="Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.">
-<meta property="og:image" content="https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg">
+<meta property="og:image" content="https://leke.dev/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Custom WordPress Theme vs Page Builder: Which to Choose?">
 <meta name="twitter:description" content="Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.">
-<meta name="twitter:image" content="https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg">
+<meta name="twitter:image" content="https://leke.dev/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg">
+<meta property="og:image:alt" content="Comparison chart of a custom WordPress theme and a page builder across code loaded, editing, new layouts, upfront cost and maintenance">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -69,9 +70,9 @@
    "url": "https://leke.dev/blog/custom-wordpress-theme-vs-page-builder/",
    "headline": "Custom WordPress Theme vs Page Builder: Which to Choose?",
    "description": "Compare custom WordPress themes and page builders on speed, editing, cost and maintenance.",
-   "image": "https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg",
+   "image": "https://leke.dev/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg",
    "datePublished": "2026-11-26",
-   "dateModified": "2026-11-26",
+   "dateModified": "2026-12-10",
    "inLanguage": "en",
    "author": {
     "@id": "https://leke.dev/#person"
@@ -102,15 +103,38 @@
       "@type": "Answer",
       "text": "Yes, but content built inside a page builder is stored in that builder's format, so pages usually need to be rebuilt in the new theme. Plan it as a redesign, not a quick switch."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a custom WordPress theme more expensive?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually more upfront, because templates are coded by hand. Over several years the gap often narrows, since there are fewer builder licences, add-ons and performance fixes to pay for."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a custom theme work with the WordPress block editor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A custom theme can support the block editor fully, with styles for core blocks and custom blocks built for the design, or it can use ACF fields with a simpler editing screen. The choice depends on how your team prefers to edit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can editors still build new pages with a custom theme?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. With ACF flexible content or ACF blocks, editors combine predesigned sections into new pages. What they can't do is invent new layouts, which keeps the site consistent."
+     }
     }
    ]
   }
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -140,13 +164,14 @@
       <p class="role">Blog</p>
       <h1>Custom WordPress theme vs. page builder.</h1>
       <p class="lede">How they differ in speed, editing, cost and maintenance, and how to choose for your site.</p>
-      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time></p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-10">December 10, 2026</time></p>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-custom-wordpress-theme-vs-page-builder.webp"><img src="/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg" alt="Comparison chart of a custom WordPress theme and a page builder across code loaded, editing, new layouts, upfront cost and maintenance" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap layout">
-      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#difference">The difference</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#performance">Performance</a></li><li><a href="#editing">Editing</a></li><li><a href="#when">When to choose each</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#difference">The difference</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#performance">Performance</a></li><li><a href="#editing">Editing</a></li><li><a href="#when">When to choose each</a></li><li><a href="#cost">Cost over time</a></li><li><a href="#middle">The middle ground</a></li><li><a href="#switching">Switching</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
       <article class="prose">
 <p class="answer">A custom WordPress theme is coded for one site and loads only what that site needs, so it's usually faster and easier to edit safely. A page builder such as Elementor lets non-developers design pages by drag and drop, at the cost of heavier markup. Choose custom for performance and long-term brand sites; choose a builder when frequent layout freedom matters most.</p>
 <h2 id="difference">What's the difference?</h2>
@@ -174,13 +199,39 @@
 <ul><li>Speed and Core Web Vitals are a priority.</li><li>You have a finished brand design that should stay consistent.</li><li>The site will be maintained for years.</li></ul>
 <h3>Choose a page builder when</h3>
 <ul><li>Your team needs to create new layouts often without a developer.</li><li>The budget is tight and the design is simple.</li><li>You already run several sites on the same builder.</li></ul>
+<h2 id="cost">Cost over the life of the site</h2>
+<p>The upfront price is only part of the cost. Over several years, a site also pays for licences, plugin updates, speed fixes and the time editors spend working around limitations. Compare these when you get quotes:</p>
+<ul>
+<li><strong>Licences:</strong> many page builders and their add-on packs are sold as yearly subscriptions. A custom theme has no licence of its own, though ACF Pro does.</li>
+<li><strong>Performance work:</strong> builder sites often need extra caching, script-delay or CSS-cleanup plugins to reach good Core Web Vitals. A custom theme needs less of that.</li>
+<li><strong>Redesigns:</strong> content saved in builder layouts usually has to be rebuilt in a redesign. Content saved in ACF fields can often be kept and restyled.</li>
+<li><strong>Editor time:</strong> structured fields are quicker to fill in than designing each page from scratch, which adds up on content-heavy sites.</li>
+</ul>
+<h2 id="middle">The middle ground: blocks built for your site</h2>
+<p>You don't have to choose between rigid templates and total freedom. The WordPress block editor (Gutenberg) can be paired with custom blocks built for your design, for example with ACF blocks. Editors get a visual, drag-and-drop experience, but every block is coded to match the brand and load only what it needs. I compare the two ACF approaches in <a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>.</p>
+<h2 id="switching">Moving from a page builder to a custom theme</h2>
+<p>If you already run a builder site and it's slow or hard to keep consistent, a move to a custom theme usually follows these steps:</p>
+<ol>
+<li><strong>Inventory:</strong> list every page template and repeated section on the current site.</li>
+<li><strong>Design:</strong> refresh the design, or keep the current one as the reference.</li>
+<li><strong>Content model:</strong> turn repeated sections into ACF layouts or blocks.</li>
+<li><strong>Build and migrate:</strong> build the theme on staging and move content into the new fields.</li>
+<li><strong>Protect SEO:</strong> keep URLs, titles and headings, and redirect anything that changes.</li>
+</ol>
+<p>For the speed side of that work, see my <a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>.</p>
 <p>I build both. Most of my projects are <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>, and I also work with Elementor when a client prefers it.</p>
 <h2 id="faq">FAQ</h2>
 <h3>Is a custom WordPress theme faster than a page builder?</h3>
 <p>Usually, yes, because it loads only the code one site needs. A well-configured page builder site can still be fast, so measure real pages with PageSpeed Insights rather than assuming.</p>
 <h3>Can I switch from a page builder to a custom theme later?</h3>
 <p>Yes, but content built inside a page builder is stored in that builder's format, so pages usually need to be rebuilt in the new theme. Plan it as a redesign, not a quick switch.</p>
-<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Pristina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
+<h3>Is a custom WordPress theme more expensive?</h3>
+<p>Usually more upfront, because templates are coded by hand. Over several years the gap often narrows, since there are fewer builder licences, add-ons and performance fixes to pay for.</p>
+<h3>Does a custom theme work with the WordPress block editor?</h3>
+<p>Yes. A custom theme can support the block editor fully, with styles for core blocks and custom blocks built for the design, or it can use ACF fields with a simpler editing screen. The choice depends on how your team prefers to edit.</p>
+<h3>Can editors still build new pages with a custom theme?</h3>
+<p>Yes. With ACF flexible content or ACF blocks, editors combine predesigned sections into new pages. What they can't do is invent new layouts, which keeps the site consistent.</p>
+<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
       </article>
     </div>
   </section>
@@ -198,7 +249,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Pristina</span>
+  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
     <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav></div>
 </footer>
 <script src="/assets/site.js" defer></script>

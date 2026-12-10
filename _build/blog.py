@@ -4,7 +4,7 @@ from services import section
 def article_ld(path, headline, desc, date=TODAY, modified=None):
     url=SITE+path
     return [{"@type":"BlogPosting","@id":url+"#article","mainEntityOfPage":url,"url":url,"headline":headline,"description":desc,
-             "image":OGI,"datePublished":date,"dateModified":modified or date,"inLanguage":"en",
+             "image":img_url(path),"datePublished":date,"dateModified":modified or date,"inLanguage":"en",
              "author":{"@id":PERSON},"publisher":{"@id":PERSON},"isPartOf":{"@id":SITE+"/blog/#blog"}}]
 
 def toc(items):
@@ -23,12 +23,17 @@ def art_section(tocitems, inner):
   </section>'''
 
 META = 'By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time>'
+UPD, UPD_LABEL = "2026-12-10", "December 10, 2026"
+UPD_LINE = f' · Updated <time datetime="{UPD}">{UPD_LABEL}</time>'
 posts=[]
 
 # ---------- A ----------
 p="/blog/custom-wordpress-theme-vs-page-builder/"
 faq=[("Is a custom WordPress theme faster than a page builder?","Usually, yes, because it loads only the code one site needs. A well-configured page builder site can still be fast, so measure real pages with PageSpeed Insights rather than assuming."),
-("Can I switch from a page builder to a custom theme later?","Yes, but content built inside a page builder is stored in that builder's format, so pages usually need to be rebuilt in the new theme. Plan it as a redesign, not a quick switch.")]
+("Can I switch from a page builder to a custom theme later?","Yes, but content built inside a page builder is stored in that builder's format, so pages usually need to be rebuilt in the new theme. Plan it as a redesign, not a quick switch."),
+("Is a custom WordPress theme more expensive?","Usually more upfront, because templates are coded by hand. Over several years the gap often narrows, since there are fewer builder licences, add-ons and performance fixes to pay for."),
+("Does a custom theme work with the WordPress block editor?","Yes. A custom theme can support the block editor fully, with styles for core blocks and custom blocks built for the design, or it can use ACF fields with a simpler editing screen. The choice depends on how your team prefers to edit."),
+("Can editors still build new pages with a custom theme?","Yes. With ACF flexible content or ACF blocks, editors combine predesigned sections into new pages. What they can't do is invent new layouts, which keeps the site consistent.")]
 inner=f'''<p class="answer">A custom WordPress theme is coded for one site and loads only what that site needs, so it's usually faster and easier to edit safely. A page builder such as Elementor lets non-developers design pages by drag and drop, at the cost of heavier markup. Choose custom for performance and long-term brand sites; choose a builder when frequent layout freedom matters most.</p>
 <h2 id="difference">What's the difference?</h2>
 <p>A <strong>custom theme</strong> is written for one site. Its templates, styles and scripts come from that site's design, and editable content is usually handled with fields, for example with Advanced Custom Fields (ACF).</p>
@@ -55,6 +60,26 @@ inner=f'''<p class="answer">A custom WordPress theme is coded for one site and l
 <ul><li>Speed and Core Web Vitals are a priority.</li><li>You have a finished brand design that should stay consistent.</li><li>The site will be maintained for years.</li></ul>
 <h3>Choose a page builder when</h3>
 <ul><li>Your team needs to create new layouts often without a developer.</li><li>The budget is tight and the design is simple.</li><li>You already run several sites on the same builder.</li></ul>
+<h2 id="cost">Cost over the life of the site</h2>
+<p>The upfront price is only part of the cost. Over several years, a site also pays for licences, plugin updates, speed fixes and the time editors spend working around limitations. Compare these when you get quotes:</p>
+<ul>
+<li><strong>Licences:</strong> many page builders and their add-on packs are sold as yearly subscriptions. A custom theme has no licence of its own, though ACF Pro does.</li>
+<li><strong>Performance work:</strong> builder sites often need extra caching, script-delay or CSS-cleanup plugins to reach good Core Web Vitals. A custom theme needs less of that.</li>
+<li><strong>Redesigns:</strong> content saved in builder layouts usually has to be rebuilt in a redesign. Content saved in ACF fields can often be kept and restyled.</li>
+<li><strong>Editor time:</strong> structured fields are quicker to fill in than designing each page from scratch, which adds up on content-heavy sites.</li>
+</ul>
+<h2 id="middle">The middle ground: blocks built for your site</h2>
+<p>You don't have to choose between rigid templates and total freedom. The WordPress block editor (Gutenberg) can be paired with custom blocks built for your design, for example with ACF blocks. Editors get a visual, drag-and-drop experience, but every block is coded to match the brand and load only what it needs. I compare the two ACF approaches in <a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>.</p>
+<h2 id="switching">Moving from a page builder to a custom theme</h2>
+<p>If you already run a builder site and it's slow or hard to keep consistent, a move to a custom theme usually follows these steps:</p>
+<ol>
+<li><strong>Inventory:</strong> list every page template and repeated section on the current site.</li>
+<li><strong>Design:</strong> refresh the design, or keep the current one as the reference.</li>
+<li><strong>Content model:</strong> turn repeated sections into ACF layouts or blocks.</li>
+<li><strong>Build and migrate:</strong> build the theme on staging and move content into the new fields.</li>
+<li><strong>Protect SEO:</strong> keep URLs, titles and headings, and redirect anything that changes.</li>
+</ol>
+<p>For the speed side of that work, see my <a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>.</p>
 <p>I build both. Most of my projects are <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>, and I also work with Elementor when a client prefers it.</p>
 <h2 id="faq">FAQ</h2>
 {faq_html(faq)}'''
@@ -62,10 +87,11 @@ posts.append(dict(path=p,title="Custom WordPress Theme vs Page Builder: Which to
   desc="Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.",
   eyebrow="Blog", h1="Custom WordPress theme vs. page builder.",
   lede="How they differ in speed, editing, cost and maintenance, and how to choose for your site.",
-  body=art_section([("difference","The difference"),("comparison","Comparison"),("performance","Performance"),("editing","Editing"),("when","When to choose each"),("faq","FAQ")],inner),
+  body=art_section([("difference","The difference"),("comparison","Comparison"),("performance","Performance"),("editing","Editing"),("when","When to choose each"),("cost","Cost over time"),("middle","The middle ground"),("switching","Switching"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"Custom theme vs page builder")],
-  ld_nodes=article_ld(p,"Custom WordPress Theme vs Page Builder: Which to Choose?","Compare custom WordPress themes and page builders on speed, editing, cost and maintenance.")+[faq_ld(SITE+p,faq)],
-  og_type="article", meta_line=META))
+  ld_nodes=article_ld(p,"Custom WordPress Theme vs Page Builder: Which to Choose?","Compare custom WordPress themes and page builders on speed, editing, cost and maintenance.",modified=UPD)+[faq_ld(SITE+p,faq)],
+  og_type="article", meta_line=META+UPD_LINE,
+  image_alt="Comparison chart of a custom WordPress theme and a page builder across code loaded, editing, new layouts, upfront cost and maintenance"))
 
 # ---------- B ----------
 p="/blog/acf-flexible-content-guide/"
@@ -193,12 +219,17 @@ posts.append(dict(path=p,title="ACF Flexible Content: A Practical Guide with Cod
     {"@type":"HowToStep","position":3,"text":"Add one layout per section type with a clear label and short name."},
     {"@type":"HowToStep","position":4,"text":"Add sub-fields to each layout."},
     {"@type":"HowToStep","position":5,"text":"Set the location rule to the page templates that should use it."}]}],
-  og_type="article", meta_line=META+' · Updated <time datetime="2026-12-09">December 9, 2026</time>'))
+  og_type="article", meta_line=META+' · Updated <time datetime="2026-12-09">December 9, 2026</time>',
+  image_alt="Diagram of an ACF flexible content field: a page built from stacked hero, text and image, and call-to-action layouts"))
 
 # ---------- C ----------
 p="/blog/how-to-hire-a-web-developer-in-kosovo/"
 faq=[("Do web developers in Kosovo work in English?","Many do, especially those who work with international clients. Ask for a short call and check written communication during the quote stage."),
-("Can I pay a developer in Kosovo in euros?","Yes. Kosovo uses the euro, so invoices and payments are in euros. Confirm invoicing and tax details with your accountant.")]
+("Can I pay a developer in Kosovo in euros?","Yes. Kosovo uses the euro, so invoices and payments are in euros. Confirm invoicing and tax details with your accountant."),
+("Should I choose a freelancer or an agency?","A freelancer suits a clear, well-defined build where you want to work directly with the person writing the code. An agency suits projects that also need strategy, design, copywriting and ongoing marketing from one team."),
+("Do I need a written contract with a freelance developer?","Yes. Even a short agreement that lists the scope, milestones, payments, revisions and ownership of the code prevents most disputes. Many developers have a standard agreement you can review and adjust."),
+("How long does a website project take?","It depends on the number of templates, the features and how quickly content and feedback arrive. Ask each developer for a schedule with milestones, and plan your own review time into it."),
+("What should I receive at the end of the project?","Admin access to WordPress, hosting and the domain, the theme code (ideally in a Git repository), a list of plugins and licences, and a short guide or walkthrough on editing the site.")]
 inner=f'''<p class="answer">To hire a web developer in Kosovo, define your scope first, then shortlist developers whose portfolios match the platform you need, such as WordPress. Ask each for a fixed quote with a timeline, check how they communicate, and agree in writing on milestones, payments and code ownership before work starts.</p>
 <h2 id="scope">1. Define your scope</h2>
 <p>A clear brief gets you comparable quotes. Include:</p>
@@ -225,19 +256,56 @@ inner=f'''<p class="answer">To hire a web developer in Kosovo, define your scope
 </table>
 <h2 id="agreement">5. Agree on terms in writing</h2>
 <p>Put the scope, milestones, payment schedule, revision rounds and handover in a written agreement. Splitting payment across milestones protects both sides.</p>
+<h2 id="brief">A simple brief template</h2>
+<p>Copy this outline into an email and fill it in. It's enough for most developers to send a fixed quote:</p>
+<ul>
+<li><strong>About the business:</strong> what you do, who your customers are and where they are.</li>
+<li><strong>Goal of the site:</strong> enquiries, sales, bookings, recruiting or information.</li>
+<li><strong>Pages:</strong> a list of pages or templates, for example home, services, about, blog, contact.</li>
+<li><strong>Design:</strong> a link to the Figma or Adobe XD file, or three sites you like and why.</li>
+<li><strong>Features:</strong> store, forms, booking, languages, integrations with a CRM or other tools.</li>
+<li><strong>Content:</strong> who writes the text and supplies the photos.</li>
+<li><strong>Timing and budget:</strong> your launch date and a budget range.</li>
+</ul>
+<h2 id="red-flags">Red flags to watch for</h2>
+<ul>
+<li><strong>No written scope.</strong> A quote without a list of what's included leads to disputes later.</li>
+<li><strong>Full payment upfront.</strong> Milestone payments protect both sides.</li>
+<li><strong>Accounts in the developer's name.</strong> Hosting, domain and licences should be registered to you.</li>
+<li><strong>No staging site.</strong> You should be able to review the work before it goes live.</li>
+<li><strong>Portfolio you can't verify.</strong> Ask which parts of each project the developer built personally.</li>
+<li><strong>Vague answers about support.</strong> Agree what happens if something breaks after launch.</li>
+</ul>
+<h2 id="quotes">How to compare quotes</h2>
+<p>Quotes for the same brief can look very different. Put them side by side and compare what's actually included, not just the total:</p>
+<table>
+<thead><tr><th scope="col">Compare</th><th scope="col">What to look for</th></tr></thead>
+<tbody>
+<tr><td>Scope</td><td>Every page, template and feature from your brief is listed.</td></tr>
+<tr><td>Approach</td><td>Custom theme, pre-built theme or page builder, and why.</td></tr>
+<tr><td>Timeline</td><td>Dates for each milestone, including your review time.</td></tr>
+<tr><td>Revisions</td><td>How many rounds are included, and what counts as a change of scope.</td></tr>
+<tr><td>Content entry</td><td>Whether the developer adds your text and images or you do.</td></tr>
+<tr><td>After launch</td><td>A support period, and the cost of updates and maintenance.</td></tr>
+</tbody>
+</table>
+<p>If one quote is much lower than the others, ask what's missing. The difference is often content entry, testing, or support after launch.</p>
+<h2 id="handover">What a good handover includes</h2>
+<p>At launch, you should receive admin access to every account, the theme code, a list of plugins and licences with renewal dates, and a walkthrough of how to edit pages. A short written guide or screen recording is useful when new team members join later.</p>
 <h2 id="remote">Hiring from abroad</h2>
 <p>If your company is outside Kosovo, practical details are simple: Kosovo uses Central European Time and the euro. Check overlap hours for calls, and agree on a project tool (for example Jira, Trello or Asana) and a Git repository from day one. For the wider case, read <a href="/blog/why-hire-a-web-developer-in-kosovo/">why hire a web developer in Kosovo</a>.</p>
-<p>I'm a <a href="/wordpress-developer-kosovo/">WordPress developer in Kosovo</a> based in Pristina. If you'd like a quote, <a href="mailto:lekecermjani@gmail.com">send me your brief</a>.</p>
+<p>I'm a <a href="/wordpress-developer-kosovo/">WordPress developer in Kosovo</a> based in Prishtina. If you'd like a quote, <a href="mailto:lekecermjani@gmail.com">send me your brief</a>.</p>
 <h2 id="faq">FAQ</h2>
 {faq_html(faq)}'''
 posts.append(dict(path=p,title="How to Hire a Web Developer in Kosovo (Checklist)",
   desc="A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.",
   eyebrow="Blog", h1="How to hire a web developer in Kosovo.",
   lede="A practical checklist for businesses in Kosovo and companies hiring remotely.",
-  body=art_section([("scope","Define your scope"),("platform","Choose the platform"),("portfolio","Check portfolios"),("questions","Questions to ask"),("agreement","Agree on terms"),("remote","Hiring from abroad"),("faq","FAQ")],inner),
+  body=art_section([("scope","Define your scope"),("platform","Choose the platform"),("portfolio","Check portfolios"),("questions","Questions to ask"),("agreement","Agree on terms"),("brief","Brief template"),("quotes","Compare quotes"),("red-flags","Red flags"),("handover","Handover"),("remote","Hiring from abroad"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"How to hire a web developer in Kosovo")],
-  ld_nodes=article_ld(p,"How to Hire a Web Developer in Kosovo (Checklist)","A checklist for hiring a web developer in Kosovo.")+[faq_ld(SITE+p,faq)],
-  og_type="article", meta_line=META))
+  ld_nodes=article_ld(p,"How to Hire a Web Developer in Kosovo (Checklist)","A checklist for hiring a web developer in Kosovo.",modified=UPD)+[faq_ld(SITE+p,faq)],
+  og_type="article", meta_line=META+UPD_LINE,
+  image_alt="Five-step checklist for hiring a web developer in Kosovo: define scope, choose the platform, check portfolios, ask questions, agree on terms"))
 
 # ---------- D ----------
 p="/blog/why-hire-a-web-developer-in-kosovo/"
@@ -277,6 +345,16 @@ inner=f'''<p class="answer">Hiring a web developer in Kosovo gives you a custom,
 <p>Kosovo's web developers work across PHP, JavaScript, React and REST APIs, as well as WordPress, WooCommerce and Shopify. That means one person or a small team can handle the site, the store and its integrations.</p>
 <h3>8. A long-term partner, not a one-off project</h3>
 <p>A website keeps changing after launch: new pages, campaigns, plugin updates and speed work. Hiring someone who stays available for maintenance keeps the site healthy and saves you briefing a new developer every time.</p>
+<h2 id="compare">Freelance developer, agency or in-house?</h2>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Works best when</th></tr></thead>
+<tbody>
+<tr><td>Freelance developer</td><td>The scope is clear and you want to work directly with the person writing the code.</td></tr>
+<tr><td>Agency</td><td>You also need strategy, design, copywriting and marketing from one team.</td></tr>
+<tr><td>In-house developer</td><td>Your site or product changes every week and needs someone full time.</td></tr>
+</tbody>
+</table>
+<p>Many businesses combine them, for example an agency for the brand and a freelance developer for the build and ongoing updates.</p>
 <h2 id="when">When a developer may not be what you need</h2>
 <p>If you need a single landing page for a short campaign and have no plans to grow it, a hosted builder may be the quicker, cheaper option. A developer makes the most sense when the site is central to how you win customers, needs features a template can't offer, or has to perform well in search for years.</p>
 <h2 id="next">What to do next</h2>
@@ -288,28 +366,219 @@ posts.insert(0, dict(path=p,title="Why Hire a Web Developer in Kosovo? 8 Benefit
   desc="Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.",
   eyebrow="Blog", h1="Why hire a web developer in Kosovo.",
   lede="What a professional developer adds over a template, and the benefits of working with one in Kosovo, for local businesses and companies abroad.",
-  body=art_section([("why-developer","Why hire a developer"),("benefits","8 benefits"),("when","When you may not need one"),("next","What to do next"),("faq","FAQ")],inner),
+  body=art_section([("why-developer","Why hire a developer"),("benefits","8 benefits"),("compare","Freelancer, agency or in-house"),("when","When you may not need one"),("next","What to do next"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"Why hire a web developer in Kosovo")],
-  ld_nodes=article_ld(p,"Why Hire a Web Developer in Kosovo? 8 Benefits","The benefits of hiring a web developer, and of working with one based in Kosovo.",date=D_DATE)+[faq_ld(SITE+p,faq)],
-  og_type="article", meta_line=f'By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="{D_DATE}">{D_LABEL}</time>'))
+  ld_nodes=article_ld(p,"Why Hire a Web Developer in Kosovo? 8 Benefits","The benefits of hiring a web developer, and of working with one based in Kosovo.",date=D_DATE,modified=UPD)+[faq_ld(SITE+p,faq)],
+  og_type="article", meta_line=f'By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="{D_DATE}">{D_LABEL}</time>'+UPD_LINE,
+  image_alt="Eight benefits of hiring a web developer in Kosovo, from time-zone overlap and euro invoicing to English and Albanian"))
+
+# ---------- E: Core Web Vitals checklist ----------
+p="/blog/wordpress-core-web-vitals-checklist/"
+NEW_META=f'By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="{UPD}">{UPD_LABEL}</time>'
+faq=[("What are good Core Web Vitals scores?","Google considers a page good when Largest Contentful Paint is 2.5 seconds or less, Interaction to Next Paint is 200 milliseconds or less, and Cumulative Layout Shift is 0.1 or less, measured at the 75th percentile of real visits."),
+("Why is my PageSpeed score different every time I test?","The score at the top of PageSpeed Insights comes from a single lab test, which varies with network and server conditions. The field data section, based on real Chrome users, is more stable and is what Core Web Vitals assessments use."),
+("Do I need a caching plugin?","Most WordPress sites benefit from page caching, either from the host or from a plugin. Use one caching layer, not several, and test that logged-in pages, carts and forms still work."),
+("Will a faster site rank higher?","Core Web Vitals are one of many signals Google uses, and content relevance matters more. A faster site still helps visitors stay, read and convert, so it's worth the work either way.")]
+inner=f'''<p class="answer">To pass Core Web Vitals on WordPress, make the largest image or heading load fast (LCP), keep JavaScript light so taps and clicks respond quickly (INP), and reserve space for images, fonts and embeds so nothing jumps (CLS). Most fixes happen in the theme: image sizes, font loading, script loading and fewer plugins.</p>
+<h2 id="what">What Core Web Vitals measure</h2>
+<p><a href="https://web.dev/articles/vitals" rel="noopener" target="_blank">Core Web Vitals</a> are three metrics Google uses to describe page experience. Each has a "good" threshold, measured at the 75th percentile of real page loads:</p>
+<table>
+<thead><tr><th scope="col">Metric</th><th scope="col">What it measures</th><th scope="col">Good</th></tr></thead>
+<tbody>
+<tr><td>Largest Contentful Paint (LCP)</td><td>How long the main image or text block takes to appear</td><td>2.5 s or less</td></tr>
+<tr><td>Interaction to Next Paint (INP)</td><td>How quickly the page responds to clicks, taps and key presses</td><td>200 ms or less</td></tr>
+<tr><td>Cumulative Layout Shift (CLS)</td><td>How much visible content moves while the page loads</td><td>0.1 or less</td></tr>
+</tbody>
+</table>
+<p>INP replaced First Input Delay (FID) as a Core Web Vital in March 2024, so older guides that mention FID are out of date.</p>
+<h2 id="measure">Measure before you change anything</h2>
+<ol>
+<li>Run your key templates (home, a service page, a blog post, a product page) through <a href="https://pagespeed.web.dev/" rel="noopener" target="_blank">PageSpeed Insights</a>.</li>
+<li>Read the field data first. It shows what real visitors experience. The lab score below it is a single test and is best used for debugging.</li>
+<li>Check the Core Web Vitals report in Google Search Console to see which groups of URLs fail and on which metric.</li>
+<li>Write down the numbers per template, so you can prove each change helped.</li>
+</ol>
+<h2 id="lcp">Fix Largest Contentful Paint (LCP)</h2>
+<ul>
+<li><strong>Find the LCP element.</strong> PageSpeed Insights names it. On most WordPress sites it's the hero image or the H1.</li>
+<li><strong>Don't lazy-load it.</strong> Lazy-loading the hero image delays it. Add <code>fetchpriority="high"</code> to the LCP image and keep <code>loading="lazy"</code> for images further down.</li>
+<li><strong>Serve the right size.</strong> Use <code>wp_get_attachment_image()</code> so WordPress outputs <code>srcset</code> and <code>sizes</code>, and register image sizes that match your layout.</li>
+<li><strong>Use modern formats.</strong> WebP or AVIF images are usually much smaller than JPEG or PNG at the same quality.</li>
+<li><strong>Self-host and preload fonts.</strong> If the LCP element is text, a slow web font delays it. Host fonts on your own domain, preload the main file and use <code>font-display: swap</code>.</li>
+<li><strong>Speed up the server.</strong> Page caching, a current PHP version and a CDN cut the time before the browser receives any HTML.</li>
+</ul>
+<h2 id="inp">Fix Interaction to Next Paint (INP)</h2>
+<ul>
+<li><strong>Audit plugins.</strong> Each plugin can add scripts to every page. Remove ones you don't use and load others only on the pages that need them.</li>
+<li><strong>Defer non-critical JavaScript.</strong> Load scripts with <code>defer</code> and avoid large libraries for small effects.</li>
+<li><strong>Limit third-party tags.</strong> Chat widgets, heat maps and ad scripts often cause the worst delays. Keep only the ones you use.</li>
+<li><strong>Keep event handlers short.</strong> Break long tasks into smaller pieces so the browser can respond between them.</li>
+</ul>
+<h2 id="cls">Fix Cumulative Layout Shift (CLS)</h2>
+<ul>
+<li><strong>Set image dimensions.</strong> Always output <code>width</code> and <code>height</code> attributes so the browser reserves space.</li>
+<li><strong>Reserve space for embeds and ads.</strong> Give iframes, videos and ad slots a fixed aspect ratio.</li>
+<li><strong>Load fonts carefully.</strong> Preloading the main font and using similar fallback fonts reduces text reflow.</li>
+<li><strong>Avoid inserting content above existing content.</strong> Cookie banners and notices should overlay the page or sit in reserved space.</li>
+</ul>
+<h2 id="core">What WordPress core already does for you</h2>
+<p>Recent WordPress versions handle part of this list automatically, so check what your theme might be undoing:</p>
+<ul>
+<li><strong>Native lazy-loading.</strong> Since WordPress 5.5, images output by core functions get <code>loading="lazy"</code>, and later versions skip it for images likely to be above the fold.</li>
+<li><strong>Automatic fetch priority.</strong> Since WordPress 6.3, core adds <code>fetchpriority="high"</code> to the image it judges most likely to be the LCP element.</li>
+<li><strong>Script loading strategies.</strong> Since WordPress 6.3, <code>wp_enqueue_script()</code> accepts a <code>strategy</code> of <code>defer</code> or <code>async</code>, so themes no longer need filters to defer scripts.</li>
+<li><strong>Responsive images.</strong> Images inserted through the media library get <code>srcset</code> and <code>sizes</code> automatically.</li>
+</ul>
+<p>Themes that print images with hard-coded <code>&lt;img&gt;</code> tags, or that load every script in the header, miss these benefits. Using core functions gets them for free.</p>
+<h2 id="theme">Theme-level habits that keep scores good</h2>
+<p>Speed is easier to keep than to fix later. In my <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a> I load CSS and JavaScript only for the blocks used on a page, keep the HTML shallow, and test every template on a mid-range phone before launch. Page builders can pass Core Web Vitals too, but they start with more code to remove, as I explain in <a href="/blog/custom-wordpress-theme-vs-page-builder/">custom theme vs. page builder</a>.</p>
+<h2 id="checklist">Quick checklist</h2>
+<ol>
+<li>LCP image is not lazy-loaded and has <code>fetchpriority="high"</code>.</li>
+<li>Images use <code>srcset</code>, modern formats and explicit dimensions.</li>
+<li>Fonts are self-hosted, preloaded and use <code>font-display: swap</code>.</li>
+<li>Unused plugins and third-party scripts are removed.</li>
+<li>Scripts load with <code>defer</code>, and only on pages that use them.</li>
+<li>Page caching, a current PHP version and a CDN are in place.</li>
+<li>Field data in PageSpeed Insights and Search Console is checked after each change.</li>
+</ol>
+<p>If your WordPress site is failing Core Web Vitals and you'd like help, <a href="mailto:lekecermjani@gmail.com">send me the URL</a>.</p>
+<h2 id="faq">FAQ</h2>
+{faq_html(faq)}'''
+posts.insert(0, dict(path=p,title="WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS",
+  desc="A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.",
+  eyebrow="Blog", h1="WordPress Core Web Vitals checklist.",
+  lede="How to measure and fix LCP, INP and CLS on a WordPress site, step by step.",
+  body=art_section([("what","What they measure"),("measure","Measure first"),("lcp","Fix LCP"),("inp","Fix INP"),("cls","Fix CLS"),("core","What core does"),("theme","Theme habits"),("checklist","Checklist"),("faq","FAQ")],inner),
+  crumbs=[("/","Home"),("/blog/","Blog"),(p,"WordPress Core Web Vitals checklist")],
+  ld_nodes=article_ld(p,"WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS","How to measure and fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift on WordPress.",date=UPD)+[faq_ld(SITE+p,faq)],
+  og_type="article", meta_line=NEW_META,
+  image_alt="Core Web Vitals thresholds: Largest Contentful Paint 2.5 seconds or less, Interaction to Next Paint 200 milliseconds or less, Cumulative Layout Shift 0.1 or less"))
+
+# ---------- F: ACF blocks vs flexible content ----------
+p="/blog/acf-blocks-vs-flexible-content/"
+faq=[("Do ACF blocks need ACF Pro?","Yes. ACF Blocks are an ACF Pro feature, like Flexible Content and Repeater fields."),
+("Can I use ACF blocks and flexible content on the same site?","Yes. Some sites use flexible content for structured templates such as service pages and ACF blocks for blog posts and landing pages. Keep each section's markup in a shared template part so both can reuse it."),
+("Can I convert flexible content layouts into ACF blocks later?","Yes, but the saved content needs migrating, because flexible content values are stored as post meta and block content is stored with the post. Plan a script to move existing pages, or rebuild them on staging."),
+("Are ACF blocks slower than core blocks on the front end?","Not by themselves. ACF blocks render on the server with PHP, so visitors receive ordinary HTML. Front-end speed depends on the template markup and on which CSS and JavaScript each block loads."),
+("Which is better for SEO?","Neither has an SEO advantage on its own. Both output whatever HTML your templates render, so headings, image markup and page speed depend on how the theme is built.")]
+inner=f'''<p class="answer">Use ACF flexible content when you want a structured, form-based editor that keeps every page on-brand and is quick to fill in. Use ACF blocks when editors want to work visually in the WordPress block editor (Gutenberg) and mix custom blocks with core blocks. Both need ACF Pro, and both can share the same section templates.</p>
+<h2 id="what">What each one is</h2>
+<p><strong>Flexible content</strong> is an ACF field type. You define a set of layouts (hero, text and image, testimonials, call to action), and editors add, fill in and reorder them in a panel below the title. The theme loops through the rows and renders a template for each one. My <a href="/blog/acf-flexible-content-guide/">ACF flexible content guide</a> covers the setup in detail.</p>
+<p><strong>ACF blocks</strong> are custom blocks for the WordPress block editor, built with PHP templates instead of React. Each block has its own ACF fields, and editors insert it like any other block, with a live preview on the canvas.</p>
+<p>A third option is a native block written in JavaScript and React with the WordPress block API. It gives the most control over the editing experience, but it takes more development time and a JavaScript build step. For most marketing and business sites, ACF blocks reach the same result with PHP skills a WordPress theme developer already has.</p>
+<h2 id="compare">Side-by-side comparison</h2>
+<table>
+<thead><tr><th scope="col">Aspect</th><th scope="col">Flexible content</th><th scope="col">ACF blocks</th></tr></thead>
+<tbody>
+<tr><td>Editor</td><td>Form fields in a panel under the title</td><td>Visual blocks in the block editor canvas</td></tr>
+<tr><td>Preview while editing</td><td>No, editors preview the page separately</td><td>Yes, blocks render on the canvas</td></tr>
+<tr><td>Mixing with core blocks</td><td>No, only your layouts</td><td>Yes, alongside paragraphs, images and other blocks</td></tr>
+<tr><td>Where values are saved</td><td>Post meta</td><td>With the block in the post content by default</td></tr>
+<tr><td>Design consistency</td><td>Very high, editors only fill in fields</td><td>High, but editors can combine blocks more freely</td></tr>
+<tr><td>Best for</td><td>Structured templates and content-heavy sites</td><td>Landing pages, blog posts and visual editors</td></tr>
+</tbody>
+</table>
+<h2 id="register">Registering an ACF block</h2>
+<p>Since ACF 6.0, blocks are registered with a standard <code>block.json</code> file. Create a folder in your theme, for example <code>blocks/testimonial/</code>, and add:</p>
+<pre><code>{{
+  "name": "acf/testimonial",
+  "title": "Testimonial",
+  "category": "formatting",
+  "icon": "format-quote",
+  "acf": {{
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }},
+  "supports": {{ "anchor": true }}
+}}</code></pre>
+<p>Then register it on <code>init</code> and create a field group whose location rule is "Block is equal to Testimonial":</p>
+<pre><code>add_action( 'init', function () {{
+    register_block_type( get_template_directory() . '/blocks/testimonial' );
+}} );</code></pre>
+<p>In <code>render.php</code>, read fields with <code>get_field()</code> as you would in any template. To share markup with a flexible content layout, call the same template part from both places and pass the field values as arguments.</p>
+<h2 id="choose">How to choose</h2>
+<h3>Choose flexible content when</h3>
+<ul>
+<li>Pages follow a clear set of section types, such as service or location pages.</li>
+<li>Editors value speed and consistency over visual freedom.</li>
+<li>The site uses the classic editor or disables the block editor for some post types.</li>
+</ul>
+<h3>Choose ACF blocks when</h3>
+<ul>
+<li>Editors want to see the page as they build it.</li>
+<li>Pages mix custom sections with ordinary text, images and embeds.</li>
+<li>You're building a block theme or want to follow the direction of WordPress core.</li>
+</ul>
+<h2 id="hybrid">A practical hybrid setup</h2>
+<p>On many sites the best answer is both. A common setup I use:</p>
+<ul>
+<li><strong>Structured post types</strong> (services, locations, team members) use flexible content or plain ACF fields, so every page follows the same pattern.</li>
+<li><strong>Blog posts and landing pages</strong> use the block editor with a small set of ACF blocks: a call to action, a testimonial, an FAQ and a comparison table.</li>
+<li><strong>Shared templates.</strong> Each section's HTML lives in one template part, for example <code>template-parts/sections/cta.php</code>, and both the flexible content loop and the block's <code>render.php</code> call it.</li>
+</ul>
+<p>This keeps the design consistent while giving writers the freedom they expect in the block editor.</p>
+<h2 id="editor">Making either option easy for editors</h2>
+<ul>
+<li><strong>Name things in plain language.</strong> "Image and text, image on the left" is clearer than "Media split A".</li>
+<li><strong>Add instructions to fields.</strong> A short note on image size or character count saves support requests later.</li>
+<li><strong>Use sensible defaults.</strong> Pre-fill button text, alignment and background so a new section looks right straight away.</li>
+<li><strong>Lock what shouldn't move.</strong> The block editor supports block locking and post type templates, so required sections can't be removed by accident.</li>
+<li><strong>Give block previews.</strong> An example preview in <code>block.json</code> helps editors pick the right block from the inserter.</li>
+</ul>
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Duplicating markup.</strong> Keep one template per section and reuse it, instead of writing the HTML twice.</li>
+<li><strong>Too many options.</strong> Every colour and spacing toggle is a way to drift off-brand. Offer only the choices the design needs.</li>
+<li><strong>Loading assets everywhere.</strong> Enqueue each block's CSS and JavaScript only when the block is on the page, which also helps <a href="/blog/wordpress-core-web-vitals-checklist/">Core Web Vitals</a>.</li>
+<li><strong>Renaming saved names.</strong> Changing a layout name or block name after content exists breaks the saved content.</li>
+</ul>
+<p>I build both approaches in <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>. If you're not sure which fits your team, <a href="mailto:lekecermjani@gmail.com">send me a short brief</a>.</p>
+<h2 id="faq">FAQ</h2>
+{faq_html(faq)}'''
+posts.insert(0, dict(path=p,title="ACF Blocks vs Flexible Content: Which Should You Use?",
+  desc="ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.",
+  eyebrow="Blog", h1="ACF blocks vs. flexible content.",
+  lede="Two ways to give editors custom sections in WordPress, and how to choose between them.",
+  body=art_section([("what","What each one is"),("compare","Comparison"),("register","Register a block"),("choose","How to choose"),("hybrid","Hybrid setup"),("editor","Editor tips"),("mistakes","Common mistakes"),("faq","FAQ")],inner),
+  crumbs=[("/","Home"),("/blog/","Blog"),(p,"ACF blocks vs flexible content")],
+  ld_nodes=article_ld(p,"ACF Blocks vs Flexible Content: Which Should You Use?","A comparison of ACF blocks and ACF flexible content for WordPress themes, with a block.json example.",date=UPD)+[faq_ld(SITE+p,faq)],
+  og_type="article", meta_line=NEW_META,
+  image_alt="Comparison of ACF flexible content and ACF blocks: form-based editor versus visual blocks in the WordPress block editor"))
 
 # ---------- blog index ----------
 p="/blog/"
-LABELS={"/blog/why-hire-a-web-developer-in-kosovo/":D_LABEL}
+LABELS={"/blog/why-hire-a-web-developer-in-kosovo/":D_LABEL,"/blog/wordpress-core-web-vitals-checklist/":UPD_LABEL,"/blog/acf-blocks-vs-flexible-content/":UPD_LABEL}
 cards="\n".join(f'<li><a href="{x["path"]}"><span class="kicker">{LABELS.get(x["path"],"November 26, 2026")}</span><h2>{x["h1"]}</h2><p>{x["desc"]}</p></a></li>' for x in posts)
-body=f'''
+body=section('''<p class="answer">This blog collects practical guides on building WordPress sites: custom themes, Advanced Custom Fields, WooCommerce, site speed and hiring a web developer in Kosovo. Each article is written from real project work and updated when WordPress or the tools change.</p>
+<p>I'm Leke Cermjani, a web developer in Prishtina. I write these notes for two groups: businesses deciding how to build or rebuild a site, and developers who want working examples they can copy into their own themes.</p>
+<h2 id="start">Where to start</h2>
+<h3>If you're planning a website</h3>
+<ul>
+<li><a href="/blog/why-hire-a-web-developer-in-kosovo/">Why hire a web developer in Kosovo</a>: what a developer adds over a template, and the benefits of working with one in Kosovo.</li>
+<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/">How to hire a web developer in Kosovo</a>: a checklist with a brief template, questions to ask and red flags.</li>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder</a>: speed, editing and cost compared.</li>
+</ul>
+<h3>If you're building with WordPress</h3>
+<ul>
+<li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a>: plan, register and render page sections with code.</li>
+<li><a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>: which editing model fits your project.</li>
+<li><a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>: fix LCP, INP and CLS on a WordPress theme.</li>
+</ul>
+<p>Need help with a project rather than an article? See my <a href="/services/">WordPress development services</a> or <a href="mailto:lekecermjani@gmail.com">send me a brief</a>.</p>''') + f'''
   <section class="sec services">
     <div class="wrap">
+      <div class="sec-head"><span class="tag">Articles</span><h2>All articles.</h2></div>
       <ul class="cards">
-{cards}
+{cards.replace("<h2>","<h3>").replace("</h2>","</h3>")}
       </ul>
     </div>
   </section>'''
 index=dict(path=p,title="WordPress Development Blog | Leke Cermjani",
-  desc="Practical articles on WordPress development, ACF, WooCommerce and hiring a web developer in Kosovo, by Leke Cermjani.",
+  desc="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.",
   eyebrow="Blog", h1="Notes on WordPress development.",
   lede="Practical guides on custom themes, ACF, WooCommerce and working with a web developer in Kosovo.",
-  body=body, crumbs=[("/","Home"),(p,"Blog")],
+  body=body, crumbs=[("/","Home"),(p,"Blog")], image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo",
   ld_nodes=[{"@type":"Blog","@id":SITE+p+"#blog","url":SITE+p,"name":"Leke Cermjani's WordPress development blog","author":{"@id":PERSON},"inLanguage":"en",
     "blogPost":[{"@id":SITE+x["path"]+"#article"} for x in posts]}])
 posts_all = posts+[index]

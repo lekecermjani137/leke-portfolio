@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WordPress Development Blog | Leke Cermjani</title>
-<meta name="description" content="Practical articles on WordPress development, ACF, WooCommerce and hiring a web developer in Kosovo, by Leke Cermjani.">
+<meta name="description" content="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.">
 <meta name="author" content="Leke Cermjani">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#111111">
@@ -26,15 +26,16 @@
 <meta property="og:site_name" content="Leke Cermjani">
 <meta property="og:url" content="https://leke.dev/blog/">
 <meta property="og:title" content="WordPress Development Blog | Leke Cermjani">
-<meta property="og:description" content="Practical articles on WordPress development, ACF, WooCommerce and hiring a web developer in Kosovo, by Leke Cermjani.">
-<meta property="og:image" content="https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg">
+<meta property="og:description" content="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.">
+<meta property="og:image" content="https://leke.dev/images/og/blog.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WordPress Development Blog | Leke Cermjani">
-<meta name="twitter:description" content="Practical articles on WordPress development, ACF, WooCommerce and hiring a web developer in Kosovo, by Leke Cermjani.">
-<meta name="twitter:image" content="https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg">
+<meta name="twitter:description" content="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.">
+<meta name="twitter:image" content="https://leke.dev/images/og/blog.jpg">
+<meta property="og:image:alt" content="Leke Cermjani&#x27;s WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -67,6 +68,12 @@
    "inLanguage": "en",
    "blogPost": [
     {
+     "@id": "https://leke.dev/blog/acf-blocks-vs-flexible-content/#article"
+    },
+    {
+     "@id": "https://leke.dev/blog/wordpress-core-web-vitals-checklist/#article"
+    },
+    {
      "@id": "https://leke.dev/blog/why-hire-a-web-developer-in-kosovo/#article"
     },
     {
@@ -83,9 +90,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -116,16 +122,43 @@
       <h1>Notes on WordPress development.</h1>
       <p class="lede">Practical guides on custom themes, ACF, WooCommerce and working with a web developer in Kosovo.</p>
       
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog.webp"><img src="/images/og/blog.jpg" alt="Leke Cermjani&#x27;s WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
+  <section class="sec light">
+    <div class="wrap layout">
+      <div></div>
+      <div class="prose">
+<p class="answer">This blog collects practical guides on building WordPress sites: custom themes, Advanced Custom Fields, WooCommerce, site speed and hiring a web developer in Kosovo. Each article is written from real project work and updated when WordPress or the tools change.</p>
+<p>I'm Leke Cermjani, a web developer in Prishtina. I write these notes for two groups: businesses deciding how to build or rebuild a site, and developers who want working examples they can copy into their own themes.</p>
+<h2 id="start">Where to start</h2>
+<h3>If you're planning a website</h3>
+<ul>
+<li><a href="/blog/why-hire-a-web-developer-in-kosovo/">Why hire a web developer in Kosovo</a>: what a developer adds over a template, and the benefits of working with one in Kosovo.</li>
+<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/">How to hire a web developer in Kosovo</a>: a checklist with a brief template, questions to ask and red flags.</li>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder</a>: speed, editing and cost compared.</li>
+</ul>
+<h3>If you're building with WordPress</h3>
+<ul>
+<li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a>: plan, register and render page sections with code.</li>
+<li><a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>: which editing model fits your project.</li>
+<li><a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>: fix LCP, INP and CLS on a WordPress theme.</li>
+</ul>
+<p>Need help with a project rather than an article? See my <a href="/services/">WordPress development services</a> or <a href="mailto:lekecermjani@gmail.com">send me a brief</a>.</p>
+      </div>
+    </div>
+  </section>
   <section class="sec services">
     <div class="wrap">
+      <div class="sec-head"><span class="tag">Articles</span><h2>All articles.</h2></div>
       <ul class="cards">
-<li><a href="/blog/why-hire-a-web-developer-in-kosovo/"><span class="kicker">December 9, 2026</span><h2>Why hire a web developer in Kosovo.</h2><p>Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.</p></a></li>
-<li><a href="/blog/custom-wordpress-theme-vs-page-builder/"><span class="kicker">November 26, 2026</span><h2>Custom WordPress theme vs. page builder.</h2><p>Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.</p></a></li>
-<li><a href="/blog/acf-flexible-content-guide/"><span class="kicker">November 26, 2026</span><h2>ACF flexible content: a practical guide.</h2><p>How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.</p></a></li>
-<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/"><span class="kicker">November 26, 2026</span><h2>How to hire a web developer in Kosovo.</h2><p>A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.</p></a></li>
+<li><a href="/blog/acf-blocks-vs-flexible-content/"><span class="kicker">December 10, 2026</span><h3>ACF blocks vs. flexible content.</h3><p>ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.</p></a></li>
+<li><a href="/blog/wordpress-core-web-vitals-checklist/"><span class="kicker">December 10, 2026</span><h3>WordPress Core Web Vitals checklist.</h3><p>A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.</p></a></li>
+<li><a href="/blog/why-hire-a-web-developer-in-kosovo/"><span class="kicker">December 9, 2026</span><h3>Why hire a web developer in Kosovo.</h3><p>Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.</p></a></li>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/"><span class="kicker">November 26, 2026</span><h3>Custom WordPress theme vs. page builder.</h3><p>Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.</p></a></li>
+<li><a href="/blog/acf-flexible-content-guide/"><span class="kicker">November 26, 2026</span><h3>ACF flexible content: a practical guide.</h3><p>How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.</p></a></li>
+<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/"><span class="kicker">November 26, 2026</span><h3>How to hire a web developer in Kosovo.</h3><p>A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.</p></a></li>
       </ul>
     </div>
   </section>
@@ -143,7 +176,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Pristina</span>
+  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
     <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav></div>
 </footer>
 <script src="/assets/site.js" defer></script>

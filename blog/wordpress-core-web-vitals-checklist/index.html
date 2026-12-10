@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0HBZBQ1VY0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0HBZBQ1VY0');
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a) return; var h = a.getAttribute('href'); if(h.indexOf('mailto:')===0) gtag('event','contact_email'); else if(h.indexOf('tel:')===0) gtag('event','contact_phone'); });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS</title>
+<meta name="description" content="A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.">
+<meta name="author" content="Leke Cermjani">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://leke.dev/blog/wordpress-core-web-vitals-checklist/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Leke Cermjani">
+<meta property="og:url" content="https://leke.dev/blog/wordpress-core-web-vitals-checklist/">
+<meta property="og:title" content="WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS">
+<meta property="og:description" content="A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.">
+<meta property="og:image" content="https://leke.dev/images/og/blog-wordpress-core-web-vitals-checklist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS">
+<meta name="twitter:description" content="A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.">
+<meta name="twitter:image" content="https://leke.dev/images/og/blog-wordpress-core-web-vitals-checklist.jpg">
+<meta property="og:image:alt" content="Core Web Vitals thresholds: Largest Contentful Paint 2.5 seconds or less, Interaction to Next Paint 200 milliseconds or less, Cumulative Layout Shift 0.1 or less">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://leke.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://leke.dev/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "WordPress Core Web Vitals checklist",
+     "item": "https://leke.dev/blog/wordpress-core-web-vitals-checklist/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://leke.dev/blog/wordpress-core-web-vitals-checklist/#article",
+   "mainEntityOfPage": "https://leke.dev/blog/wordpress-core-web-vitals-checklist/",
+   "url": "https://leke.dev/blog/wordpress-core-web-vitals-checklist/",
+   "headline": "WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS",
+   "description": "How to measure and fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift on WordPress.",
+   "image": "https://leke.dev/images/og/blog-wordpress-core-web-vitals-checklist.jpg",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://leke.dev/#person"
+   },
+   "publisher": {
+    "@id": "https://leke.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://leke.dev/blog/#blog"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://leke.dev/blog/wordpress-core-web-vitals-checklist/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What are good Core Web Vitals scores?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google considers a page good when Largest Contentful Paint is 2.5 seconds or less, Interaction to Next Paint is 200 milliseconds or less, and Cumulative Layout Shift is 0.1 or less, measured at the 75th percentile of real visits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my PageSpeed score different every time I test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The score at the top of PageSpeed Insights comes from a single lab test, which varies with network and server conditions. The field data section, based on real Chrome users, is more stable and is what Core Web Vitals assessments use."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a caching plugin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most WordPress sites benefit from page caching, either from the host or from a plugin. Use one caching layer, not several, and test that logged-in pages, carts and forms still work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will a faster site rank higher?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Core Web Vitals are one of many signals Google uses, and content relevance matters more. A faster site still helps visitors stay, read and convert, so it's worth the work either way."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="mono" aria-label="LC, Leke Cermjani, home"><span>LC</span></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">WordPress Core Web Vitals checklist</li></ol></nav>
+      <p class="role">Blog</p>
+      <h1>WordPress Core Web Vitals checklist.</h1>
+      <p class="lede">How to measure and fix LCP, INP and CLS on a WordPress site, step by step.</p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-wordpress-core-web-vitals-checklist.webp"><img src="/images/og/blog-wordpress-core-web-vitals-checklist.jpg" alt="Core Web Vitals thresholds: Largest Contentful Paint 2.5 seconds or less, Interaction to Next Paint 200 milliseconds or less, Cumulative Layout Shift 0.1 or less" width="1200" height="630" decoding="async"></picture></figure>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap layout">
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what">What they measure</a></li><li><a href="#measure">Measure first</a></li><li><a href="#lcp">Fix LCP</a></li><li><a href="#inp">Fix INP</a></li><li><a href="#cls">Fix CLS</a></li><li><a href="#core">What core does</a></li><li><a href="#theme">Theme habits</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <article class="prose">
+<p class="answer">To pass Core Web Vitals on WordPress, make the largest image or heading load fast (LCP), keep JavaScript light so taps and clicks respond quickly (INP), and reserve space for images, fonts and embeds so nothing jumps (CLS). Most fixes happen in the theme: image sizes, font loading, script loading and fewer plugins.</p>
+<h2 id="what">What Core Web Vitals measure</h2>
+<p><a href="https://web.dev/articles/vitals" rel="noopener" target="_blank">Core Web Vitals</a> are three metrics Google uses to describe page experience. Each has a "good" threshold, measured at the 75th percentile of real page loads:</p>
+<table>
+<thead><tr><th scope="col">Metric</th><th scope="col">What it measures</th><th scope="col">Good</th></tr></thead>
+<tbody>
+<tr><td>Largest Contentful Paint (LCP)</td><td>How long the main image or text block takes to appear</td><td>2.5 s or less</td></tr>
+<tr><td>Interaction to Next Paint (INP)</td><td>How quickly the page responds to clicks, taps and key presses</td><td>200 ms or less</td></tr>
+<tr><td>Cumulative Layout Shift (CLS)</td><td>How much visible content moves while the page loads</td><td>0.1 or less</td></tr>
+</tbody>
+</table>
+<p>INP replaced First Input Delay (FID) as a Core Web Vital in March 2024, so older guides that mention FID are out of date.</p>
+<h2 id="measure">Measure before you change anything</h2>
+<ol>
+<li>Run your key templates (home, a service page, a blog post, a product page) through <a href="https://pagespeed.web.dev/" rel="noopener" target="_blank">PageSpeed Insights</a>.</li>
+<li>Read the field data first. It shows what real visitors experience. The lab score below it is a single test and is best used for debugging.</li>
+<li>Check the Core Web Vitals report in Google Search Console to see which groups of URLs fail and on which metric.</li>
+<li>Write down the numbers per template, so you can prove each change helped.</li>
+</ol>
+<h2 id="lcp">Fix Largest Contentful Paint (LCP)</h2>
+<ul>
+<li><strong>Find the LCP element.</strong> PageSpeed Insights names it. On most WordPress sites it's the hero image or the H1.</li>
+<li><strong>Don't lazy-load it.</strong> Lazy-loading the hero image delays it. Add <code>fetchpriority="high"</code> to the LCP image and keep <code>loading="lazy"</code> for images further down.</li>
+<li><strong>Serve the right size.</strong> Use <code>wp_get_attachment_image()</code> so WordPress outputs <code>srcset</code> and <code>sizes</code>, and register image sizes that match your layout.</li>
+<li><strong>Use modern formats.</strong> WebP or AVIF images are usually much smaller than JPEG or PNG at the same quality.</li>
+<li><strong>Self-host and preload fonts.</strong> If the LCP element is text, a slow web font delays it. Host fonts on your own domain, preload the main file and use <code>font-display: swap</code>.</li>
+<li><strong>Speed up the server.</strong> Page caching, a current PHP version and a CDN cut the time before the browser receives any HTML.</li>
+</ul>
+<h2 id="inp">Fix Interaction to Next Paint (INP)</h2>
+<ul>
+<li><strong>Audit plugins.</strong> Each plugin can add scripts to every page. Remove ones you don't use and load others only on the pages that need them.</li>
+<li><strong>Defer non-critical JavaScript.</strong> Load scripts with <code>defer</code> and avoid large libraries for small effects.</li>
+<li><strong>Limit third-party tags.</strong> Chat widgets, heat maps and ad scripts often cause the worst delays. Keep only the ones you use.</li>
+<li><strong>Keep event handlers short.</strong> Break long tasks into smaller pieces so the browser can respond between them.</li>
+</ul>
+<h2 id="cls">Fix Cumulative Layout Shift (CLS)</h2>
+<ul>
+<li><strong>Set image dimensions.</strong> Always output <code>width</code> and <code>height</code> attributes so the browser reserves space.</li>
+<li><strong>Reserve space for embeds and ads.</strong> Give iframes, videos and ad slots a fixed aspect ratio.</li>
+<li><strong>Load fonts carefully.</strong> Preloading the main font and using similar fallback fonts reduces text reflow.</li>
+<li><strong>Avoid inserting content above existing content.</strong> Cookie banners and notices should overlay the page or sit in reserved space.</li>
+</ul>
+<h2 id="core">What WordPress core already does for you</h2>
+<p>Recent WordPress versions handle part of this list automatically, so check what your theme might be undoing:</p>
+<ul>
+<li><strong>Native lazy-loading.</strong> Since WordPress 5.5, images output by core functions get <code>loading="lazy"</code>, and later versions skip it for images likely to be above the fold.</li>
+<li><strong>Automatic fetch priority.</strong> Since WordPress 6.3, core adds <code>fetchpriority="high"</code> to the image it judges most likely to be the LCP element.</li>
+<li><strong>Script loading strategies.</strong> Since WordPress 6.3, <code>wp_enqueue_script()</code> accepts a <code>strategy</code> of <code>defer</code> or <code>async</code>, so themes no longer need filters to defer scripts.</li>
+<li><strong>Responsive images.</strong> Images inserted through the media library get <code>srcset</code> and <code>sizes</code> automatically.</li>
+</ul>
+<p>Themes that print images with hard-coded <code>&lt;img&gt;</code> tags, or that load every script in the header, miss these benefits. Using core functions gets them for free.</p>
+<h2 id="theme">Theme-level habits that keep scores good</h2>
+<p>Speed is easier to keep than to fix later. In my <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a> I load CSS and JavaScript only for the blocks used on a page, keep the HTML shallow, and test every template on a mid-range phone before launch. Page builders can pass Core Web Vitals too, but they start with more code to remove, as I explain in <a href="/blog/custom-wordpress-theme-vs-page-builder/">custom theme vs. page builder</a>.</p>
+<h2 id="checklist">Quick checklist</h2>
+<ol>
+<li>LCP image is not lazy-loaded and has <code>fetchpriority="high"</code>.</li>
+<li>Images use <code>srcset</code>, modern formats and explicit dimensions.</li>
+<li>Fonts are self-hosted, preloaded and use <code>font-display: swap</code>.</li>
+<li>Unused plugins and third-party scripts are removed.</li>
+<li>Scripts load with <code>defer</code>, and only on pages that use them.</li>
+<li>Page caching, a current PHP version and a CDN are in place.</li>
+<li>Field data in PageSpeed Insights and Search Console is checked after each change.</li>
+</ol>
+<p>If your WordPress site is failing Core Web Vitals and you'd like help, <a href="mailto:lekecermjani@gmail.com">send me the URL</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>What are good Core Web Vitals scores?</h3>
+<p>Google considers a page good when Largest Contentful Paint is 2.5 seconds or less, Interaction to Next Paint is 200 milliseconds or less, and Cumulative Layout Shift is 0.1 or less, measured at the 75th percentile of real visits.</p>
+<h3>Why is my PageSpeed score different every time I test?</h3>
+<p>The score at the top of PageSpeed Insights comes from a single lab test, which varies with network and server conditions. The field data section, based on real Chrome users, is more stable and is what Core Web Vitals assessments use.</p>
+<h3>Do I need a caching plugin?</h3>
+<p>Most WordPress sites benefit from page caching, either from the host or from a plugin. Use one caching layer, not several, and test that logged-in pages, carts and forms still work.</p>
+<h3>Will a faster site rank higher?</h3>
+<p>Core Web Vitals are one of many signals Google uses, and content relevance matters more. A faster site still helps visitors stay, read and convert, so it's worth the work either way.</p>
+<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec contact cta-band">
+    <div class="wrap">
+      <h2>Have a site in mind? <em>Let’s talk.</em></h2>
+      <div class="contact-row">
+        <a class="btn solid" href="mailto:lekecermjani@gmail.com">Send an email</a>
+        <a class="btn ghost" href="tel:+38345665669">Call +383 45 665 669</a>
+        <a class="btn ghost" href="/#work">See my work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
+    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

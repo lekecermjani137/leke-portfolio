@@ -1,11 +1,11 @@
 # Leke Cermjani, Web Developer in Kosovo
 
-> Leke Cermjani is a web developer based in Pristina, Kosovo. He builds custom WordPress themes from Figma and Adobe XD designs, makes them editable with Advanced Custom Fields (ACF), and develops WooCommerce stores and AI-powered site features. 5+ years of experience and 200+ completed projects.
+> Leke Cermjani is a web developer based in Prishtina, Kosovo. He builds custom WordPress themes from Figma and Adobe XD designs, makes them editable with Advanced Custom Fields (ACF), and develops WooCommerce stores and AI-powered site features. 5+ years of experience and 200+ completed projects.
 
 ## Profile
-- Location: Pristina, Kosovo (works with clients in Kosovo and remotely with teams abroad)
+- Location: Prishtina, Kosovo (works with clients in Kosovo and remotely with teams abroad)
 - Current role: Web Developer at Hennessey Digital (remote, USA), Mar 2022 to present
-- Previous: Frakton, Pristina (Sep 2021 to Apr 2022); BBROS, Pristina (Jun 2020 to Sep 2021)
+- Previous: Frakton, Prishtina (Sep 2021 to Apr 2022); BBROS, Prishtina (Jun 2020 to Sep 2021)
 - Education: Bachelor in Computer Science and Engineering, University of Business and Technology
 
 ## Services
@@ -24,16 +24,18 @@
 
 ## Pages
 - [Albanian version / Shqip](https://leke.dev/sq/)
-- [Why Hire a Web Developer in Kosovo? 8 Benefits](https://leke.dev/blog/why-hire-a-web-developer-in-kosovo/): Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.
 - [WordPress Developer in Kosovo | Leke Cermjani, Prishtina](https://leke.dev/wordpress-developer-kosovo/): Hire a WordPress developer in Kosovo. Leke Cermjani builds custom WordPress themes, ACF and WooCommerce sites from Prishtina for local and remote clients.
 - [Custom WordPress Theme Development | Leke Cermjani](https://leke.dev/services/custom-wordpress-theme-development/): Hand-coded custom WordPress themes built from your Figma or Adobe XD design and made editable with ACF. Fast, clean code from a web developer in Kosovo.
 - [WooCommerce Development | Leke Cermjani, Kosovo](https://leke.dev/services/woocommerce-development/): Custom WooCommerce stores with branded product, cart and checkout pages, built on hand-coded WordPress themes by Leke Cermjani, web developer in Kosovo.
 - [Figma to WordPress Development | Leke Cermjani](https://leke.dev/services/figma-to-wordpress/): Turn your Figma or Adobe XD design into a responsive, pixel-accurate WordPress site, editable with ACF. Built by Leke Cermjani, web developer in Kosovo.
 - [WordPress Development Services | Leke Cermjani, Kosovo](https://leke.dev/services/): WordPress development services from Leke Cermjani, web developer in Kosovo: custom themes, WooCommerce, Figma to WordPress, ACF, speed and AI features.
+- [ACF Blocks vs Flexible Content: Which Should You Use?](https://leke.dev/blog/acf-blocks-vs-flexible-content/): ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.
+- [WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS](https://leke.dev/blog/wordpress-core-web-vitals-checklist/): A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.
+- [Why Hire a Web Developer in Kosovo? 8 Benefits](https://leke.dev/blog/why-hire-a-web-developer-in-kosovo/): Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.
 - [Custom WordPress Theme vs Page Builder: Which to Choose?](https://leke.dev/blog/custom-wordpress-theme-vs-page-builder/): Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.
-- [ACF Flexible Content: A Practical Guide for WordPress](https://leke.dev/blog/acf-flexible-content-guide/): What ACF flexible content is, how to plan layouts, build the field group and render sections in a WordPress theme, with code and editor tips.
+- [ACF Flexible Content: A Practical Guide with Code Examples](https://leke.dev/blog/acf-flexible-content-guide/): How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.
 - [How to Hire a Web Developer in Kosovo (Checklist)](https://leke.dev/blog/how-to-hire-a-web-developer-in-kosovo/): A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.
-- [WordPress Development Blog | Leke Cermjani](https://leke.dev/blog/): Practical articles on WordPress development, ACF, WooCommerce and hiring a web developer in Kosovo, by Leke Cermjani.
+- [WordPress Development Blog | Leke Cermjani](https://leke.dev/blog/): Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.
 
 ## Contact
 - Email: lekecermjani@gmail.com

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0HBZBQ1VY0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0HBZBQ1VY0');
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a) return; var h = a.getAttribute('href'); if(h.indexOf('mailto:')===0) gtag('event','contact_email'); else if(h.indexOf('tel:')===0) gtag('event','contact_phone'); });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACF Blocks vs Flexible Content: Which Should You Use?</title>
+<meta name="description" content="ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.">
+<meta name="author" content="Leke Cermjani">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://leke.dev/blog/acf-blocks-vs-flexible-content/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Leke Cermjani">
+<meta property="og:url" content="https://leke.dev/blog/acf-blocks-vs-flexible-content/">
+<meta property="og:title" content="ACF Blocks vs Flexible Content: Which Should You Use?">
+<meta property="og:description" content="ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.">
+<meta property="og:image" content="https://leke.dev/images/og/blog-acf-blocks-vs-flexible-content.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACF Blocks vs Flexible Content: Which Should You Use?">
+<meta name="twitter:description" content="ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.">
+<meta name="twitter:image" content="https://leke.dev/images/og/blog-acf-blocks-vs-flexible-content.jpg">
+<meta property="og:image:alt" content="Comparison of ACF flexible content and ACF blocks: form-based editor versus visual blocks in the WordPress block editor">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://leke.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://leke.dev/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ACF blocks vs flexible content",
+     "item": "https://leke.dev/blog/acf-blocks-vs-flexible-content/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://leke.dev/blog/acf-blocks-vs-flexible-content/#article",
+   "mainEntityOfPage": "https://leke.dev/blog/acf-blocks-vs-flexible-content/",
+   "url": "https://leke.dev/blog/acf-blocks-vs-flexible-content/",
+   "headline": "ACF Blocks vs Flexible Content: Which Should You Use?",
+   "description": "A comparison of ACF blocks and ACF flexible content for WordPress themes, with a block.json example.",
+   "image": "https://leke.dev/images/og/blog-acf-blocks-vs-flexible-content.jpg",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://leke.dev/#person"
+   },
+   "publisher": {
+    "@id": "https://leke.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://leke.dev/blog/#blog"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://leke.dev/blog/acf-blocks-vs-flexible-content/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do ACF blocks need ACF Pro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. ACF Blocks are an ACF Pro feature, like Flexible Content and Repeater fields."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use ACF blocks and flexible content on the same site?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Some sites use flexible content for structured templates such as service pages and ACF blocks for blog posts and landing pages. Keep each section's markup in a shared template part so both can reuse it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I convert flexible content layouts into ACF blocks later?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, but the saved content needs migrating, because flexible content values are stored as post meta and block content is stored with the post. Plan a script to move existing pages, or rebuild them on staging."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are ACF blocks slower than core blocks on the front end?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not by themselves. ACF blocks render on the server with PHP, so visitors receive ordinary HTML. Front-end speed depends on the template markup and on which CSS and JavaScript each block loads."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which is better for SEO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Neither has an SEO advantage on its own. Both output whatever HTML your templates render, so headings, image markup and page speed depend on how the theme is built."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="mono" aria-label="LC, Leke Cermjani, home"><span>LC</span></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">ACF blocks vs flexible content</li></ol></nav>
+      <p class="role">Blog</p>
+      <h1>ACF blocks vs. flexible content.</h1>
+      <p class="lede">Two ways to give editors custom sections in WordPress, and how to choose between them.</p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-acf-blocks-vs-flexible-content.webp"><img src="/images/og/blog-acf-blocks-vs-flexible-content.jpg" alt="Comparison of ACF flexible content and ACF blocks: form-based editor versus visual blocks in the WordPress block editor" width="1200" height="630" decoding="async"></picture></figure>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap layout">
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what">What each one is</a></li><li><a href="#compare">Comparison</a></li><li><a href="#register">Register a block</a></li><li><a href="#choose">How to choose</a></li><li><a href="#hybrid">Hybrid setup</a></li><li><a href="#editor">Editor tips</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <article class="prose">
+<p class="answer">Use ACF flexible content when you want a structured, form-based editor that keeps every page on-brand and is quick to fill in. Use ACF blocks when editors want to work visually in the WordPress block editor (Gutenberg) and mix custom blocks with core blocks. Both need ACF Pro, and both can share the same section templates.</p>
+<h2 id="what">What each one is</h2>
+<p><strong>Flexible content</strong> is an ACF field type. You define a set of layouts (hero, text and image, testimonials, call to action), and editors add, fill in and reorder them in a panel below the title. The theme loops through the rows and renders a template for each one. My <a href="/blog/acf-flexible-content-guide/">ACF flexible content guide</a> covers the setup in detail.</p>
+<p><strong>ACF blocks</strong> are custom blocks for the WordPress block editor, built with PHP templates instead of React. Each block has its own ACF fields, and editors insert it like any other block, with a live preview on the canvas.</p>
+<p>A third option is a native block written in JavaScript and React with the WordPress block API. It gives the most control over the editing experience, but it takes more development time and a JavaScript build step. For most marketing and business sites, ACF blocks reach the same result with PHP skills a WordPress theme developer already has.</p>
+<h2 id="compare">Side-by-side comparison</h2>
+<table>
+<thead><tr><th scope="col">Aspect</th><th scope="col">Flexible content</th><th scope="col">ACF blocks</th></tr></thead>
+<tbody>
+<tr><td>Editor</td><td>Form fields in a panel under the title</td><td>Visual blocks in the block editor canvas</td></tr>
+<tr><td>Preview while editing</td><td>No, editors preview the page separately</td><td>Yes, blocks render on the canvas</td></tr>
+<tr><td>Mixing with core blocks</td><td>No, only your layouts</td><td>Yes, alongside paragraphs, images and other blocks</td></tr>
+<tr><td>Where values are saved</td><td>Post meta</td><td>With the block in the post content by default</td></tr>
+<tr><td>Design consistency</td><td>Very high, editors only fill in fields</td><td>High, but editors can combine blocks more freely</td></tr>
+<tr><td>Best for</td><td>Structured templates and content-heavy sites</td><td>Landing pages, blog posts and visual editors</td></tr>
+</tbody>
+</table>
+<h2 id="register">Registering an ACF block</h2>
+<p>Since ACF 6.0, blocks are registered with a standard <code>block.json</code> file. Create a folder in your theme, for example <code>blocks/testimonial/</code>, and add:</p>
+<pre><code>{
+  "name": "acf/testimonial",
+  "title": "Testimonial",
+  "category": "formatting",
+  "icon": "format-quote",
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": { "anchor": true }
+}</code></pre>
+<p>Then register it on <code>init</code> and create a field group whose location rule is "Block is equal to Testimonial":</p>
+<pre><code>add_action( 'init', function () {
+    register_block_type( get_template_directory() . '/blocks/testimonial' );
+} );</code></pre>
+<p>In <code>render.php</code>, read fields with <code>get_field()</code> as you would in any template. To share markup with a flexible content layout, call the same template part from both places and pass the field values as arguments.</p>
+<h2 id="choose">How to choose</h2>
+<h3>Choose flexible content when</h3>
+<ul>
+<li>Pages follow a clear set of section types, such as service or location pages.</li>
+<li>Editors value speed and consistency over visual freedom.</li>
+<li>The site uses the classic editor or disables the block editor for some post types.</li>
+</ul>
+<h3>Choose ACF blocks when</h3>
+<ul>
+<li>Editors want to see the page as they build it.</li>
+<li>Pages mix custom sections with ordinary text, images and embeds.</li>
+<li>You're building a block theme or want to follow the direction of WordPress core.</li>
+</ul>
+<h2 id="hybrid">A practical hybrid setup</h2>
+<p>On many sites the best answer is both. A common setup I use:</p>
+<ul>
+<li><strong>Structured post types</strong> (services, locations, team members) use flexible content or plain ACF fields, so every page follows the same pattern.</li>
+<li><strong>Blog posts and landing pages</strong> use the block editor with a small set of ACF blocks: a call to action, a testimonial, an FAQ and a comparison table.</li>
+<li><strong>Shared templates.</strong> Each section's HTML lives in one template part, for example <code>template-parts/sections/cta.php</code>, and both the flexible content loop and the block's <code>render.php</code> call it.</li>
+</ul>
+<p>This keeps the design consistent while giving writers the freedom they expect in the block editor.</p>
+<h2 id="editor">Making either option easy for editors</h2>
+<ul>
+<li><strong>Name things in plain language.</strong> "Image and text, image on the left" is clearer than "Media split A".</li>
+<li><strong>Add instructions to fields.</strong> A short note on image size or character count saves support requests later.</li>
+<li><strong>Use sensible defaults.</strong> Pre-fill button text, alignment and background so a new section looks right straight away.</li>
+<li><strong>Lock what shouldn't move.</strong> The block editor supports block locking and post type templates, so required sections can't be removed by accident.</li>
+<li><strong>Give block previews.</strong> An example preview in <code>block.json</code> helps editors pick the right block from the inserter.</li>
+</ul>
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Duplicating markup.</strong> Keep one template per section and reuse it, instead of writing the HTML twice.</li>
+<li><strong>Too many options.</strong> Every colour and spacing toggle is a way to drift off-brand. Offer only the choices the design needs.</li>
+<li><strong>Loading assets everywhere.</strong> Enqueue each block's CSS and JavaScript only when the block is on the page, which also helps <a href="/blog/wordpress-core-web-vitals-checklist/">Core Web Vitals</a>.</li>
+<li><strong>Renaming saved names.</strong> Changing a layout name or block name after content exists breaks the saved content.</li>
+</ul>
+<p>I build both approaches in <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>. If you're not sure which fits your team, <a href="mailto:lekecermjani@gmail.com">send me a short brief</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Do ACF blocks need ACF Pro?</h3>
+<p>Yes. ACF Blocks are an ACF Pro feature, like Flexible Content and Repeater fields.</p>
+<h3>Can I use ACF blocks and flexible content on the same site?</h3>
+<p>Yes. Some sites use flexible content for structured templates such as service pages and ACF blocks for blog posts and landing pages. Keep each section's markup in a shared template part so both can reuse it.</p>
+<h3>Can I convert flexible content layouts into ACF blocks later?</h3>
+<p>Yes, but the saved content needs migrating, because flexible content values are stored as post meta and block content is stored with the post. Plan a script to move existing pages, or rebuild them on staging.</p>
+<h3>Are ACF blocks slower than core blocks on the front end?</h3>
+<p>Not by themselves. ACF blocks render on the server with PHP, so visitors receive ordinary HTML. Front-end speed depends on the template markup and on which CSS and JavaScript each block loads.</p>
+<h3>Which is better for SEO?</h3>
+<p>Neither has an SEO advantage on its own. Both output whatever HTML your templates render, so headings, image markup and page speed depend on how the theme is built.</p>
+<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec contact cta-band">
+    <div class="wrap">
+      <h2>Have a site in mind? <em>Let’s talk.</em></h2>
+      <div class="contact-row">
+        <a class="btn solid" href="mailto:lekecermjani@gmail.com">Send an email</a>
+        <a class="btn ghost" href="tel:+38345665669">Call +383 45 665 669</a>
+        <a class="btn ghost" href="/#work">See my work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
+    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

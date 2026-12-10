@@ -27,14 +27,15 @@
 <meta property="og:url" content="https://leke.dev/blog/acf-flexible-content-guide/">
 <meta property="og:title" content="ACF Flexible Content: A Practical Guide with Code Examples">
 <meta property="og:description" content="How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.">
-<meta property="og:image" content="https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg">
+<meta property="og:image" content="https://leke.dev/images/og/blog-acf-flexible-content-guide.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ACF Flexible Content: A Practical Guide with Code Examples">
 <meta name="twitter:description" content="How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.">
-<meta name="twitter:image" content="https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg">
+<meta name="twitter:image" content="https://leke.dev/images/og/blog-acf-flexible-content-guide.jpg">
+<meta property="og:image:alt" content="Diagram of an ACF flexible content field: a page built from stacked hero, text and image, and call-to-action layouts">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -69,7 +70,7 @@
    "url": "https://leke.dev/blog/acf-flexible-content-guide/",
    "headline": "ACF Flexible Content: A Practical Guide with Code Examples",
    "description": "How to plan, build, register and render ACF flexible content layouts in a WordPress theme.",
-   "image": "https://leke.dev/images/og-leke-cermjani-web-developer-kosovo.jpg",
+   "image": "https://leke.dev/images/og/blog-acf-flexible-content-guide.jpg",
    "datePublished": "2026-11-26",
    "dateModified": "2026-12-09",
    "inLanguage": "en",
@@ -156,9 +157,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -189,6 +189,7 @@
       <h1>ACF flexible content: a practical guide.</h1>
       <p class="lede">How to plan, build and render editable page sections in WordPress with Advanced Custom Fields.</p>
       <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-09">December 9, 2026</time></p>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-acf-flexible-content-guide.webp"><img src="/images/og/blog-acf-flexible-content-guide.jpg" alt="Diagram of an ACF flexible content field: a page built from stacked hero, text and image, and call-to-action layouts" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
@@ -307,7 +308,7 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
 <p>Each saved row stores its layout name, so renaming a layout's name (not just its label) can make existing rows stop rendering. Change the label freely, but treat the name as permanent once content exists.</p>
 <h3>Can I register flexible content fields in code?</h3>
 <p>Yes. Use acf_add_local_field_group() on the acf/init hook, as in the example above, or use ACF's Local JSON feature. Both keep your fields in version control.</p>
-<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Pristina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
+<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
       </article>
     </div>
   </section>
@@ -325,7 +326,7 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
 </main>
 
 <footer>
-  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Pristina</span>
+  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
     <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav></div>
 </footer>
 <script src="/assets/site.js" defer></script>

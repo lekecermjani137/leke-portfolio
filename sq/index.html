@@ -27,7 +27,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="/images/leke-cermjani-web-developer-kosovo.webp" type="image/webp" fetchpriority="high">
 <meta name="geo.region" content="XK">
-<meta name="geo.placename" content="Pristina">
+<meta name="geo.placename" content="Prishtina">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Leke Cermjani">
 <meta property="og:url" content="https://leke.dev/sq/">
@@ -190,9 +190,66 @@
 }
 </script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.split .w>span{transform:none!important}</style></noscript>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="fonts">
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(/assets/fonts/playfair-display-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(/assets/fonts/playfair-display-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/assets/fonts/playfair-display-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/assets/fonts/playfair-display-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/assets/fonts/roboto-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/assets/fonts/roboto-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <style>
 :root{
   --noir:#111111; --charcoal:#2E2E2E; --gold:#C9A84C; --champagne:#E8D6B3; --ivory:#F8F5EF;
@@ -538,6 +595,7 @@ footer nav a:hover{color:var(--gold)}
         <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 1 1 22 0"/><path d="M16 22l6-8"/></svg><h3>Shpejtësi &amp; SEO teknike</h3><p>Përmirësime të Core Web Vitals dhe PageSpeed, schema markup dhe HTML i pastër e semantik që motorët e kërkimit e lexojnë lehtë.</p></li>
         <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v6M16 22v6M4 16h6M22 16h6M8 8l4 4M20 20l4 4M24 8l-4 4M12 20l-4 4"/></svg><h3>Veçori me AI</h3><p>Mjete për përmbajtje, chat widget-e dhe automatizim i proceseve me OpenAI dhe API të tjera AI, të integruara në faqen tuaj WordPress.</p></li>
       </ul>
+      <p class="svc-more" style="margin-top:40px;max-width:60rem;color:rgba(248,245,239,.75)">Më shumë detaje për secilin shërbim (në anglisht): <a href="/services/" hreflang="en" style="color:var(--gold)">të gjitha shërbimet</a>, <a href="/wordpress-developer-kosovo/" hreflang="en" style="color:var(--gold)">zhvillues WordPress në Kosovë</a>, <a href="/services/custom-wordpress-theme-development/" hreflang="en" style="color:var(--gold)">tema WordPress me porosi</a>, <a href="/services/woocommerce-development/" hreflang="en" style="color:var(--gold)">zhvillim WooCommerce</a> dhe <a href="/services/figma-to-wordpress/" hreflang="en" style="color:var(--gold)">nga Figma në WordPress</a>. Udhëzues praktikë gjeni te <a href="/blog/" hreflang="en" style="color:var(--gold)">blogu</a>.</p>
     </div>
   </section>
 
@@ -703,7 +761,7 @@ footer nav a:hover{color:var(--gold)}
 
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer në Kosovë · WordPress, Prishtinë</span>
-    <nav aria-label="Footer"><a href="#services">Shërbimet</a><a href="#work">Punët</a><a href="#faq">Pyetje</a><a href="#contact">Kontakt</a><a href="/" hreflang="en">English</a></nav></div>
+    <nav aria-label="Footer"><a href="#services">Shërbimet</a><a href="#work">Punët</a><a href="#faq">Pyetje</a><a href="#contact">Kontakt</a><a href="/services/" hreflang="en">Services (EN)</a><a href="/blog/" hreflang="en">Blog (EN)</a><a href="/" hreflang="en">English</a></nav></div>
 </footer>
 
 <script>

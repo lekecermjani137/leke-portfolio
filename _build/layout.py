@@ -7,6 +7,9 @@ TODAY = "2026-11-26"
 MODIFIED = "2026-12-09"  # dateModified for pages edited in the Dec 2026 SEO pass
 OGI = SITE + "/images/og-leke-cermjani-web-developer-kosovo.jpg"
 
+def img_slug(path): return path.strip("/").replace("/", "-")
+def img_url(path): return f"{SITE}/images/og/{img_slug(path)}.jpg"
+
 EXTRA_CSS = r"""
 /* ---------- subpages ---------- */
 .page-hero{padding:clamp(140px,16vw,200px) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden}
@@ -60,6 +63,7 @@ EXTRA_CSS = r"""
 .lang a::after{display:none}
 footer nav a{color:inherit;text-decoration:none;margin-left:18px;display:inline-block;padding:8px 0}
 footer nav a:hover{color:var(--gold)}
+.hero-fig{margin:44px 0 0;max-width:880px}.hero-fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(232,214,179,.22)}
 @media (max-width:960px){.layout{grid-template-columns:1fr}.toc{position:static;display:none}}
 """
 
@@ -79,7 +83,7 @@ SITE_JS = r"""(function(){
 def build_assets():
     idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     i = idx.index("<style>\n:root"); j = idx.index("</style>", i)
-    css = idx[i+len("<style>\n"):j] + EXTRA_CSS
+    css = open(os.path.join(ROOT, "assets/fonts/fonts.css"), encoding="utf-8").read() + idx[i+len("<style>\n"):j] + EXTRA_CSS
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
     open(os.path.join(ROOT, "assets/site.css"), "w", encoding="utf-8").write(css)
     open(os.path.join(ROOT, "assets/site.js"), "w", encoding="utf-8").write(SITE_JS)
@@ -89,7 +93,7 @@ NAV = {
  "sq": [("/sq/#about","Rreth meje"),("/sq/#services","Shërbimet"),("/sq/#work","Punët"),("/sq/#faq","Pyetje"),("/sq/#contact","Kontakt")],
 }
 FOOT = {
- "en": ("Web developer in Kosovo · WordPress, Pristina", [("/services/","Services"),("/wordpress-developer-kosovo/","WordPress developer Kosovo"),("/blog/","Blog"),("/#contact","Contact")]),
+ "en": ("Web developer in Kosovo · WordPress, Prishtina", [("/services/","Services"),("/wordpress-developer-kosovo/","WordPress developer Kosovo"),("/blog/","Blog"),("/#contact","Contact")]),
  "sq": ("Web developer në Kosovë · WordPress, Prishtinë", [("/sq/#services","Shërbimet"),("/sq/#faq","Pyetje"),("/sq/#contact","Kontakt"),("/","English")]),
 }
 
@@ -106,8 +110,14 @@ def crumbs_html(items):
     return '<nav class="crumbs" aria-label="Breadcrumb"><ol>'+''.join(lis)+'</ol></nav>'
 
 def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="en",
-         alternates=None, og_type="website", meta_line="", ctas=True):
+         alternates=None, og_type="website", meta_line="", ctas=True, image_alt=None):
     url = SITE + path
+    ogi = img_url(path) if image_alt else OGI
+    fig = ""
+    if image_alt:
+        sl = img_slug(path)
+        fig = (f'<figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/{sl}.webp">'
+               f'<img src="/images/og/{sl}.jpg" alt="{esc(image_alt)}" width="1200" height="630" decoding="async"></picture></figure>')
     alt = ""
     if alternates:
         for hl,u in alternates: alt += f'<link rel="alternate" hreflang="{hl}" href="{SITE+u}">\n'
@@ -158,20 +168,20 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{OGI}">
+<meta property="og:image" content="{ogi}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{'en_US' if lang=='en' else 'sq_AL'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{OGI}">
+<meta name="twitter:image" content="{ogi}">
+<meta property="og:image:alt" content="{esc(image_alt or title)}">
 <script type="application/ld+json">
 {json.dumps(graph, ensure_ascii=False, indent=1)}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -197,6 +207,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
       <h1>{h1}</h1>
       <p class="lede">{lede}</p>
       {f'<p class="meta-line">{meta_line}</p>' if meta_line else ''}
+      {fig}
     </div>
   </section>
 {body}
@@ -227,4 +238,4 @@ def faq_ld(url, faq):
         {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in faq]}
 
 def author_html():
-    return '''<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Pristina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>'''
+    return '''<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>'''
