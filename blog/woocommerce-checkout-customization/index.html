@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0HBZBQ1VY0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0HBZBQ1VY0');
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a) return; var h = a.getAttribute('href'); if(h.indexOf('mailto:')===0) gtag('event','contact_email'); else if(h.indexOf('tel:')===0) gtag('event','contact_phone'); });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WooCommerce Checkout Customization: A Practical Guide</title>
+<meta name="description" content="How to customize the WooCommerce checkout: block vs classic checkout, removing fields, adding custom fields, matching your brand, speed and testing.">
+<meta name="author" content="Leke Cermjani">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://leke.dev/blog/woocommerce-checkout-customization/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Leke Cermjani">
+<meta property="og:url" content="https://leke.dev/blog/woocommerce-checkout-customization/">
+<meta property="og:title" content="WooCommerce Checkout Customization: A Practical Guide">
+<meta property="og:description" content="How to customize the WooCommerce checkout: block vs classic checkout, removing fields, adding custom fields, matching your brand, speed and testing.">
+<meta property="og:image" content="https://leke.dev/images/og/blog-woocommerce-checkout-customization.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WooCommerce Checkout Customization: A Practical Guide">
+<meta name="twitter:description" content="How to customize the WooCommerce checkout: block vs classic checkout, removing fields, adding custom fields, matching your brand, speed and testing.">
+<meta name="twitter:image" content="https://leke.dev/images/og/blog-woocommerce-checkout-customization.jpg">
+<meta property="og:image:alt" content="WooCommerce checkout customization: Checkout block compared with the classic shortcode checkout for layout, fields and PHP hooks">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://leke.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://leke.dev/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "WooCommerce checkout customization",
+     "item": "https://leke.dev/blog/woocommerce-checkout-customization/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://leke.dev/blog/woocommerce-checkout-customization/#article",
+   "mainEntityOfPage": "https://leke.dev/blog/woocommerce-checkout-customization/",
+   "url": "https://leke.dev/blog/woocommerce-checkout-customization/",
+   "headline": "WooCommerce Checkout Customization: A Practical Guide",
+   "description": "How to simplify, extend and brand the WooCommerce checkout for the Checkout block and the classic checkout.",
+   "image": "https://leke.dev/images/og/blog-woocommerce-checkout-customization.jpg",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://leke.dev/#person"
+   },
+   "publisher": {
+    "@id": "https://leke.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://leke.dev/blog/#blog"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://leke.dev/blog/woocommerce-checkout-customization/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is the WooCommerce checkout a block or a shortcode?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can be either. New stores use the Checkout block by default, while many older stores still use the classic shortcode checkout. Open the Checkout page in the editor: a Checkout block means the block version, and a shortcode means the classic one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I remove the company and address line 2 fields?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. In the block checkout you can hide optional fields in the Checkout block settings. In the classic checkout, unset them with the woocommerce_checkout_fields filter in your theme or a small plugin."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will customizing the checkout break when WooCommerce updates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Filters and documented APIs are the safest route and rarely break. Template overrides need checking after major updates, and WooCommerce lists outdated overrides under WooCommerce, Status."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many checkout fields should a store have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As few as the business needs to take payment and deliver the order. Review each field and remove or make optional anything that isn't used in fulfilment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I switch from the classic checkout to the Checkout block?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If your payment gateways and checkout extensions support the block, it's usually worth testing on staging. If a key extension only works with the classic checkout, stay on the shortcode until it's supported."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="mono" aria-label="LC, Leke Cermjani, home"><span>LC</span></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">WooCommerce checkout customization</li></ol></nav>
+      <p class="role">Blog</p>
+      <h1>WooCommerce checkout customization.</h1>
+      <p class="lede">How to simplify, extend and brand the WooCommerce checkout, for both the Checkout block and the classic checkout.</p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-woocommerce-checkout-customization.webp"><img src="/images/og/blog-woocommerce-checkout-customization.jpg" alt="WooCommerce checkout customization: Checkout block compared with the classic shortcode checkout for layout, fields and PHP hooks" width="1200" height="630" decoding="async"></picture></figure>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap layout">
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#which">Block or classic</a></li><li><a href="#fields">Reduce fields</a></li><li><a href="#custom-fields">Custom fields</a></li><li><a href="#design">Match your brand</a></li><li><a href="#mobile">Mobile first</a></li><li><a href="#speed">Keep it fast</a></li><li><a href="#testing">Testing</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <article class="prose">
+<p class="answer">To customize the WooCommerce checkout, first check whether your store uses the Checkout block or the classic shortcode checkout. Block checkouts are edited in the block editor and extended with WooCommerce's block APIs; classic checkouts are customized with PHP filters, hooks and template overrides in your theme. Keep fields to a minimum, style it to match your brand, and test every payment method.</p>
+<h2 id="which">Block checkout or classic checkout?</h2>
+<p>WooCommerce has two checkout implementations, and how you customize it depends on which one your store uses:</p>
+<table>
+<thead><tr><th scope="col">Aspect</th><th scope="col">Checkout block</th><th scope="col">Classic (shortcode) checkout</th></tr></thead>
+<tbody>
+<tr><td>How to spot it</td><td>Checkout page contains a Checkout block</td><td>Checkout page contains <code>[woocommerce_checkout]</code></td></tr>
+<tr><td>Layout changes</td><td>In the block editor, per inner block</td><td>Template overrides and CSS</td></tr>
+<tr><td>Field changes</td><td>Block settings and WooCommerce's block APIs</td><td><code>woocommerce_checkout_fields</code> filter</td></tr>
+<tr><td>Classic PHP hooks</td><td>Most don't run inside the block</td><td>Fully supported</td></tr>
+<tr><td>Default for</td><td>New stores in recent WooCommerce versions</td><td>Many older and long-running stores</td></tr>
+</tbody>
+</table>
+<p>Before changing anything, check that your payment gateways and checkout extensions support the version you use. The <a href="https://woocommerce.com/documentation/woocommerce/" rel="noopener" target="_blank">WooCommerce documentation</a> and each extension's documentation list block compatibility.</p>
+<h2 id="fields">Reduce the number of fields</h2>
+<p>Every extra field is one more reason to stop. Start by asking which fields the business really needs to fulfil an order:</p>
+<ul>
+<li><strong>Company name and address line 2:</strong> optional for most consumer stores, and often safe to hide.</li>
+<li><strong>Phone number:</strong> keep it if couriers need it, otherwise make it optional.</li>
+<li><strong>Account creation:</strong> allow guest checkout under WooCommerce, Settings, Accounts &amp; Privacy, and offer an account after the order instead.</li>
+<li><strong>Order notes:</strong> hide them unless customers genuinely use them.</li>
+</ul>
+<p>In the block checkout, many of these are toggles in the Checkout block's settings. In the classic checkout, use a filter in your theme or a small plugin:</p>
+<pre><code>add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
+    unset( $fields['billing']['billing_company'] );
+    unset( $fields['billing']['billing_address_2'] );
+    $fields['billing']['billing_phone']['required'] = false;
+    return $fields;
+} );</code></pre>
+<h2 id="custom-fields">Add a custom field the right way</h2>
+<p>Sometimes you need extra information, such as a delivery date, a VAT number or a gift message. How you add it depends on the checkout type:</p>
+<ul>
+<li><strong>Classic checkout:</strong> add the field with the <code>woocommerce_checkout_fields</code> filter or a hook such as <code>woocommerce_after_order_notes</code>, validate it on <code>woocommerce_checkout_process</code>, and save it to the order when it's created.</li>
+<li><strong>Checkout block:</strong> recent WooCommerce versions provide an additional checkout fields API, <code>woocommerce_register_additional_checkout_field()</code>, which adds fields to the block and saves them with the order.</li>
+</ul>
+<p>Whichever route you use, show the value in the order admin screen and in the order emails, so the team that fulfils the order actually sees it.</p>
+<h2 id="design">Match the checkout to your brand</h2>
+<p>The checkout is where trust matters most, so it should look like the rest of the site rather than a default template:</p>
+<ul>
+<li>Use the same fonts, colours and button styles as the product pages.</li>
+<li>Show a clear order summary with product images, quantities and totals.</li>
+<li>Place delivery costs and times before the payment step, not after.</li>
+<li>Keep the header simple so customers aren't pulled away from the order.</li>
+<li>Show accepted payment methods and the returns policy near the payment button.</li>
+</ul>
+<p>For the classic checkout, copy templates from <code>plugins/woocommerce/templates/checkout/</code> into <code>your-theme/woocommerce/checkout/</code> and edit the copies, never the plugin files. Override only the templates you need, because each override has to be checked after WooCommerce updates.</p>
+<h2 id="mobile">Design for mobile first</h2>
+<p>Many shoppers finish their order on a phone, so check the checkout at small widths before anything else:</p>
+<ul>
+<li>Use the right input types so phones show the correct keyboard for email, phone and postcode fields.</li>
+<li>Turn on browser autofill by keeping WooCommerce's standard field names and autocomplete attributes.</li>
+<li>Make buttons and radio options large enough to tap, with clear spacing between payment methods.</li>
+<li>Keep the order total and the place-order button easy to find without long scrolling.</li>
+<li>Offer express payment options such as Apple Pay or Google Pay if your payment gateway supports them.</li>
+</ul>
+<h2 id="speed">Keep the checkout fast</h2>
+<p>A slow checkout costs orders. Load marketing scripts, chat widgets and sliders only where they're needed, not on cart and checkout pages. Make sure page caching excludes cart, checkout and account pages, and test on a mid-range phone over mobile data. My <a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a> covers the theme side in more detail.</p>
+<h2 id="testing">Test before every launch</h2>
+<ol>
+<li>Place test orders with every payment method in the gateway's test mode.</li>
+<li>Test as a guest, a new customer and a returning customer.</li>
+<li>Try a coupon, a free-shipping threshold and a failed payment.</li>
+<li>Check order emails for the customer and the store owner.</li>
+<li>Repeat on desktop and mobile, and in at least two browsers.</li>
+</ol>
+<p>I build checkout changes as part of <a href="/services/woocommerce-development/">WooCommerce development</a> projects, on <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>. If your checkout needs work, <a href="mailto:lekecermjani@gmail.com">send me the store URL</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Is the WooCommerce checkout a block or a shortcode?</h3>
+<p>It can be either. New stores use the Checkout block by default, while many older stores still use the classic shortcode checkout. Open the Checkout page in the editor: a Checkout block means the block version, and a shortcode means the classic one.</p>
+<h3>Can I remove the company and address line 2 fields?</h3>
+<p>Yes. In the block checkout you can hide optional fields in the Checkout block settings. In the classic checkout, unset them with the woocommerce_checkout_fields filter in your theme or a small plugin.</p>
+<h3>Will customizing the checkout break when WooCommerce updates?</h3>
+<p>Filters and documented APIs are the safest route and rarely break. Template overrides need checking after major updates, and WooCommerce lists outdated overrides under WooCommerce, Status.</p>
+<h3>How many checkout fields should a store have?</h3>
+<p>As few as the business needs to take payment and deliver the order. Review each field and remove or make optional anything that isn't used in fulfilment.</p>
+<h3>Should I switch from the classic checkout to the Checkout block?</h3>
+<p>If your payment gateways and checkout extensions support the block, it's usually worth testing on staging. If a key extension only works with the classic checkout, stay on the shortcode until it's supported.</p>
+<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec contact cta-band">
+    <div class="wrap">
+      <h2>Have a site in mind? <em>Let’s talk.</em></h2>
+      <div class="contact-row">
+        <a class="btn solid" href="mailto:lekecermjani@gmail.com">Send an email</a>
+        <a class="btn ghost" href="tel:+38345665669">Call +383 45 665 669</a>
+        <a class="btn ghost" href="/#work">See my work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
+    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

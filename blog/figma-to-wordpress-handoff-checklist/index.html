@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0HBZBQ1VY0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0HBZBQ1VY0');
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a) return; var h = a.getAttribute('href'); if(h.indexOf('mailto:')===0) gtag('event','contact_email'); else if(h.indexOf('tel:')===0) gtag('event','contact_phone'); });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Figma to WordPress Handoff Checklist for Designers</title>
+<meta name="description" content="How to prepare a Figma file for WordPress development: file structure, styles and variables, components, real content, states, assets and sharing.">
+<meta name="author" content="Leke Cermjani">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://leke.dev/blog/figma-to-wordpress-handoff-checklist/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Leke Cermjani">
+<meta property="og:url" content="https://leke.dev/blog/figma-to-wordpress-handoff-checklist/">
+<meta property="og:title" content="Figma to WordPress Handoff Checklist for Designers">
+<meta property="og:description" content="How to prepare a Figma file for WordPress development: file structure, styles and variables, components, real content, states, assets and sharing.">
+<meta property="og:image" content="https://leke.dev/images/og/blog-figma-to-wordpress-handoff-checklist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Figma to WordPress Handoff Checklist for Designers">
+<meta name="twitter:description" content="How to prepare a Figma file for WordPress development: file structure, styles and variables, components, real content, states, assets and sharing.">
+<meta name="twitter:image" content="https://leke.dev/images/og/blog-figma-to-wordpress-handoff-checklist.jpg">
+<meta property="og:image:alt" content="Seven-step Figma to WordPress handoff checklist: structure, styles, components, real content, states, assets and sharing">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://leke.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://leke.dev/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Figma to WordPress handoff checklist",
+     "item": "https://leke.dev/blog/figma-to-wordpress-handoff-checklist/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://leke.dev/blog/figma-to-wordpress-handoff-checklist/#article",
+   "mainEntityOfPage": "https://leke.dev/blog/figma-to-wordpress-handoff-checklist/",
+   "url": "https://leke.dev/blog/figma-to-wordpress-handoff-checklist/",
+   "headline": "Figma to WordPress Handoff Checklist for Designers",
+   "description": "How to prepare a Figma file for WordPress theme development.",
+   "image": "https://leke.dev/images/og/blog-figma-to-wordpress-handoff-checklist.jpg",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://leke.dev/#person"
+   },
+   "publisher": {
+    "@id": "https://leke.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://leke.dev/blog/#blog"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://leke.dev/blog/figma-to-wordpress-handoff-checklist/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need desktop, tablet and mobile designs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Desktop and mobile are the minimum. A tablet frame helps for complex layouts, but a developer can usually adapt tablet from the other two if the design uses auto layout and consistent spacing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a developer work from a Figma file without Dev Mode?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. View access to the file is enough to inspect spacing, colours and text styles, and to export assets. Dev Mode adds extra inspection tools, but it isn't required."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I send fonts with the design?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Send the font names and confirm the web licence. Google Fonts can be self-hosted freely; commercial fonts need a web licence that covers the expected traffic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How detailed should the design be for a WordPress build?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Detailed enough that every template and repeated section is shown once at each breakpoint, with real content and interactive states. You don't need a frame for every single page, only for every distinct template."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can the developer suggest changes to the design?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A good developer will flag anything that's hard to build, slow to load or hard for editors to manage, and suggest an alternative. Agree up front that these notes go back to the designer before anything changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if my design changes during the build?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Small changes are normal. Agree on how changes are requested, for example comments in Figma, and keep a version history so both sides know which frame is current."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="mono" aria-label="LC, Leke Cermjani, home"><span>LC</span></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Figma to WordPress handoff checklist</li></ol></nav>
+      <p class="role">Blog</p>
+      <h1>Figma to WordPress handoff checklist.</h1>
+      <p class="lede">How to prepare a Figma file so it can be built into an accurate, editable WordPress theme.</p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-figma-to-wordpress-handoff-checklist.webp"><img src="/images/og/blog-figma-to-wordpress-handoff-checklist.jpg" alt="Seven-step Figma to WordPress handoff checklist: structure, styles, components, real content, states, assets and sharing" width="1200" height="630" decoding="async"></picture></figure>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap layout">
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#why">Why it matters</a></li><li><a href="#structure">Structure</a></li><li><a href="#styles">Styles</a></li><li><a href="#components">Components</a></li><li><a href="#content">Real content</a></li><li><a href="#states">States</a></li><li><a href="#assets">Assets &amp; fonts</a></li><li><a href="#problems">Common problems</a></li><li><a href="#handover">Sharing</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <article class="prose">
+<p class="answer">A Figma file is ready for WordPress development when every page template has desktop and mobile frames, repeated sections are built as components, colours and text styles are defined as styles or variables, and real content, states and assets are included. A clean handoff gets you a more accurate build, a firmer quote and fewer revision rounds.</p>
+<h2 id="why">Why the handoff matters</h2>
+<p>A developer turns each Figma frame into theme templates and each repeated section into an editable block or ACF layout. When the file is organized, that mapping is straightforward. When it isn't, the developer has to guess: is this the same button as the one on the home page? Which of these four greys is the real one? Guesses turn into revisions.</p>
+<h2 id="structure">1. Structure the file</h2>
+<ul>
+<li><strong>One page per template:</strong> home, service, blog post, contact and so on, with clear names.</li>
+<li><strong>Frames per breakpoint:</strong> at least desktop and mobile, named consistently, for example "Service / Desktop".</li>
+<li><strong>A components page:</strong> buttons, cards, forms, header, footer and every repeated section.</li>
+<li><strong>Remove old explorations,</strong> or move them to a clearly labelled archive page.</li>
+</ul>
+<h2 id="styles">2. Define styles and variables</h2>
+<p>Colours, text styles, spacing and corner radii should come from defined styles or variables, not values typed by hand. They map directly to CSS custom properties in the theme:</p>
+<pre><code>:root {
+  --color-noir: #111111;
+  --color-gold: #C9A84C;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --space-4: 1rem;
+  --radius-card: 6px;
+}</code></pre>
+<p>A short type scale (for example H1, H2, H3, body, small) is easier to build and keep consistent than a dozen near-identical sizes.</p>
+<h2 id="components">3. Build sections as components</h2>
+<p>Each repeated section, such as a hero, a text and image block, a testimonial or a call to action, should be a component with variants for its options. In WordPress, each of these usually becomes one <a href="/blog/acf-flexible-content-guide/">ACF flexible content layout</a> or one <a href="/blog/acf-blocks-vs-flexible-content/">ACF block</a>. Use auto layout so the developer can see how spacing behaves when text gets longer or shorter.</p>
+<h2 id="content">4. Use real content</h2>
+<ul>
+<li>Real headings and paragraph lengths, so layouts are tested with realistic text.</li>
+<li>Long names, long buttons and empty states, for example a blog category with no posts.</li>
+<li>Translations if the site is multilingual, since some languages run longer than English.</li>
+</ul>
+<h2 id="states">5. Show states and interactions</h2>
+<p>Static frames don't show behaviour. Include hover and focus states for buttons and links, the open mobile menu, form errors and success messages, and any accordions, tabs or sliders. A short note or prototype link is enough for animations.</p>
+<h2 id="assets">6. Prepare assets and fonts</h2>
+<ul>
+<li>Mark icons and logos for export as SVG.</li>
+<li>Provide photos at full resolution; the theme generates the smaller sizes.</li>
+<li>List the fonts and confirm their web licences. Google Fonts can be self-hosted; commercial fonts need a web licence.</li>
+<li>Include the favicon and the image used when pages are shared on social media.</li>
+</ul>
+<h2 id="problems">Common handoff problems</h2>
+<table>
+<thead><tr><th scope="col">Problem</th><th scope="col">What it causes</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td>Detached instances</td><td>Sections that look identical but differ by a few pixels</td><td>Reset to the main component or create a proper variant</td></tr>
+<tr><td>Hand-typed colours</td><td>Several near-identical greys in the CSS</td><td>Apply colour styles or variables everywhere</td></tr>
+<tr><td>Fixed-width text boxes</td><td>Text that breaks awkwardly at other screen sizes</td><td>Use auto layout with fill or hug sizing</td></tr>
+<tr><td>Lorem ipsum</td><td>Layouts that break once real copy arrives</td><td>Use real or realistic text from the start</td></tr>
+<tr><td>Missing mobile menu</td><td>Guesswork on the most-used element on phones</td><td>Design the open and closed menu states</td></tr>
+</tbody>
+</table>
+<p>None of these block a build, but each one adds questions and revision time. Fixing them in Figma takes minutes; fixing them after the theme is built takes longer.</p>
+<h2 id="handover">7. Share it correctly</h2>
+<p>Give the developer view access with permission to inspect and export, plus the link to the exact page or frame that's approved. Agree on how changes are requested during the build, for example as Figma comments, so nothing gets lost in email.</p>
+<h2 id="checklist">Handoff checklist</h2>
+<ol>
+<li>Every template has desktop and mobile frames.</li>
+<li>Repeated sections are components, with auto layout.</li>
+<li>Colours, text styles and spacing use styles or variables.</li>
+<li>Real content and edge cases are included.</li>
+<li>Hover, focus, menu and form states are shown.</li>
+<li>Icons export as SVG, photos are full size, fonts are licensed.</li>
+<li>View and export access is shared, with the approved frames marked.</li>
+</ol>
+<p>Send a file like this and I can turn it into a responsive, editable theme. See how I work on <a href="/services/figma-to-wordpress/">Figma to WordPress</a> projects, or <a href="mailto:lekecermjani@gmail.com">send me your Figma link</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Do I need desktop, tablet and mobile designs?</h3>
+<p>Desktop and mobile are the minimum. A tablet frame helps for complex layouts, but a developer can usually adapt tablet from the other two if the design uses auto layout and consistent spacing.</p>
+<h3>Can a developer work from a Figma file without Dev Mode?</h3>
+<p>Yes. View access to the file is enough to inspect spacing, colours and text styles, and to export assets. Dev Mode adds extra inspection tools, but it isn't required.</p>
+<h3>Should I send fonts with the design?</h3>
+<p>Send the font names and confirm the web licence. Google Fonts can be self-hosted freely; commercial fonts need a web licence that covers the expected traffic.</p>
+<h3>How detailed should the design be for a WordPress build?</h3>
+<p>Detailed enough that every template and repeated section is shown once at each breakpoint, with real content and interactive states. You don't need a frame for every single page, only for every distinct template.</p>
+<h3>Can the developer suggest changes to the design?</h3>
+<p>A good developer will flag anything that's hard to build, slow to load or hard for editors to manage, and suggest an alternative. Agree up front that these notes go back to the designer before anything changes.</p>
+<h3>What if my design changes during the build?</h3>
+<p>Small changes are normal. Agree on how changes are requested, for example comments in Figma, and keep a version history so both sides know which frame is current.</p>
+<div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec contact cta-band">
+    <div class="wrap">
+      <h2>Have a site in mind? <em>Let’s talk.</em></h2>
+      <div class="contact-row">
+        <a class="btn solid" href="mailto:lekecermjani@gmail.com">Send an email</a>
+        <a class="btn ghost" href="tel:+38345665669">Call +383 45 665 669</a>
+        <a class="btn ghost" href="/#work">See my work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
+    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

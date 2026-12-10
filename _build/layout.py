@@ -4,7 +4,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://leke.dev"
 PERSON = SITE + "/#person"
 TODAY = "2026-11-26"
-MODIFIED = "2026-12-09"  # dateModified for pages edited in the Dec 2026 SEO pass
+MODIFIED = "2026-12-10"  # dateModified for service pages (shown on the page too)
+MODIFIED_LABEL = "December 10, 2026"
 OGI = SITE + "/images/og-leke-cermjani-web-developer-kosovo.jpg"
 
 def img_slug(path): return path.strip("/").replace("/", "-")

@@ -546,9 +546,176 @@ posts.insert(0, dict(path=p,title="ACF Blocks vs Flexible Content: Which Should 
   og_type="article", meta_line=NEW_META,
   image_alt="Comparison of ACF flexible content and ACF blocks: form-based editor versus visual blocks in the WordPress block editor"))
 
+# ---------- G: WooCommerce checkout customization ----------
+p="/blog/woocommerce-checkout-customization/"
+faq=[("Is the WooCommerce checkout a block or a shortcode?","It can be either. New stores use the Checkout block by default, while many older stores still use the classic shortcode checkout. Open the Checkout page in the editor: a Checkout block means the block version, and a shortcode means the classic one."),
+("Can I remove the company and address line 2 fields?","Yes. In the block checkout you can hide optional fields in the Checkout block settings. In the classic checkout, unset them with the woocommerce_checkout_fields filter in your theme or a small plugin."),
+("Will customizing the checkout break when WooCommerce updates?","Filters and documented APIs are the safest route and rarely break. Template overrides need checking after major updates, and WooCommerce lists outdated overrides under WooCommerce, Status."),
+("How many checkout fields should a store have?","As few as the business needs to take payment and deliver the order. Review each field and remove or make optional anything that isn't used in fulfilment."),
+("Should I switch from the classic checkout to the Checkout block?","If your payment gateways and checkout extensions support the block, it's usually worth testing on staging. If a key extension only works with the classic checkout, stay on the shortcode until it's supported.")]
+inner=f'''<p class="answer">To customize the WooCommerce checkout, first check whether your store uses the Checkout block or the classic shortcode checkout. Block checkouts are edited in the block editor and extended with WooCommerce's block APIs; classic checkouts are customized with PHP filters, hooks and template overrides in your theme. Keep fields to a minimum, style it to match your brand, and test every payment method.</p>
+<h2 id="which">Block checkout or classic checkout?</h2>
+<p>WooCommerce has two checkout implementations, and how you customize it depends on which one your store uses:</p>
+<table>
+<thead><tr><th scope="col">Aspect</th><th scope="col">Checkout block</th><th scope="col">Classic (shortcode) checkout</th></tr></thead>
+<tbody>
+<tr><td>How to spot it</td><td>Checkout page contains a Checkout block</td><td>Checkout page contains <code>[woocommerce_checkout]</code></td></tr>
+<tr><td>Layout changes</td><td>In the block editor, per inner block</td><td>Template overrides and CSS</td></tr>
+<tr><td>Field changes</td><td>Block settings and WooCommerce's block APIs</td><td><code>woocommerce_checkout_fields</code> filter</td></tr>
+<tr><td>Classic PHP hooks</td><td>Most don't run inside the block</td><td>Fully supported</td></tr>
+<tr><td>Default for</td><td>New stores in recent WooCommerce versions</td><td>Many older and long-running stores</td></tr>
+</tbody>
+</table>
+<p>Before changing anything, check that your payment gateways and checkout extensions support the version you use. The <a href="https://woocommerce.com/documentation/woocommerce/" rel="noopener" target="_blank">WooCommerce documentation</a> and each extension's documentation list block compatibility.</p>
+<h2 id="fields">Reduce the number of fields</h2>
+<p>Every extra field is one more reason to stop. Start by asking which fields the business really needs to fulfil an order:</p>
+<ul>
+<li><strong>Company name and address line 2:</strong> optional for most consumer stores, and often safe to hide.</li>
+<li><strong>Phone number:</strong> keep it if couriers need it, otherwise make it optional.</li>
+<li><strong>Account creation:</strong> allow guest checkout under WooCommerce, Settings, Accounts &amp; Privacy, and offer an account after the order instead.</li>
+<li><strong>Order notes:</strong> hide them unless customers genuinely use them.</li>
+</ul>
+<p>In the block checkout, many of these are toggles in the Checkout block's settings. In the classic checkout, use a filter in your theme or a small plugin:</p>
+<pre><code>add_filter( 'woocommerce_checkout_fields', function ( $fields ) {{
+    unset( $fields['billing']['billing_company'] );
+    unset( $fields['billing']['billing_address_2'] );
+    $fields['billing']['billing_phone']['required'] = false;
+    return $fields;
+}} );</code></pre>
+<h2 id="custom-fields">Add a custom field the right way</h2>
+<p>Sometimes you need extra information, such as a delivery date, a VAT number or a gift message. How you add it depends on the checkout type:</p>
+<ul>
+<li><strong>Classic checkout:</strong> add the field with the <code>woocommerce_checkout_fields</code> filter or a hook such as <code>woocommerce_after_order_notes</code>, validate it on <code>woocommerce_checkout_process</code>, and save it to the order when it's created.</li>
+<li><strong>Checkout block:</strong> recent WooCommerce versions provide an additional checkout fields API, <code>woocommerce_register_additional_checkout_field()</code>, which adds fields to the block and saves them with the order.</li>
+</ul>
+<p>Whichever route you use, show the value in the order admin screen and in the order emails, so the team that fulfils the order actually sees it.</p>
+<h2 id="design">Match the checkout to your brand</h2>
+<p>The checkout is where trust matters most, so it should look like the rest of the site rather than a default template:</p>
+<ul>
+<li>Use the same fonts, colours and button styles as the product pages.</li>
+<li>Show a clear order summary with product images, quantities and totals.</li>
+<li>Place delivery costs and times before the payment step, not after.</li>
+<li>Keep the header simple so customers aren't pulled away from the order.</li>
+<li>Show accepted payment methods and the returns policy near the payment button.</li>
+</ul>
+<p>For the classic checkout, copy templates from <code>plugins/woocommerce/templates/checkout/</code> into <code>your-theme/woocommerce/checkout/</code> and edit the copies, never the plugin files. Override only the templates you need, because each override has to be checked after WooCommerce updates.</p>
+<h2 id="mobile">Design for mobile first</h2>
+<p>Many shoppers finish their order on a phone, so check the checkout at small widths before anything else:</p>
+<ul>
+<li>Use the right input types so phones show the correct keyboard for email, phone and postcode fields.</li>
+<li>Turn on browser autofill by keeping WooCommerce's standard field names and autocomplete attributes.</li>
+<li>Make buttons and radio options large enough to tap, with clear spacing between payment methods.</li>
+<li>Keep the order total and the place-order button easy to find without long scrolling.</li>
+<li>Offer express payment options such as Apple Pay or Google Pay if your payment gateway supports them.</li>
+</ul>
+<h2 id="speed">Keep the checkout fast</h2>
+<p>A slow checkout costs orders. Load marketing scripts, chat widgets and sliders only where they're needed, not on cart and checkout pages. Make sure page caching excludes cart, checkout and account pages, and test on a mid-range phone over mobile data. My <a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a> covers the theme side in more detail.</p>
+<h2 id="testing">Test before every launch</h2>
+<ol>
+<li>Place test orders with every payment method in the gateway's test mode.</li>
+<li>Test as a guest, a new customer and a returning customer.</li>
+<li>Try a coupon, a free-shipping threshold and a failed payment.</li>
+<li>Check order emails for the customer and the store owner.</li>
+<li>Repeat on desktop and mobile, and in at least two browsers.</li>
+</ol>
+<p>I build checkout changes as part of <a href="/services/woocommerce-development/">WooCommerce development</a> projects, on <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>. If your checkout needs work, <a href="mailto:lekecermjani@gmail.com">send me the store URL</a>.</p>
+<h2 id="faq">FAQ</h2>
+{faq_html(faq)}'''
+posts.insert(0, dict(path=p,title="WooCommerce Checkout Customization: A Practical Guide",
+  desc="How to customize the WooCommerce checkout: block vs classic checkout, removing fields, adding custom fields, matching your brand, speed and testing.",
+  eyebrow="Blog", h1="WooCommerce checkout customization.",
+  lede="How to simplify, extend and brand the WooCommerce checkout, for both the Checkout block and the classic checkout.",
+  body=art_section([("which","Block or classic"),("fields","Reduce fields"),("custom-fields","Custom fields"),("design","Match your brand"),("mobile","Mobile first"),("speed","Keep it fast"),("testing","Testing"),("faq","FAQ")],inner),
+  crumbs=[("/","Home"),("/blog/","Blog"),(p,"WooCommerce checkout customization")],
+  ld_nodes=article_ld(p,"WooCommerce Checkout Customization: A Practical Guide","How to simplify, extend and brand the WooCommerce checkout for the Checkout block and the classic checkout.",date=UPD)+[faq_ld(SITE+p,faq)],
+  og_type="article", meta_line=NEW_META,
+  image_alt="WooCommerce checkout customization: Checkout block compared with the classic shortcode checkout for layout, fields and PHP hooks"))
+
+# ---------- H: Figma to WordPress handoff checklist ----------
+p="/blog/figma-to-wordpress-handoff-checklist/"
+faq=[("Do I need desktop, tablet and mobile designs?","Desktop and mobile are the minimum. A tablet frame helps for complex layouts, but a developer can usually adapt tablet from the other two if the design uses auto layout and consistent spacing."),
+("Can a developer work from a Figma file without Dev Mode?","Yes. View access to the file is enough to inspect spacing, colours and text styles, and to export assets. Dev Mode adds extra inspection tools, but it isn't required."),
+("Should I send fonts with the design?","Send the font names and confirm the web licence. Google Fonts can be self-hosted freely; commercial fonts need a web licence that covers the expected traffic."),
+("How detailed should the design be for a WordPress build?","Detailed enough that every template and repeated section is shown once at each breakpoint, with real content and interactive states. You don't need a frame for every single page, only for every distinct template."),
+("Can the developer suggest changes to the design?","A good developer will flag anything that's hard to build, slow to load or hard for editors to manage, and suggest an alternative. Agree up front that these notes go back to the designer before anything changes."),
+("What if my design changes during the build?","Small changes are normal. Agree on how changes are requested, for example comments in Figma, and keep a version history so both sides know which frame is current.")]
+inner=f'''<p class="answer">A Figma file is ready for WordPress development when every page template has desktop and mobile frames, repeated sections are built as components, colours and text styles are defined as styles or variables, and real content, states and assets are included. A clean handoff gets you a more accurate build, a firmer quote and fewer revision rounds.</p>
+<h2 id="why">Why the handoff matters</h2>
+<p>A developer turns each Figma frame into theme templates and each repeated section into an editable block or ACF layout. When the file is organized, that mapping is straightforward. When it isn't, the developer has to guess: is this the same button as the one on the home page? Which of these four greys is the real one? Guesses turn into revisions.</p>
+<h2 id="structure">1. Structure the file</h2>
+<ul>
+<li><strong>One page per template:</strong> home, service, blog post, contact and so on, with clear names.</li>
+<li><strong>Frames per breakpoint:</strong> at least desktop and mobile, named consistently, for example "Service / Desktop".</li>
+<li><strong>A components page:</strong> buttons, cards, forms, header, footer and every repeated section.</li>
+<li><strong>Remove old explorations,</strong> or move them to a clearly labelled archive page.</li>
+</ul>
+<h2 id="styles">2. Define styles and variables</h2>
+<p>Colours, text styles, spacing and corner radii should come from defined styles or variables, not values typed by hand. They map directly to CSS custom properties in the theme:</p>
+<pre><code>:root {{
+  --color-noir: #111111;
+  --color-gold: #C9A84C;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --space-4: 1rem;
+  --radius-card: 6px;
+}}</code></pre>
+<p>A short type scale (for example H1, H2, H3, body, small) is easier to build and keep consistent than a dozen near-identical sizes.</p>
+<h2 id="components">3. Build sections as components</h2>
+<p>Each repeated section, such as a hero, a text and image block, a testimonial or a call to action, should be a component with variants for its options. In WordPress, each of these usually becomes one <a href="/blog/acf-flexible-content-guide/">ACF flexible content layout</a> or one <a href="/blog/acf-blocks-vs-flexible-content/">ACF block</a>. Use auto layout so the developer can see how spacing behaves when text gets longer or shorter.</p>
+<h2 id="content">4. Use real content</h2>
+<ul>
+<li>Real headings and paragraph lengths, so layouts are tested with realistic text.</li>
+<li>Long names, long buttons and empty states, for example a blog category with no posts.</li>
+<li>Translations if the site is multilingual, since some languages run longer than English.</li>
+</ul>
+<h2 id="states">5. Show states and interactions</h2>
+<p>Static frames don't show behaviour. Include hover and focus states for buttons and links, the open mobile menu, form errors and success messages, and any accordions, tabs or sliders. A short note or prototype link is enough for animations.</p>
+<h2 id="assets">6. Prepare assets and fonts</h2>
+<ul>
+<li>Mark icons and logos for export as SVG.</li>
+<li>Provide photos at full resolution; the theme generates the smaller sizes.</li>
+<li>List the fonts and confirm their web licences. Google Fonts can be self-hosted; commercial fonts need a web licence.</li>
+<li>Include the favicon and the image used when pages are shared on social media.</li>
+</ul>
+<h2 id="problems">Common handoff problems</h2>
+<table>
+<thead><tr><th scope="col">Problem</th><th scope="col">What it causes</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td>Detached instances</td><td>Sections that look identical but differ by a few pixels</td><td>Reset to the main component or create a proper variant</td></tr>
+<tr><td>Hand-typed colours</td><td>Several near-identical greys in the CSS</td><td>Apply colour styles or variables everywhere</td></tr>
+<tr><td>Fixed-width text boxes</td><td>Text that breaks awkwardly at other screen sizes</td><td>Use auto layout with fill or hug sizing</td></tr>
+<tr><td>Lorem ipsum</td><td>Layouts that break once real copy arrives</td><td>Use real or realistic text from the start</td></tr>
+<tr><td>Missing mobile menu</td><td>Guesswork on the most-used element on phones</td><td>Design the open and closed menu states</td></tr>
+</tbody>
+</table>
+<p>None of these block a build, but each one adds questions and revision time. Fixing them in Figma takes minutes; fixing them after the theme is built takes longer.</p>
+<h2 id="handover">7. Share it correctly</h2>
+<p>Give the developer view access with permission to inspect and export, plus the link to the exact page or frame that's approved. Agree on how changes are requested during the build, for example as Figma comments, so nothing gets lost in email.</p>
+<h2 id="checklist">Handoff checklist</h2>
+<ol>
+<li>Every template has desktop and mobile frames.</li>
+<li>Repeated sections are components, with auto layout.</li>
+<li>Colours, text styles and spacing use styles or variables.</li>
+<li>Real content and edge cases are included.</li>
+<li>Hover, focus, menu and form states are shown.</li>
+<li>Icons export as SVG, photos are full size, fonts are licensed.</li>
+<li>View and export access is shared, with the approved frames marked.</li>
+</ol>
+<p>Send a file like this and I can turn it into a responsive, editable theme. See how I work on <a href="/services/figma-to-wordpress/">Figma to WordPress</a> projects, or <a href="mailto:lekecermjani@gmail.com">send me your Figma link</a>.</p>
+<h2 id="faq">FAQ</h2>
+{faq_html(faq)}'''
+posts.insert(0, dict(path=p,title="Figma to WordPress Handoff Checklist for Designers",
+  desc="How to prepare a Figma file for WordPress development: file structure, styles and variables, components, real content, states, assets and sharing.",
+  eyebrow="Blog", h1="Figma to WordPress handoff checklist.",
+  lede="How to prepare a Figma file so it can be built into an accurate, editable WordPress theme.",
+  body=art_section([("why","Why it matters"),("structure","Structure"),("styles","Styles"),("components","Components"),("content","Real content"),("states","States"),("assets","Assets &amp; fonts"),("problems","Common problems"),("handover","Sharing"),("checklist","Checklist"),("faq","FAQ")],inner),
+  crumbs=[("/","Home"),("/blog/","Blog"),(p,"Figma to WordPress handoff checklist")],
+  ld_nodes=article_ld(p,"Figma to WordPress Handoff Checklist for Designers","How to prepare a Figma file for WordPress theme development.",date=UPD)+[faq_ld(SITE+p,faq)],
+  og_type="article", meta_line=NEW_META,
+  image_alt="Seven-step Figma to WordPress handoff checklist: structure, styles, components, real content, states, assets and sharing"))
+
 # ---------- blog index ----------
 p="/blog/"
-LABELS={"/blog/why-hire-a-web-developer-in-kosovo/":D_LABEL,"/blog/wordpress-core-web-vitals-checklist/":UPD_LABEL,"/blog/acf-blocks-vs-flexible-content/":UPD_LABEL}
+LABELS={"/blog/why-hire-a-web-developer-in-kosovo/":D_LABEL,"/blog/wordpress-core-web-vitals-checklist/":UPD_LABEL,"/blog/acf-blocks-vs-flexible-content/":UPD_LABEL,"/blog/woocommerce-checkout-customization/":UPD_LABEL,"/blog/figma-to-wordpress-handoff-checklist/":UPD_LABEL}
 cards="\n".join(f'<li><a href="{x["path"]}"><span class="kicker">{LABELS.get(x["path"],"November 26, 2026")}</span><h2>{x["h1"]}</h2><p>{x["desc"]}</p></a></li>' for x in posts)
 body=section('''<p class="answer">This blog collects practical guides on building WordPress sites: custom themes, Advanced Custom Fields, WooCommerce, site speed and hiring a web developer in Kosovo. Each article is written from real project work and updated when WordPress or the tools change.</p>
 <p>I'm Leke Cermjani, a web developer in Prishtina. I write these notes for two groups: businesses deciding how to build or rebuild a site, and developers who want working examples they can copy into their own themes.</p>
@@ -558,6 +725,7 @@ body=section('''<p class="answer">This blog collects practical guides on buildin
 <li><a href="/blog/why-hire-a-web-developer-in-kosovo/">Why hire a web developer in Kosovo</a>: what a developer adds over a template, and the benefits of working with one in Kosovo.</li>
 <li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/">How to hire a web developer in Kosovo</a>: a checklist with a brief template, questions to ask and red flags.</li>
 <li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder</a>: speed, editing and cost compared.</li>
+<li><a href="/blog/figma-to-wordpress-handoff-checklist/">Figma to WordPress handoff checklist</a>: how designers can prepare a file for an accurate build.</li>
 </ul>
 <h3>If you're building with WordPress</h3>
 <ul>
@@ -565,6 +733,12 @@ body=section('''<p class="answer">This blog collects practical guides on buildin
 <li><a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>: which editing model fits your project.</li>
 <li><a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>: fix LCP, INP and CLS on a WordPress theme.</li>
 </ul>
+<h3>If you run an online store</h3>
+<ul>
+<li><a href="/blog/woocommerce-checkout-customization/">WooCommerce checkout customization</a>: simplify fields, add custom ones and brand the checkout, for block and classic checkouts.</li>
+</ul>
+<h2 id="how">How these articles are written</h2>
+<p>Every guide is based on work I do on client projects: building custom themes, setting up ACF, developing WooCommerce stores and improving site speed. Code examples are tested patterns rather than copied snippets, and technical claims link to official documentation such as web.dev and the WordPress, ACF and WooCommerce docs. When WordPress or a plugin changes how something works, I update the article and its "Updated" date.</p>
 <p>Need help with a project rather than an article? See my <a href="/services/">WordPress development services</a> or <a href="mailto:lekecermjani@gmail.com">send me a brief</a>.</p>''') + f'''
   <section class="sec services">
     <div class="wrap">
@@ -578,7 +752,7 @@ index=dict(path=p,title="WordPress Development Blog | Leke Cermjani",
   desc="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.",
   eyebrow="Blog", h1="Notes on WordPress development.",
   lede="Practical guides on custom themes, ACF, WooCommerce and working with a web developer in Kosovo.",
-  body=body, crumbs=[("/","Home"),(p,"Blog")], image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo",
+  body=body, crumbs=[("/","Home"),(p,"Blog")], image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo", meta_line=f'Updated <time datetime="{UPD}">{UPD_LABEL}</time>',
   ld_nodes=[{"@type":"Blog","@id":SITE+p+"#blog","url":SITE+p,"name":"Leke Cermjani's WordPress development blog","author":{"@id":PERSON},"inLanguage":"en",
     "blogPost":[{"@id":SITE+x["path"]+"#article"} for x in posts]}])
 posts_all = posts+[index]

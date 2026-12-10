@@ -211,6 +211,7 @@ body = section(f'''<p class="answer">I build WooCommerce stores on custom WordPr
 <p>Beyond templates, I configure what the store needs to run day to day: payment gateways, shipping zones and rates, inventory settings, tax options and order emails. Custom product data and store features are built in PHP so they stay maintainable as the store grows.</p>
 <h2>Related reading</h2>
 <ul>
+<li><a href="/blog/woocommerce-checkout-customization/">WooCommerce checkout customization: a practical guide</a></li>
 <li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
 <li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
 </ul>
@@ -275,6 +276,7 @@ body = section(f'''<p class="answer">Figma to WordPress is the process of turnin
 </ul>
 <h2>Related reading</h2>
 <ul>
+<li><a href="/blog/figma-to-wordpress-handoff-checklist/">Figma to WordPress handoff checklist</a></li>
 <li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
 <li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
 </ul>
@@ -354,3 +356,4 @@ SVC_ALT = {
 }
 for _pg in pages:
     _pg.setdefault("image_alt", SVC_ALT.get(_pg["path"]))
+    _pg.setdefault("meta_line", f'By <a href="/" style="color:inherit">Leke Cermjani</a> · Updated <time datetime="{MODIFIED}">{MODIFIED_LABEL}</time>')
