@@ -1,16 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0HBZBQ1VY0"></script>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js), loaded after first interaction or 3.5 s after load so it doesn't compete with the hero image -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-0HBZBQ1VY0');
+  (function(){
+    var done = false, evts = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    function load(){
+      if (done) return; done = true;
+      evts.forEach(function(t){ removeEventListener(t, load, {passive: true}); });
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0HBZBQ1VY0';
+      document.head.appendChild(s);
+    }
+    evts.forEach(function(t){ addEventListener(t, load, {passive: true, once: true}); });
+    addEventListener('load', function(){ setTimeout(load, 3500); });
+  })();
   document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a) return; var h = a.getAttribute('href'); if(h.indexOf('mailto:')===0) gtag('event','contact_email'); else if(h.indexOf('tel:')===0) gtag('event','contact_phone'); });
 </script>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WordPress Development Blog | Leke Cermjani</title>
 <meta name="description" content="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.">
