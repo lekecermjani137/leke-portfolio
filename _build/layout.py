@@ -8,6 +8,14 @@ MODIFIED = "2026-12-10"  # dateModified for service pages (shown on the page too
 MODIFIED_LABEL = "December 10, 2026"
 OGI = SITE + "/images/og-leke-cermjani-web-developer-kosovo.jpg"
 
+SAME_AS = ["https://www.linkedin.com/in/lekecermjani", "https://www.facebook.com/lekecermjani/", "https://www.instagram.com/lekcermjani/"]
+
+def site_nodes():
+    """Minimal WebSite and Person nodes so @id references resolve on every subpage."""
+    return [{"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Leke Cermjani","inLanguage":"en","publisher":{"@id":PERSON}},
+            {"@type":"Person","@id":PERSON,"name":"Leke Cermjani","url":SITE+"/","jobTitle":"Web Developer",
+             "image":SITE+"/images/leke-cermjani-web-developer-kosovo.jpg","sameAs":SAME_AS}]
+
 def img_slug(path): return path.strip("/").replace("/", "-")
 def img_url(path): return f"{SITE}/images/og/{img_slug(path)}.jpg"
 
@@ -126,7 +134,11 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
     lang_link = '<li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>' if lang=="en" else '<li class="lang"><a href="/" hreflang="en" lang="en">EN</a></li>'
     ft, flinks = FOOT[lang]
     fnav = "".join(f'<a href="{u}">{n}</a>' for u,n in flinks)
-    graph = {"@context":"https://schema.org","@graph":[breadcrumb_ld(crumbs)]+ld_nodes}
+    if 'class="answer"' in body:
+        for n in ld_nodes:
+            if n.get("@type") in ("WebPage", "CollectionPage", "BlogPosting"):
+                n.setdefault("speakable", {"@type": "SpeakableSpecification", "cssSelector": [".prose .answer"]})
+    graph = {"@context":"https://schema.org","@graph":[breadcrumb_ld(crumbs)]+ld_nodes+site_nodes()}
     cta = ""
     if ctas:
         cta = f'''

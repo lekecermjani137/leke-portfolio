@@ -55,6 +55,12 @@ faq=[
  "Yes. Since 2022 I've worked remotely with US teams at Hennessey Digital, using Git, Jira and Agile sprints. Kosovo uses Central European Time, which overlaps with UK, EU and US East Coast working hours."),
 ("What do I need before we start?",
  "Ideally a finished design in Figma or Adobe XD and a list of the pages you need. If you don't have a design yet, a brief with examples of sites you like is enough to start a conversation."),
+("Are your quotes fixed-price?",
+ "Yes. After reviewing your design or brief, I send a fixed quote with a timeline and milestones, so you know the cost before work starts. Changes outside the agreed scope are quoted separately."),
+("What hosting does a WordPress site need?",
+ "A host with a current PHP version, SSL, daily backups and a staging environment covers most business sites. Managed WordPress hosting adds server-level caching and updates. WooCommerce stores need more resources than brochure sites, so check the plan's limits before launch."),
+("What does WordPress maintenance involve?",
+ "Regular updates to WordPress core, plugins and the PHP version, tested backups, uptime and security monitoring, and checks that forms and checkout still work after updates. Agree with your developer or host who is responsible for each of these after launch."),
 ("Will I own the website and code?",
  "Yes. The theme is built for your project and handed over with the site. You keep full access to WordPress, hosting and the code."),
 ]
@@ -345,8 +351,8 @@ pages.append(dict(path=p, title="WordPress Development Services | Leke Cermjani,
   eyebrow="Services", h1="WordPress development services.",
   lede="Custom themes, WooCommerce stores and design-to-code builds, from a web developer in Prishtina, Kosovo.",
   body=body, crumbs=[("/","Home"),(p,"Services")], image_alt="Four WordPress services by Leke Cermjani: custom themes, WooCommerce, Figma to WordPress and local development in Kosovo",
-  ld_nodes=[{"@type":"CollectionPage","@id":SITE+p+"#webpage","url":SITE+p,"name":"WordPress development services","isPartOf":{"@id":SITE+"/#website"},"inLanguage":"en",
-    "hasPart":[{"@id":SITE+u+"#service"} for u in SVC]},faq_ld(SITE+p,hub_faq)]))
+  ld_nodes=[{"@type":"CollectionPage","@id":SITE+p+"#webpage","url":SITE+p,"name":"WordPress development services","isPartOf":{"@id":SITE+"/#website"},"inLanguage":"en","primaryImageOfPage":img_url(p),"dateModified":MODIFIED,
+    "hasPart":[{"@type":"Service","@id":SITE+u+"#service","name":t,"url":SITE+u} for u,(_,t,_d) in SVC.items()]},faq_ld(SITE+p,hub_faq)]))
 
 SVC_ALT = {
  "/wordpress-developer-kosovo/": "Working-hours overlap chart: 9:00 to 17:00 in Prishtina (CET) compared with London and New York in winter time",

@@ -81,7 +81,16 @@
     "@id": "https://leke.dev/#person"
    },
    "isPartOf": {
-    "@id": "https://leke.dev/blog/#blog"
+    "@type": "Blog",
+    "@id": "https://leke.dev/blog/#blog",
+    "name": "Leke Cermjani's WordPress development blog",
+    "url": "https://leke.dev/blog/"
+   },
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".prose .answer"
+    ]
    }
   },
   {
@@ -128,6 +137,29 @@
       "text": "If your payment gateways and checkout extensions support the block, it's usually worth testing on staging. If a key extension only works with the classic checkout, stay on the shortcode until it's supported."
      }
     }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://leke.dev/#website",
+   "url": "https://leke.dev/",
+   "name": "Leke Cermjani",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://leke.dev/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://leke.dev/#person",
+   "name": "Leke Cermjani",
+   "url": "https://leke.dev/",
+   "jobTitle": "Web Developer",
+   "image": "https://leke.dev/images/leke-cermjani-web-developer-kosovo.jpg",
+   "sameAs": [
+    "https://www.linkedin.com/in/lekecermjani",
+    "https://www.facebook.com/lekecermjani/",
+    "https://www.instagram.com/lekcermjani/"
    ]
   }
  ]

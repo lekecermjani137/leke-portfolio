@@ -5,7 +5,7 @@ def article_ld(path, headline, desc, date=TODAY, modified=None):
     url=SITE+path
     return [{"@type":"BlogPosting","@id":url+"#article","mainEntityOfPage":url,"url":url,"headline":headline,"description":desc,
              "image":img_url(path),"datePublished":date,"dateModified":modified or date,"inLanguage":"en",
-             "author":{"@id":PERSON},"publisher":{"@id":PERSON},"isPartOf":{"@id":SITE+"/blog/#blog"}}]
+             "author":{"@id":PERSON},"publisher":{"@id":PERSON},"isPartOf":{"@type":"Blog","@id":SITE+"/blog/#blog","name":"Leke Cermjani's WordPress development blog","url":SITE+"/blog/"}}]
 
 def toc(items):
     return '<nav class="toc" aria-label="On this page"><b>On this page</b><ol>'+''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in items)+'</ol></nav>'
@@ -293,6 +293,7 @@ inner=f'''<p class="answer">To hire a web developer in Kosovo, define your scope
 <h2 id="handover">What a good handover includes</h2>
 <p>At launch, you should receive admin access to every account, the theme code, a list of plugins and licences with renewal dates, and a walkthrough of how to edit pages. A short written guide or screen recording is useful when new team members join later.</p>
 <h2 id="remote">Hiring from abroad</h2>
+<p>Since 2022 I've worked this way myself, as a developer in Prishtina on a remote US team, so the advice below comes from daily practice rather than theory.</p>
 <p>If your company is outside Kosovo, practical details are simple: Kosovo uses Central European Time and the euro. Check overlap hours for calls, and agree on a project tool (for example Jira, Trello or Asana) and a Git repository from day one. For the wider case, read <a href="/blog/why-hire-a-web-developer-in-kosovo/">why hire a web developer in Kosovo</a>.</p>
 <p>I'm a <a href="/wordpress-developer-kosovo/">WordPress developer in Kosovo</a> based in Prishtina. If you'd like a quote, <a href="mailto:lekecermjani@gmail.com">send me your brief</a>.</p>
 <h2 id="faq">FAQ</h2>
@@ -345,6 +346,13 @@ inner=f'''<p class="answer">Hiring a web developer in Kosovo gives you a custom,
 <p>Kosovo's web developers work across PHP, JavaScript, React and REST APIs, as well as WordPress, WooCommerce and Shopify. That means one person or a small team can handle the site, the store and its integrations.</p>
 <h3>8. A long-term partner, not a one-off project</h3>
 <p>A website keeps changing after launch: new pages, campaigns, plugin updates and speed work. Hiring someone who stays available for maintenance keeps the site healthy and saves you briefing a new developer every time.</p>
+<h2 id="experience">What I've seen from working both sides</h2>
+<p>I started my career at two web agencies in Prishtina, BBROS from 2020 and then Frakton, building sites for local and international clients. Since March 2022 I've worked remotely as a web developer with a US team at Hennessey Digital, using Git, Jira and Agile sprints every day. Working on both sides taught me a few things that matter more than the benefits list above:</p>
+<ul>
+<li><strong>The overlap hours carry the project.</strong> With a US team, the short window when both sides are online is where questions get answered. Agreeing on that window early keeps work from waiting a full day.</li>
+<li><strong>Written updates beat long calls.</strong> A clear ticket, a pull request with a short description and a staging link save more time than meetings.</li>
+<li><strong>Local clients value being able to meet.</strong> For businesses in Kosovo, a meeting in Prishtina at the start often makes the brief clearer than a dozen emails.</li>
+</ul>
 <h2 id="compare">Freelance developer, agency or in-house?</h2>
 <table>
 <thead><tr><th scope="col">Option</th><th scope="col">Works best when</th></tr></thead>
@@ -366,7 +374,7 @@ posts.insert(0, dict(path=p,title="Why Hire a Web Developer in Kosovo? 8 Benefit
   desc="Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.",
   eyebrow="Blog", h1="Why hire a web developer in Kosovo.",
   lede="What a professional developer adds over a template, and the benefits of working with one in Kosovo, for local businesses and companies abroad.",
-  body=art_section([("why-developer","Why hire a developer"),("benefits","8 benefits"),("compare","Freelancer, agency or in-house"),("when","When you may not need one"),("next","What to do next"),("faq","FAQ")],inner),
+  body=art_section([("why-developer","Why hire a developer"),("benefits","8 benefits"),("experience","My experience"),("compare","Freelancer, agency or in-house"),("when","When you may not need one"),("next","What to do next"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"Why hire a web developer in Kosovo")],
   ld_nodes=article_ld(p,"Why Hire a Web Developer in Kosovo? 8 Benefits","The benefits of hiring a web developer, and of working with one based in Kosovo.",date=D_DATE,modified=UPD)+[faq_ld(SITE+p,faq)],
   og_type="article", meta_line=f'By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="{D_DATE}">{D_LABEL}</time>'+UPD_LINE,
@@ -753,6 +761,6 @@ index=dict(path=p,title="WordPress Development Blog | Leke Cermjani",
   eyebrow="Blog", h1="Notes on WordPress development.",
   lede="Practical guides on custom themes, ACF, WooCommerce and working with a web developer in Kosovo.",
   body=body, crumbs=[("/","Home"),(p,"Blog")], image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo", meta_line=f'Updated <time datetime="{UPD}">{UPD_LABEL}</time>',
-  ld_nodes=[{"@type":"Blog","@id":SITE+p+"#blog","url":SITE+p,"name":"Leke Cermjani's WordPress development blog","author":{"@id":PERSON},"inLanguage":"en",
-    "blogPost":[{"@id":SITE+x["path"]+"#article"} for x in posts]}])
+  ld_nodes=[{"@type":"CollectionPage","@id":SITE+p+"#webpage","url":SITE+p,"name":"WordPress development blog","inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"mainEntity":{"@id":SITE+p+"#blog"},"primaryImageOfPage":img_url(p),"dateModified":UPD},{"@type":"Blog","@id":SITE+p+"#blog","url":SITE+p,"name":"Leke Cermjani's WordPress development blog","author":{"@id":PERSON},"inLanguage":"en",
+    "blogPost":[{"@type":"BlogPosting","@id":SITE+x["path"]+"#article","headline":re.sub(r"<[^>]+>|&amp;","",x["title"]),"url":SITE+x["path"]} for x in posts]}])
 posts_all = posts+[index]

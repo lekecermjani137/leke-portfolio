@@ -81,7 +81,16 @@
     "@id": "https://leke.dev/#person"
    },
    "isPartOf": {
-    "@id": "https://leke.dev/blog/#blog"
+    "@type": "Blog",
+    "@id": "https://leke.dev/blog/#blog",
+    "name": "Leke Cermjani's WordPress development blog",
+    "url": "https://leke.dev/blog/"
+   },
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".prose .answer"
+    ]
    }
   },
   {
@@ -136,6 +145,29 @@
       "text": "Admin access to WordPress, hosting and the domain, the theme code (ideally in a Git repository), a list of plugins and licences, and a short guide or walkthrough on editing the site."
      }
     }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://leke.dev/#website",
+   "url": "https://leke.dev/",
+   "name": "Leke Cermjani",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://leke.dev/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://leke.dev/#person",
+   "name": "Leke Cermjani",
+   "url": "https://leke.dev/",
+   "jobTitle": "Web Developer",
+   "image": "https://leke.dev/images/leke-cermjani-web-developer-kosovo.jpg",
+   "sameAs": [
+    "https://www.linkedin.com/in/lekecermjani",
+    "https://www.facebook.com/lekecermjani/",
+    "https://www.instagram.com/lekcermjani/"
    ]
   }
  ]
@@ -244,6 +276,7 @@
 <h2 id="handover">What a good handover includes</h2>
 <p>At launch, you should receive admin access to every account, the theme code, a list of plugins and licences with renewal dates, and a walkthrough of how to edit pages. A short written guide or screen recording is useful when new team members join later.</p>
 <h2 id="remote">Hiring from abroad</h2>
+<p>Since 2022 I've worked this way myself, as a developer in Prishtina on a remote US team, so the advice below comes from daily practice rather than theory.</p>
 <p>If your company is outside Kosovo, practical details are simple: Kosovo uses Central European Time and the euro. Check overlap hours for calls, and agree on a project tool (for example Jira, Trello or Asana) and a Git repository from day one. For the wider case, read <a href="/blog/why-hire-a-web-developer-in-kosovo/">why hire a web developer in Kosovo</a>.</p>
 <p>I'm a <a href="/wordpress-developer-kosovo/">WordPress developer in Kosovo</a> based in Prishtina. If you'd like a quote, <a href="mailto:lekecermjani@gmail.com">send me your brief</a>.</p>
 <h2 id="faq">FAQ</h2>

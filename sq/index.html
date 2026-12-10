@@ -50,6 +50,98 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "WebSite",
+   "@id": "https://leke.dev/#website",
+   "url": "https://leke.dev/",
+   "name": "Leke Cermjani",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://leke.dev/#person"
+   }
+  },
+  {
+   "@type": "ImageObject",
+   "@id": "https://leke.dev/#portrait",
+   "url": "https://leke.dev/images/leke-cermjani-web-developer-kosovo.jpg",
+   "contentUrl": "https://leke.dev/images/leke-cermjani-web-developer-kosovo.jpg",
+   "width": 720,
+   "height": 720,
+   "caption": "Leke Cermjani, web developer in Prishtina, Kosovo"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://leke.dev/#person",
+   "name": "Leke Cermjani",
+   "givenName": "Leke",
+   "familyName": "Cermjani",
+   "url": "https://leke.dev/",
+   "image": {
+    "@id": "https://leke.dev/#portrait"
+   },
+   "jobTitle": "Web Developer",
+   "description": "Web developer in Kosovo, based in Prishtina, specializing in custom WordPress themes built with HTML, CSS, JavaScript and PHP, made dynamic with Advanced Custom Fields, and WooCommerce stores.",
+   "email": "mailto:lekecermjani@gmail.com",
+   "telephone": "+383 45 665 669",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Prishtina",
+    "addressCountry": "XK"
+   },
+   "homeLocation": {
+    "@type": "Place",
+    "name": "Prishtina, Kosovo",
+    "alternateName": "Pristina, Kosovo",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Prishtina",
+     "addressCountry": "XK"
+    }
+   },
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Hennessey Digital",
+    "url": "https://hennessey.com/"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Business and Technology",
+    "url": "https://www.ubt-uni.net/"
+   },
+   "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Web Developer",
+    "occupationLocation": {
+     "@type": "Country",
+     "name": "Kosovo"
+    },
+    "skills": "WordPress, PHP, Advanced Custom Fields, WooCommerce, JavaScript, SCSS, Figma to WordPress"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/lekecermjani",
+    "https://www.facebook.com/lekecermjani/",
+    "https://www.instagram.com/lekcermjani/"
+   ],
+   "knowsAbout": [
+    "Web development",
+    "WordPress",
+    "Custom WordPress themes",
+    "Advanced Custom Fields",
+    "WooCommerce",
+    "PHP",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "SCSS",
+    "Elementor",
+    "Figma",
+    "Adobe XD",
+    "Core Web Vitals",
+    "Schema markup",
+    "Technical SEO",
+    "AI integrations"
+   ]
+  },
+  {
    "@type": "ProfilePage",
    "@id": "https://leke.dev/sq/#profilepage",
    "url": "https://leke.dev/sq/",
@@ -65,52 +157,14 @@
    "primaryImageOfPage": {
     "@id": "https://leke.dev/#portrait"
    },
-   "dateModified": "2026-11-26"
-  },
-  {
-   "@type": "Person",
-   "@id": "https://leke.dev/#person",
-   "name": "Leke Cermjani",
-   "url": "https://leke.dev/",
-   "jobTitle": "Web Developer"
-  },
-  {
-   "@type": "HowTo",
-   "@id": "https://leke.dev/sq/#process",
-   "name": "Si e ndërton Leke Cermjani një faqe WordPress me porosi",
-   "inLanguage": "sq",
-   "step": [
-    {
-     "@type": "HowToStep",
-     "position": 1,
-     "name": "Brief dhe dizajn",
-     "text": "Më dërgoni një dizajn Figma ose Adobe XD, ose një përshkrim. E shqyrtoj, bëj pyetje dhe ju dërgoj ofertë fikse me afat kohor."
-    },
-    {
-     "@type": "HowToStep",
-     "position": 2,
-     "name": "Ndërtimi i temës",
-     "text": "Ndërtoj temën WordPress nga fillimi deri në fund në HTML, SCSS, JavaScript dhe PHP, të përshtatur me dizajnin në çdo madhësi ekrani."
-    },
-    {
-     "@type": "HowToStep",
-     "position": 3,
-     "name": "Përmbajtje e editueshme",
-     "text": "Konfiguroj fusha ACF, blloqe flexible content dhe custom post types që ekipi juaj të menaxhojë çdo seksion."
-    },
-    {
-     "@type": "HowToStep",
-     "position": 4,
-     "name": "Shpejtësia dhe SEO",
-     "text": "Faqet optimizohen për Core Web Vitals, me schema markup dhe HTML të pastër e semantik."
-    },
-    {
-     "@type": "HowToStep",
-     "position": 5,
-     "name": "Testimi dhe lansimi",
-     "text": "Testoj në shfletues dhe pajisje të ndryshme, e lansoj faqen dhe ju tregoj si ta editoni."
-    }
-   ]
+   "dateModified": "2026-12-10",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".hero .lede",
+     "#faq h3 + p"
+    ]
+   }
   },
   {
    "@type": "FAQPage",
