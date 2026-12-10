@@ -296,6 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .faq-list p{margin:10px 0 0;color:rgba(248,245,239,.74);max-width:36em}
 footer nav a{color:inherit;text-decoration:none;margin-left:18px;display:inline-block;padding:8px 0}
 footer nav a:hover{color:var(--gold)}
+footer nav.social{flex-basis:100%}footer nav.social a:first-child{margin-left:0}
 @media (max-width:960px){.steps,.faq-list{margin-left:0}.faq-list{grid-template-columns:1fr}}
 
 

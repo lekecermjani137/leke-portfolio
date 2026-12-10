@@ -134,6 +134,8 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
     lang_link = '<li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>' if lang=="en" else '<li class="lang"><a href="/" hreflang="en" lang="en">EN</a></li>'
     ft, flinks = FOOT[lang]
     fnav = "".join(f'<a href="{u}">{n}</a>' for u,n in flinks)
+    social = '<nav aria-label="Social profiles" class="social">' + "".join(
+        f'<a href="{u}" rel="me noopener">{n}</a>' for u, n in zip(SAME_AS, ["LinkedIn", "Facebook", "Instagram"])) + '</nav>'
     if 'class="answer"' in body:
         for n in ld_nodes:
             if n.get("@type") in ("WebPage", "CollectionPage", "BlogPosting"):
@@ -229,7 +231,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>{ft}</span>
-    <nav aria-label="Footer">{fnav}</nav></div>
+    <nav aria-label="Footer">{fnav}</nav>{social}</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
