@@ -74,6 +74,10 @@ footer nav a{color:inherit;text-decoration:none;margin-left:18px;display:inline-
 footer nav a:hover{color:var(--gold)}
 .hero-fig{margin:44px 0 0;max-width:880px}.hero-fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(232,214,179,.22)}
 @media (max-width:960px){.layout{grid-template-columns:1fr}.toc{position:static;display:none}}
+.layout>*{min-width:0}.prose{overflow-wrap:break-word}
+@media (max-width:700px){.prose table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.prose pre{margin-left:-6px;margin-right:-6px;padding:16px}}
+.blog-index .cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:760px){.blog-index .cards{grid-template-columns:1fr}}
+.blog-cta{margin:clamp(48px,6vw,72px) 0 0;color:#3b3b3b}.blog-cta a{color:#735a1b}
 """
 
 SITE_JS = r"""(function(){
@@ -119,11 +123,11 @@ def crumbs_html(items):
     return '<nav class="crumbs" aria-label="Breadcrumb"><ol>'+''.join(lis)+'</ol></nav>'
 
 def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="en",
-         alternates=None, og_type="website", meta_line="", ctas=True, image_alt=None):
+         alternates=None, og_type="website", meta_line="", ctas=True, image_alt=None, hero_fig=True):
     url = SITE + path
     ogi = img_url(path) if image_alt else OGI
     fig = ""
-    if image_alt:
+    if image_alt and hero_fig:
         sl = img_slug(path)
         fig = (f'<figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/{sl}.webp">'
                f'<img src="/images/og/{sl}.jpg" alt="{esc(image_alt)}" width="1200" height="630" decoding="async"></picture></figure>')

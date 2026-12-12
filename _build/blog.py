@@ -724,43 +724,28 @@ posts.insert(0, dict(path=p,title="Figma to WordPress Handoff Checklist for Desi
 # ---------- blog index ----------
 p="/blog/"
 LABELS={"/blog/why-hire-a-web-developer-in-kosovo/":D_LABEL,"/blog/wordpress-core-web-vitals-checklist/":UPD_LABEL,"/blog/acf-blocks-vs-flexible-content/":UPD_LABEL,"/blog/woocommerce-checkout-customization/":UPD_LABEL,"/blog/figma-to-wordpress-handoff-checklist/":UPD_LABEL}
-cards="\n".join(f'<li><a href="{x["path"]}"><span class="kicker">{LABELS.get(x["path"],"November 26, 2026")}</span><h2>{x["h1"]}</h2><p>{x["desc"]}</p></a></li>' for x in posts)
-body=section('''<p class="answer">This blog collects practical guides on building WordPress sites: custom themes, Advanced Custom Fields, WooCommerce, site speed and hiring a web developer in Kosovo. Each article is written from real project work and updated when WordPress or the tools change.</p>
-<p>I'm Leke Cermjani, a web developer in Prishtina. I write these notes for two groups: businesses deciding how to build or rebuild a site, and developers who want working examples they can copy into their own themes.</p>
-<h2 id="start">Where to start</h2>
-<h3>If you're planning a website</h3>
-<ul>
-<li><a href="/blog/why-hire-a-web-developer-in-kosovo/">Why hire a web developer in Kosovo</a>: what a developer adds over a template, and the benefits of working with one in Kosovo.</li>
-<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/">How to hire a web developer in Kosovo</a>: a checklist with a brief template, questions to ask and red flags.</li>
-<li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder</a>: speed, editing and cost compared.</li>
-<li><a href="/blog/figma-to-wordpress-handoff-checklist/">Figma to WordPress handoff checklist</a>: how designers can prepare a file for an accurate build.</li>
-</ul>
-<h3>If you're building with WordPress</h3>
-<ul>
-<li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a>: plan, register and render page sections with code.</li>
-<li><a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>: which editing model fits your project.</li>
-<li><a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>: fix LCP, INP and CLS on a WordPress theme.</li>
-</ul>
-<h3>If you run an online store</h3>
-<ul>
-<li><a href="/blog/woocommerce-checkout-customization/">WooCommerce checkout customization</a>: simplify fields, add custom ones and brand the checkout, for block and classic checkouts.</li>
-</ul>
-<h2 id="how">How these articles are written</h2>
-<p>Every guide is based on work I do on client projects: building custom themes, setting up ACF, developing WooCommerce stores and improving site speed. Code examples are tested patterns rather than copied snippets, and technical claims link to official documentation such as web.dev and the WordPress, ACF and WooCommerce docs. When WordPress or a plugin changes how something works, I update the article and its "Updated" date.</p>
-<p>Need help with a project rather than an article? See my <a href="/services/">WordPress development services</a> or <a href="mailto:lekecermjani@gmail.com">send me a brief</a>.</p>''') + f'''
-  <section class="sec services">
+GROUPS=[("Planning",["/blog/why-hire-a-web-developer-in-kosovo/","/blog/how-to-hire-a-web-developer-in-kosovo/","/blog/custom-wordpress-theme-vs-page-builder/","/blog/figma-to-wordpress-handoff-checklist/"]),
+  ("WordPress",["/blog/acf-flexible-content-guide/","/blog/acf-blocks-vs-flexible-content/","/blog/wordpress-core-web-vitals-checklist/"]),
+  ("WooCommerce",["/blog/woocommerce-checkout-customization/"])]
+BY={x["path"]:x for x in posts}
+assert sorted(BY)==sorted(u for _,us in GROUPS for u in us), "every post must appear in exactly one group"
+TOPIC={u:g for g,us in GROUPS for u in us}
+def card(x): return f'<li><a href="{x["path"]}"><span class="kicker">{TOPIC[x["path"]]} · {LABELS.get(x["path"],"November 26, 2026")}</span><h2>{x["h1"]}</h2><p>{x["desc"]}</p></a></li>'
+cards="\n".join(card(x) for x in posts)
+body=f'''
+  <section class="sec light blog-index">
     <div class="wrap">
-      <div class="sec-head"><span class="tag">Articles</span><h2>All articles.</h2></div>
       <ul class="cards">
-{cards.replace("<h2>","<h3>").replace("</h2>","</h3>")}
+{cards}
       </ul>
+      <p class="blog-cta">Need help with a project rather than an article? See my <a href="/services/">WordPress development services</a> or <a href="mailto:lekecermjani@gmail.com">send me a brief</a>.</p>
     </div>
   </section>'''
 index=dict(path=p,title="WordPress Development Blog | Leke Cermjani",
   desc="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.",
   eyebrow="Blog", h1="Notes on WordPress development.",
-  lede="Practical guides on custom themes, ACF, WooCommerce and working with a web developer in Kosovo.",
-  body=body, crumbs=[("/","Home"),(p,"Blog")], image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo", meta_line=f'Updated <time datetime="{UPD}">{UPD_LABEL}</time>',
+  lede="Practical guides on custom themes, ACF, WooCommerce, site speed and hiring a web developer in Kosovo, written from real project work.",
+  body=body, crumbs=[("/","Home"),(p,"Blog")], hero_fig=False, image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo", meta_line=f'Updated <time datetime="{UPD}">{UPD_LABEL}</time>',
   ld_nodes=[{"@type":"CollectionPage","@id":SITE+p+"#webpage","url":SITE+p,"name":"WordPress development blog","inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"mainEntity":{"@id":SITE+p+"#blog"},"primaryImageOfPage":img_url(p),"dateModified":UPD},{"@type":"Blog","@id":SITE+p+"#blog","url":SITE+p,"name":"Leke Cermjani's WordPress development blog","author":{"@id":PERSON},"inLanguage":"en",
     "blogPost":[{"@type":"BlogPosting","@id":SITE+x["path"]+"#article","headline":re.sub(r"<[^>]+>|&amp;","",x["title"]),"url":SITE+x["path"]} for x in posts]}])
 posts_all = posts+[index]
