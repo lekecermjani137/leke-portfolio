@@ -18,7 +18,7 @@ def lastmod(u):
         return datetime.date.today().isoformat()
     return run("log", "-1", "--format=%cs", "--", f)
 entries=[("/",[("en","/"),("sq","/sq/"),("x-default","/")]),("/sq/",[("en","/"),("sq","/sq/"),("x-default","/")])]+[(u,None) for u in urls]
-xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+xml=['<?xml version="1.0" encoding="UTF-8"?>','<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for u,alts in entries:
     xml.append('  <url>'); xml.append(f'    <loc>{SITE}{u}</loc>'); xml.append(f'    <lastmod>{lastmod(u)}</lastmod>')
     for hl,au in (alts or []): xml.append(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{SITE}{au}"/>')

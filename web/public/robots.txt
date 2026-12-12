@@ -1,0 +1,9 @@
+# robots.txt for https://leke.dev/
+User-agent: *
+Allow: /
+
+# Content signals (search=yes, ai-input=yes) are kept as a comment because
+# standard robots.txt parsers, including Lighthouse, flag the directive as unknown.
+# Content-Signal: search=yes, ai-input=yes
+
+Sitemap: https://leke.dev/sitemap.xml

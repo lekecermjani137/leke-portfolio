@@ -1,0 +1,30 @@
+{
+ "path": "/404/",
+ "lang": "en",
+ "title": "Page not found | Leke Cermjani",
+ "meta": {
+  "viewport": "width=device-width, initial-scale=1",
+  "robots": "noindex"
+ },
+ "og": {},
+ "twitter": {},
+ "other": {},
+ "canonical": null,
+ "hreflang": [],
+ "preloads": [],
+ "icons": [
+  {
+   "rel": "icon",
+   "href": "/favicon.ico",
+   "sizes": "any"
+  },
+  {
+   "rel": "icon",
+   "href": "/favicon.svg",
+   "type": "image/svg+xml"
+  }
+ ],
+ "manifest": null,
+ "jsonld": [],
+ "body": "<main>\n<h1>Page not found</h1>\n<p>This page doesn’t exist. You can find my work, services and contact details on the homepage.</p>\n<a href=\"/\">Back to leke.dev</a>\n</main>"
+}
