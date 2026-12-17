@@ -9,7 +9,7 @@
     "lint": "eslint",
     "import": "python3 -I scripts/import_site.py",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && sh scripts/deploy.sh"
   },
   "dependencies": {
     "next": "16.5.1",
