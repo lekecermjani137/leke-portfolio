@@ -13,6 +13,16 @@ import { usePathname, useRouter } from "next/navigation";
 // once the new page's markup is in place.
 let navigatedByLink = false;
 
+// Element id from a URL #hash. A malformed escape (e.g. a crafted link to /#%E0) makes
+// decodeURIComponent throw, which used to crash the page; treat it as "no target".
+function hashTarget(hash: string): HTMLElement | null {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
+
 export default function Enhance({ paths }: { paths: string[] }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -142,7 +152,7 @@ export default function Enhance({ paths }: { paths: string[] }) {
       const targets = links
         .map((a) => {
           const u = new URL(a.href, location.href);
-          return u.pathname === location.pathname && u.hash ? ([a, document.getElementById(decodeURIComponent(u.hash.slice(1)))] as const) : null;
+          return u.pathname === location.pathname && u.hash ? ([a, hashTarget(u.hash)] as const) : null;
         })
         .filter((x): x is readonly [HTMLAnchorElement, HTMLElement] => !!x && !!x[1]);
       if (!targets.length) return;
@@ -339,8 +349,8 @@ export default function Enhance({ paths }: { paths: string[] }) {
     const linkNav = navigatedByLink;
     navigatedByLink = false;
     if (location.hash) {
-      const id = decodeURIComponent(location.hash.slice(1));
-      const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant" as ScrollBehavior }));
+      const target = hashTarget(location.hash);
+      const raf = requestAnimationFrame(() => target?.scrollIntoView({ behavior: "instant" as ScrollBehavior }));
       cleanups.push(() => cancelAnimationFrame(raf));
     } else if (linkNav) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });

@@ -4,7 +4,8 @@
   "account_id": "1142a1e74c270a8198056c3ed9af7cfd",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  // Only serve on leke.dev; the *.workers.dev URL was a second, unredirected copy of the site.
+  "workers_dev": false,
   "preview_urls": false,
   "routes": [
     { "pattern": "leke.dev", "custom_domain": true },

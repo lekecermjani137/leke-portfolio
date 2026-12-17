@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GA_SNIPPET } from "@/lib/analytics";
 
 export const metadata: Metadata = {
   title: { absolute: "Page not found | Leke Cermjani" },
@@ -18,7 +17,6 @@ export default function GlobalNotFound() {
   return (
     <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: GA_SNIPPET }} />
         <style dangerouslySetInnerHTML={{ __html: css }} />
       </head>
       <body>

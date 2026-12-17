@@ -1,5 +1,5 @@
 // Runs before the static assets so leke.dev keeps the redirects GitHub Pages had:
-//   http -> https, www.leke.dev -> leke.dev, /path -> /path/, /path/index.html -> /path/
+//   http -> https, any other host (www, workers.dev) -> leke.dev, /path -> /path/, /path/index.html -> /path/
 //   (all permanent 301s), and adds security headers to every response it serves.
 // Everything else is served from the Next.js static export in ./out.
 interface Env {
@@ -8,13 +8,19 @@ interface Env {
 
 const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse/i;
 
-// No Content-Security-Policy yet: the inline Google Analytics loader would need a hash or nonce.
+// The full Content-Security-Policy (with per-page script hashes) is a <meta> tag added to
+// every page by scripts/csp.mjs. This header adds what a <meta> CSP can't do (frame-ancestors)
+// and applies to every response, including non-HTML ones. Both policies are enforced.
 const SECURITY_HEADERS: Record<string, string> = {
-  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "content-security-policy": "frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
-  "x-frame-options": "SAMEORIGIN",
-  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "x-frame-options": "DENY",
+  "cross-origin-opener-policy": "same-origin",
+  "cross-origin-resource-policy": "same-site",
+  "permissions-policy":
+    "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()",
 };
 
 function secure(res: Response): Response {
@@ -26,7 +32,9 @@ function secure(res: Response): Response {
 async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
 
-  if (url.hostname === "www.leke.dev" || (url.protocol === "http:" && url.hostname === "leke.dev")) {
+  // Any other hostname (www, the *.workers.dev URL, anything Cloudflare routes here later)
+  // and plain http go to the one canonical origin.
+  if (url.hostname !== "leke.dev" || url.protocol !== "https:") {
     url.hostname = "leke.dev";
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
