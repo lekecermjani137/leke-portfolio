@@ -8,11 +8,11 @@ export const metadata: Metadata = {
 };
 
 const css = `
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#F8F5EF;font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;padding:24px}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(90% 80% at 80% 0%,#11513D,transparent 60%),#0B3D2E;color:#F6F3EA;font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;padding:24px}
 h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(40px,7vw,72px);margin:0 0 12px}
-p{color:rgba(248,245,239,.7);margin:0 0 32px}
-a{display:inline-block;padding:14px 28px;border:1px solid #C9A84C;color:#C9A84C;text-decoration:none;border-radius:999px}
-a:hover{background:#C9A84C;color:#111}`;
+p{color:rgba(246,243,234,.78);margin:0 0 32px}
+a{display:inline-block;padding:14px 28px;background:#D4AF37;border:1px solid #D4AF37;color:#0B3D2E;font-weight:500;text-decoration:none;border-radius:999px}
+a:hover{background:#F6F3EA;border-color:#F6F3EA}`;
 
 export default function GlobalNotFound() {
   return (

@@ -9,6 +9,10 @@ import { usePathname, useRouter } from "next/navigation";
  * links are routed through the Next.js router, so changing page doesn't reload.
  * Re-runs on every route change because the page markup is replaced.
  */
+// Set when an internal link click starts a client-side navigation; read (and reset)
+// once the new page's markup is in place.
+let navigatedByLink = false;
+
 export default function Enhance({ paths }: { paths: string[] }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -38,8 +42,11 @@ export default function Enhance({ paths }: { paths: string[] }) {
       // Same page with a #hash: let the browser jump to the section.
       if (url.pathname === location.pathname && url.hash) return;
       e.preventDefault();
-      // With a #hash, Enhance scrolls to the section once the new page is in place.
-      router.push(url.pathname + url.search + url.hash, { scroll: !url.hash });
+      // Enhance scrolls once the new page is in place: to the #hash section if there
+      // is one, otherwise to the top. (Next's own scroll can't measure the imported
+      // markup, which sits in a display:contents wrapper, so it would keep the old position.)
+      navigatedByLink = true;
+      router.push(url.pathname + url.search + url.hash, { scroll: false });
     }
 
     const prefetched = new Set<string>();
@@ -84,13 +91,151 @@ export default function Enhance({ paths }: { paths: string[] }) {
       const p = (window.innerHeight * 0.6 - r.top) / r.height;
       tl.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
     };
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = matchMedia("(pointer:fine)").matches;
+
+    // Scroll progress bar and back-to-top button (UI chrome, not page content)
+    const bar = document.createElement("div");
+    bar.className = "progress";
+    bar.setAttribute("aria-hidden", "true");
+    const top = document.createElement("button");
+    top.type = "button";
+    top.className = "to-top";
+    top.setAttribute("aria-label", document.documentElement.lang === "sq" ? "Kthehu lart" : "Back to top");
+    top.innerHTML = '<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" pathLength="1"/></svg><span aria-hidden="true">↑</span>';
+    const toTop = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    top.addEventListener("click", toTop);
+    document.body.append(bar, top);
+    cleanups.push(() => {
+      bar.remove();
+      top.remove();
+    });
+
+    let lastY = window.scrollY;
     const onScroll = () => {
-      nav?.classList.toggle("scrolled", window.scrollY > 20);
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const sp = max > 0 ? Math.min(1, y / max).toFixed(4) : "0";
+      document.documentElement.style.setProperty("--sp", sp);
+      nav?.classList.toggle("scrolled", y > 20);
+      // Hide the bar while scrolling down, bring it back as soon as the visitor scrolls up.
+      if (nav && !nav.classList.contains("open")) nav.classList.toggle("hide", y > 400 && y > lastY + 4);
+      if (Math.abs(y - lastY) > 4) lastY = y;
+      top.classList.toggle("show", y > 700);
       updateRail();
     };
     on("scroll", onScroll, { passive: true });
     on("resize", updateRail);
     onScroll();
+
+    // Highlight where the visitor is: the current page in the menu, and on the
+    // homepage the section in view (same for the "On this page" list in posts).
+    const menuLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("#menu a"));
+    menuLinks.forEach((a) => {
+      const u = new URL(a.href, location.href);
+      if (!u.hash && u.pathname !== "/" && location.pathname.startsWith(u.pathname)) {
+        a.classList.add("active");
+        a.setAttribute("aria-current", "page");
+      }
+    });
+    const spy = (links: HTMLAnchorElement[]) => {
+      const targets = links
+        .map((a) => {
+          const u = new URL(a.href, location.href);
+          return u.pathname === location.pathname && u.hash ? ([a, document.getElementById(decodeURIComponent(u.hash.slice(1)))] as const) : null;
+        })
+        .filter((x): x is readonly [HTMLAnchorElement, HTMLElement] => !!x && !!x[1]);
+      if (!targets.length) return;
+      // Active = the last target whose top has passed 40% of the viewport;
+      // none while still above the first one (e.g. in the hero).
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        const line = window.innerHeight * 0.4;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let current: HTMLAnchorElement | null = null;
+        for (const [a, el] of targets) if (el.getBoundingClientRect().top <= line) current = a;
+        if (atBottom) current = targets[targets.length - 1][0];
+        targets.forEach(([a]) => a.classList.toggle("active", a === current));
+      };
+      const schedule = () => {
+        if (!raf) raf = requestAnimationFrame(update);
+      };
+      on("scroll", schedule, { passive: true });
+      on("resize", schedule);
+      update();
+      cleanups.push(() => cancelAnimationFrame(raf));
+    };
+    spy(menuLinks);
+    spy(Array.from(document.querySelectorAll<HTMLAnchorElement>(".toc a")));
+
+    // Cursor spotlight on cards
+    if (finePointer && !reduced) {
+      const cards = document.querySelectorAll<HTMLElement>(".svc-list li, .cards a, .skill, .faq-list > div, .job, .facts > div, .steps li");
+      cards.forEach((c) => {
+        c.classList.add("spot");
+        const move = (e: PointerEvent) => {
+          const r = c.getBoundingClientRect();
+          c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          c.style.setProperty("--my", `${e.clientY - r.top}px`);
+        };
+        c.addEventListener("pointermove", move);
+        cleanups.push(() => c.removeEventListener("pointermove", move));
+      });
+
+      // Magnetic buttons
+      document.querySelectorAll<HTMLElement>(".btn, .mono").forEach((b) => {
+        const move = (e: PointerEvent) => {
+          const r = b.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * 0.22;
+          const y = (e.clientY - r.top - r.height / 2) * 0.3;
+          b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        };
+        const leave = () => {
+          b.style.transform = "";
+        };
+        b.addEventListener("pointermove", move);
+        b.addEventListener("pointerleave", leave);
+        cleanups.push(() => {
+          b.removeEventListener("pointermove", move);
+          b.removeEventListener("pointerleave", leave);
+          b.style.transform = "";
+        });
+      });
+    }
+
+    // Count up numbers such as "5+ years" and "200+" when they scroll into view.
+    // The real value is in the HTML; it is only animated on screen.
+    if (!reduced && "IntersectionObserver" in window) {
+      const nums = Array.from(document.querySelectorAll<HTMLElement>(".facts dd")).filter((d) => /^\d+\+/.test(d.textContent ?? ""));
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            const el = e.target as HTMLElement;
+            const text = el.textContent ?? "";
+            const m = text.match(/^(\d+)([\s\S]*)$/);
+            if (!m) return;
+            const end = Number(m[1]);
+            const rest = m[2];
+            const start = performance.now();
+            const dur = 1400;
+            const tick = (t: number) => {
+              const k = Math.min(1, (t - start) / dur);
+              const eased = 1 - Math.pow(1 - k, 3);
+              el.textContent = `${Math.round(end * eased)}${rest}`;
+              if (k < 1) requestAnimationFrame(tick);
+              else el.textContent = text;
+            };
+            requestAnimationFrame(tick);
+          });
+        },
+        { threshold: 0.6 },
+      );
+      nums.forEach((n) => io.observe(n));
+      cleanups.push(() => io.disconnect());
+    }
 
     if (nav && btn) {
       const closeMenu = () => {
@@ -118,7 +263,7 @@ export default function Enhance({ paths }: { paths: string[] }) {
         }
       });
       on("resize", () => {
-        if (window.innerWidth > 720) closeMenu();
+        if (window.innerWidth > 1080) closeMenu();
       });
       cleanups.push(closeMenu);
     }
@@ -177,11 +322,11 @@ export default function Enhance({ paths }: { paths: string[] }) {
     // Subtle portrait parallax on pointer (homepage)
     const portrait = document.querySelector<HTMLElement>(".portrait");
     const hero = document.querySelector<HTMLElement>(".hero");
-    if (portrait && hero && matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (portrait && hero && finePointer && !reduced) {
       const move = (e: MouseEvent) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 10;
-        const y = (e.clientY / window.innerHeight - 0.5) * 10;
-        portrait.style.transform = `translate(${x}px,${y}px)`;
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        portrait.style.transform = `perspective(900px) rotateY(${(x * 6).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg) translate(${(x * 8).toFixed(1)}px,${(y * 8).toFixed(1)}px)`;
       };
       hero.addEventListener("mousemove", move);
       portrait.style.transition = "transform .8s cubic-bezier(.2,.7,.1,1)";
@@ -189,10 +334,17 @@ export default function Enhance({ paths }: { paths: string[] }) {
     }
 
     // Jump to #section after client navigation (smooth scrolling would otherwise stop short).
+    // Otherwise, after clicking a link to another page, start the new page at the top.
+    // Back/forward keeps the browser's own scroll restoration.
+    const linkNav = navigatedByLink;
+    navigatedByLink = false;
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
       const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant" as ScrollBehavior }));
       cleanups.push(() => cancelAnimationFrame(raf));
+    } else if (linkNav) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      nav?.classList.remove("hide");
     }
 
     return () => cleanups.forEach((fn) => fn());
