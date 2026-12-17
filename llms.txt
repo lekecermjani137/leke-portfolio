@@ -20,7 +20,10 @@
 - [Portfolio and full profile](https://leke.dev/)
 - [Selected work](https://leke.dev/#work)
 - [FAQ](https://leke.dev/#faq)
+- [WordPress development services](https://leke.dev/services/)
+- [WordPress development blog](https://leke.dev/blog/)
 - [LinkedIn](https://www.linkedin.com/in/lekecermjani)
+- [GitHub](https://github.com/lekecermjani137)
 - [Facebook](https://www.facebook.com/lekecermjani/)
 - [Instagram](https://www.instagram.com/lekcermjani/)
 

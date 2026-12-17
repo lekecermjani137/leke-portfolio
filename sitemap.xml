@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://leke.dev/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://leke.dev/"/>
     <xhtml:link rel="alternate" hreflang="sq" href="https://leke.dev/sq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://leke.dev/"/>
@@ -11,65 +11,79 @@
   </url>
   <url>
     <loc>https://leke.dev/sq/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://leke.dev/"/>
     <xhtml:link rel="alternate" hreflang="sq" href="https://leke.dev/sq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://leke.dev/"/>
   </url>
   <url>
     <loc>https://leke.dev/wordpress-developer-kosovo/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/wordpress-developer-kosovo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/services/custom-wordpress-theme-development/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/services-custom-wordpress-theme-development.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/services/woocommerce-development/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/services-woocommerce-development.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/services/figma-to-wordpress/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/services-figma-to-wordpress.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/services/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/services.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/figma-to-wordpress-handoff-checklist/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-figma-to-wordpress-handoff-checklist.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/woocommerce-checkout-customization/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-woocommerce-checkout-customization.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/acf-blocks-vs-flexible-content/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-acf-blocks-vs-flexible-content.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/wordpress-core-web-vitals-checklist/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-wordpress-core-web-vitals-checklist.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/why-hire-a-web-developer-in-kosovo/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-why-hire-a-web-developer-in-kosovo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/custom-wordpress-theme-vs-page-builder/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/acf-flexible-content-guide/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-acf-flexible-content-guide.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/how-to-hire-a-web-developer-in-kosovo/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog-how-to-hire-a-web-developer-in-kosovo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leke.dev/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://leke.dev/images/og/blog.jpg</image:loc></image:image>
   </url>
 </urlset>

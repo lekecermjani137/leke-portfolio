@@ -660,11 +660,11 @@ inner=f'''<p class="answer">A Figma file is ready for WordPress development when
 <h2 id="styles">2. Define styles and variables</h2>
 <p>Colours, text styles, spacing and corner radii should come from defined styles or variables, not values typed by hand. They map directly to CSS custom properties in the theme:</p>
 <pre><code>:root {{
-  --color-noir: #111111;
-  --color-gold: #C9A84C;
+  --color-green: #0B3D2E;
+  --color-gold: #D4AF37;
   --font-serif: "Playfair Display", Georgia, serif;
   --space-4: 1rem;
-  --radius-card: 6px;
+  --radius-card: 22px;
 }}</code></pre>
 <p>A short type scale (for example H1, H2, H3, body, small) is easier to build and keep consistent than a dozen near-identical sizes.</p>
 <h2 id="components">3. Build sections as components</h2>
@@ -721,6 +721,104 @@ posts.insert(0, dict(path=p,title="Figma to WordPress Handoff Checklist for Desi
   og_type="article", meta_line=NEW_META,
   image_alt="Seven-step Figma to WordPress handoff checklist: structure, styles, components, real content, states, assets and sharing"))
 
+# ---------- sources, related guides and article metadata for every post ----------
+# Sources are official documentation that backs specific claims in each post
+# (every URL checked by hand; keep them current when the post changes).
+REVIEWED, REVIEWED_LABEL = "2026-12-17", "December 17, 2026"
+S_VITALS=("https://web.dev/articles/vitals","Web Vitals (web.dev, Google)")
+S_PSI=("https://pagespeed.web.dev/","PageSpeed Insights (Google)")
+SOURCES={
+ "/blog/custom-wordpress-theme-vs-page-builder/":[S_VITALS,S_PSI,
+   ("https://developer.wordpress.org/themes/","Theme Handbook (WordPress.org)"),
+   ("https://developer.wordpress.org/block-editor/","Block Editor Handbook (WordPress.org)"),
+   ("https://www.advancedcustomfields.com/resources/blocks/","ACF Blocks (Advanced Custom Fields documentation)")],
+ "/blog/acf-flexible-content-guide/":[
+   ("https://www.advancedcustomfields.com/resources/flexible-content/","Flexible Content (Advanced Custom Fields documentation)"),
+   ("https://www.advancedcustomfields.com/resources/register-fields-via-php/","Register fields via PHP (Advanced Custom Fields documentation)"),
+   ("https://www.advancedcustomfields.com/resources/acf-fields-flexible_content-layout_title/","acf/fields/flexible_content/layout_title filter (Advanced Custom Fields documentation)"),
+   ("https://www.advancedcustomfields.com/resources/local-json/","Local JSON (Advanced Custom Fields documentation)"),
+   ("https://developer.wordpress.org/reference/functions/get_template_part/","get_template_part() (WordPress Code Reference)"),
+   ("https://developer.wordpress.org/apis/security/escaping-data/","Escaping data (WordPress Common APIs Handbook)")],
+ "/blog/how-to-hire-a-web-developer-in-kosovo/":[S_PSI,
+   ("https://economy-finance.ec.europa.eu/euro/use-euro/euro-outside-euro-area_en","The euro outside the euro area (European Commission)"),
+   ("https://www.timeanddate.com/time/zone/kosovo/pristina","Time zone in Pristina, Kosovo (timeanddate.com)"),
+   ("https://wordpress.org/about/","About WordPress (WordPress.org)")],
+ "/blog/why-hire-a-web-developer-in-kosovo/":[S_VITALS,
+   ("https://economy-finance.ec.europa.eu/euro/use-euro/euro-outside-euro-area_en","The euro outside the euro area (European Commission)"),
+   ("https://www.timeanddate.com/time/zone/kosovo/pristina","Time zone in Pristina, Kosovo (timeanddate.com)")],
+ "/blog/wordpress-core-web-vitals-checklist/":[S_VITALS,
+   ("https://web.dev/articles/lcp","Largest Contentful Paint (web.dev)"),
+   ("https://web.dev/articles/inp","Interaction to Next Paint (web.dev)"),
+   ("https://web.dev/articles/cls","Cumulative Layout Shift (web.dev)"),
+   ("https://web.dev/blog/inp-cwv-launch","Interaction to Next Paint is officially a Core Web Vital (web.dev)"),
+   ("https://support.google.com/webmasters/answer/9205520","Core Web Vitals report (Search Console Help)"),
+   ("https://make.wordpress.org/core/2020/07/14/lazy-loading-images-in-5-5/","Lazy-loading images in WordPress 5.5 (Make WordPress Core)"),
+   ("https://make.wordpress.org/core/2023/07/13/image-performance-enhancements-in-wordpress-6-3/","Image performance enhancements in WordPress 6.3 (Make WordPress Core)"),
+   ("https://make.wordpress.org/core/2023/07/14/registering-scripts-with-async-and-defer-attributes-in-wordpress-6-3/","Registering scripts with async and defer in WordPress 6.3 (Make WordPress Core)")],
+ "/blog/acf-blocks-vs-flexible-content/":[
+   ("https://www.advancedcustomfields.com/resources/blocks/","ACF Blocks (Advanced Custom Fields documentation)"),
+   ("https://www.advancedcustomfields.com/resources/acf-blocks-key-concepts/","ACF Blocks key concepts and block.json (Advanced Custom Fields documentation)"),
+   ("https://www.advancedcustomfields.com/resources/flexible-content/","Flexible Content (Advanced Custom Fields documentation)"),
+   ("https://developer.wordpress.org/reference/functions/register_block_type/","register_block_type() (WordPress Code Reference)"),
+   ("https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/","Metadata in block.json (Block Editor Handbook)"),
+   ("https://developer.wordpress.org/block-editor/reference-guides/block-api/block-templates/","Block templates and locking (Block Editor Handbook)")],
+ "/blog/woocommerce-checkout-customization/":[
+   ("https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/","Customizing the cart and checkout pages (WooCommerce documentation)"),
+   ("https://developer.woocommerce.com/docs/code-snippets/customising-checkout-fields","Customizing checkout fields using actions and filters (WooCommerce developer docs)"),
+   ("https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/additional-checkout-fields/","Additional checkout fields API (WooCommerce developer docs)"),
+   ("https://developer.woocommerce.com/docs/theming/theme-development/template-structure/","Template structure and overriding templates via a theme (WooCommerce developer docs)"),
+   S_VITALS],
+ "/blog/figma-to-wordpress-handoff-checklist/":[
+   ("https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma","Guide to components in Figma (Figma Help Center)"),
+   ("https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma","Guide to variables in Figma (Figma Help Center)"),
+   ("https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma","Guide to auto layout in Figma (Figma Help Center)"),
+   ("https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma","Guide to Dev Mode in Figma (Figma Help Center)"),
+   ("https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties","Using CSS custom properties (MDN Web Docs)")],
+}
+RELATED={
+ "/blog/custom-wordpress-theme-vs-page-builder/":["/blog/acf-blocks-vs-flexible-content/","/blog/wordpress-core-web-vitals-checklist/","/blog/figma-to-wordpress-handoff-checklist/"],
+ "/blog/acf-flexible-content-guide/":["/blog/acf-blocks-vs-flexible-content/","/blog/figma-to-wordpress-handoff-checklist/","/blog/custom-wordpress-theme-vs-page-builder/"],
+ "/blog/how-to-hire-a-web-developer-in-kosovo/":["/blog/why-hire-a-web-developer-in-kosovo/","/blog/figma-to-wordpress-handoff-checklist/","/blog/custom-wordpress-theme-vs-page-builder/"],
+ "/blog/why-hire-a-web-developer-in-kosovo/":["/blog/how-to-hire-a-web-developer-in-kosovo/","/blog/woocommerce-checkout-customization/","/blog/wordpress-core-web-vitals-checklist/"],
+ "/blog/wordpress-core-web-vitals-checklist/":["/blog/woocommerce-checkout-customization/","/blog/custom-wordpress-theme-vs-page-builder/","/blog/acf-blocks-vs-flexible-content/"],
+ "/blog/acf-blocks-vs-flexible-content/":["/blog/acf-flexible-content-guide/","/blog/figma-to-wordpress-handoff-checklist/","/blog/wordpress-core-web-vitals-checklist/"],
+ "/blog/woocommerce-checkout-customization/":["/blog/wordpress-core-web-vitals-checklist/","/blog/why-hire-a-web-developer-in-kosovo/","/blog/how-to-hire-a-web-developer-in-kosovo/"],
+ "/blog/figma-to-wordpress-handoff-checklist/":["/blog/acf-flexible-content-guide/","/blog/acf-blocks-vs-flexible-content/","/blog/woocommerce-checkout-customization/"],
+}
+_TOPICS={"/blog/why-hire-a-web-developer-in-kosovo/":"Planning","/blog/how-to-hire-a-web-developer-in-kosovo/":"Planning","/blog/custom-wordpress-theme-vs-page-builder/":"Planning","/blog/figma-to-wordpress-handoff-checklist/":"Planning",
+ "/blog/acf-flexible-content-guide/":"WordPress","/blog/acf-blocks-vs-flexible-content/":"WordPress","/blog/wordpress-core-web-vitals-checklist/":"WordPress","/blog/woocommerce-checkout-customization/":"WooCommerce"}
+_BY={x["path"]:x for x in posts}
+assert sorted(SOURCES)==sorted(_BY)==sorted(RELATED), "every post needs sources and related guides"
+
+def sources_html(items):
+    lis="".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for u,n in items)
+    return f'<h2 id="sources">Sources and further reading</h2>\n<ul class="sources">{lis}</ul>\n'
+
+def related_guides(paths):
+    cards="\n".join(f'<li><a href="{u}"><span class="kicker">{_TOPICS[u]}</span><h3>{_BY[u]["h1"]}</h3><p>{_BY[u]["desc"]}</p></a></li>' for u in paths)
+    return f'''
+  <section class="sec services">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Keep reading</span><h2>Related guides.</h2></div>
+      <ul class="cards">
+{cards}
+      </ul>
+    </div>
+  </section>'''
+
+for x in posts:
+    u=x["path"]
+    # Sources go after the FAQ, before the author box; add them to "On this page" too.
+    x["body"]=x["body"].replace('<div class="author">', sources_html(SOURCES[u])+'<div class="author">',1)
+    x["body"]=x["body"].replace('</ol></nav>','<li><a href="#sources">Sources</a></li></ol></nav>',1)
+    x["body"]+=related_guides(RELATED[u])
+    text=re.sub(r"<[^>]+>"," ",x["body"].split('<article class="prose">',1)[1].split('<h2 id="sources">')[0])
+    art=x["ld_nodes"][0]
+    art.update({"dateModified":REVIEWED,"articleSection":_TOPICS[u],"wordCount":len(text.split()),
+        "image":{"@type":"ImageObject","url":img_url(u),"width":1200,"height":630},
+        "citation":[{"@type":"CreativeWork","name":n,"url":s} for s,n in SOURCES[u]]})
+    x["meta_line"]=re.sub(r' · Updated <time[^>]*>[^<]*</time>','',x["meta_line"])+f' · Updated <time datetime="{REVIEWED}">{REVIEWED_LABEL}</time>'
+
 # ---------- blog index ----------
 p="/blog/"
 LABELS={"/blog/why-hire-a-web-developer-in-kosovo/":D_LABEL,"/blog/wordpress-core-web-vitals-checklist/":UPD_LABEL,"/blog/acf-blocks-vs-flexible-content/":UPD_LABEL,"/blog/woocommerce-checkout-customization/":UPD_LABEL,"/blog/figma-to-wordpress-handoff-checklist/":UPD_LABEL}
@@ -748,4 +846,6 @@ index=dict(path=p,title="WordPress Development Blog | Leke Cermjani",
   body=body, crumbs=[("/","Home"),(p,"Blog")], hero_fig=False, image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo", meta_line=f'Updated <time datetime="{UPD}">{UPD_LABEL}</time>',
   ld_nodes=[{"@type":"CollectionPage","@id":SITE+p+"#webpage","url":SITE+p,"name":"WordPress development blog","inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"mainEntity":{"@id":SITE+p+"#blog"},"primaryImageOfPage":img_url(p),"dateModified":UPD},{"@type":"Blog","@id":SITE+p+"#blog","url":SITE+p,"name":"Leke Cermjani's WordPress development blog","author":{"@id":PERSON},"inLanguage":"en",
     "blogPost":[{"@type":"BlogPosting","@id":SITE+x["path"]+"#article","headline":re.sub(r"<[^>]+>|&amp;","",x["title"]),"url":SITE+x["path"]} for x in posts]}])
+index["meta_line"]=f'Updated <time datetime="{REVIEWED}">{REVIEWED_LABEL}</time>'
+index["ld_nodes"][0].update({"dateModified":REVIEWED,"speakable":{"@type":"SpeakableSpecification","cssSelector":[".page-hero h1",".page-hero .lede"]}})
 posts_all = posts+[index]

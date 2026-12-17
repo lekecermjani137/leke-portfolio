@@ -88,6 +88,6 @@ html_view = subprocess.run(["xsltproc", os.path.join(pub, "sitemap.xsl"), os.pat
                            check=True, capture_output=True, text=True).stdout
 os.makedirs(os.path.join(pub, "_sitemap"), exist_ok=True)
 open(os.path.join(pub, "_sitemap", "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n" + html_view.split("\n", 1)[1] if html_view.lstrip().startswith("<!DOCTYPE") else "<!DOCTYPE html>\n" + html_view)
-os.makedirs(os.path.join(WEB, "styles"), exist_ok=True)
-shutil.copy2(os.path.join(ROOT, "assets/site.css"), os.path.join(WEB, "styles/site.css"))
+# web/styles/site.css is the site's design (edited directly since the green and gold
+# redesign); don't overwrite it with the old static site's assets/site.css.
 print(len(pages), "pages:", " ".join(p["path"] for p in pages))

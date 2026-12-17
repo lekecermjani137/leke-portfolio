@@ -27,7 +27,7 @@
 <meta name="description" content="How to customize the WooCommerce checkout: block vs classic checkout, removing fields, adding custom fields, matching your brand, speed and testing.">
 <meta name="author" content="Leke Cermjani">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0B3D2E">
 <link rel="canonical" href="https://leke.dev/blog/woocommerce-checkout-customization/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -81,9 +81,14 @@
    "url": "https://leke.dev/blog/woocommerce-checkout-customization/",
    "headline": "WooCommerce Checkout Customization: A Practical Guide",
    "description": "How to simplify, extend and brand the WooCommerce checkout for the Checkout block and the classic checkout.",
-   "image": "https://leke.dev/images/og/blog-woocommerce-checkout-customization.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://leke.dev/images/og/blog-woocommerce-checkout-customization.jpg",
+    "width": 1200,
+    "height": 630
+   },
    "datePublished": "2026-12-10",
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-17",
    "inLanguage": "en",
    "author": {
     "@id": "https://leke.dev/#person"
@@ -97,6 +102,35 @@
     "name": "Leke Cermjani's WordPress development blog",
     "url": "https://leke.dev/blog/"
    },
+   "articleSection": "WooCommerce",
+   "wordCount": 992,
+   "citation": [
+    {
+     "@type": "CreativeWork",
+     "name": "Customizing the cart and checkout pages (WooCommerce documentation)",
+     "url": "https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Customizing checkout fields using actions and filters (WooCommerce developer docs)",
+     "url": "https://developer.woocommerce.com/docs/code-snippets/customising-checkout-fields"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Additional checkout fields API (WooCommerce developer docs)",
+     "url": "https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/additional-checkout-fields/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Template structure and overriding templates via a theme (WooCommerce developer docs)",
+     "url": "https://developer.woocommerce.com/docs/theming/theme-development/template-structure/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Web Vitals (web.dev, Google)",
+     "url": "https://web.dev/articles/vitals"
+    }
+   ],
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -166,9 +200,37 @@
    "name": "Leke Cermjani",
    "url": "https://leke.dev/",
    "jobTitle": "Web Developer",
+   "description": "Web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores.",
    "image": "https://leke.dev/images/leke-cermjani-web-developer-kosovo.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Prishtina",
+    "addressCountry": "XK"
+   },
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Hennessey Digital",
+    "url": "https://hennessey.com/"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Business and Technology",
+    "url": "https://www.ubt-uni.net/"
+   },
+   "knowsAbout": [
+    "WordPress",
+    "Custom WordPress themes",
+    "Advanced Custom Fields",
+    "WooCommerce",
+    "PHP",
+    "JavaScript",
+    "Figma to WordPress",
+    "Core Web Vitals",
+    "Technical SEO"
+   ],
    "sameAs": [
     "https://www.linkedin.com/in/lekecermjani",
+    "https://github.com/lekecermjani137",
     "https://www.facebook.com/lekecermjani/",
     "https://www.instagram.com/lekcermjani/"
    ]
@@ -207,14 +269,14 @@
       <p class="role">Blog</p>
       <h1>WooCommerce checkout customization.</h1>
       <p class="lede">How to simplify, extend and brand the WooCommerce checkout, for both the Checkout block and the classic checkout.</p>
-      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time> · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
       <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-woocommerce-checkout-customization.webp"><img src="/images/og/blog-woocommerce-checkout-customization.jpg" alt="WooCommerce checkout customization: Checkout block compared with the classic shortcode checkout for layout, fields and PHP hooks" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap layout">
-      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#which">Block or classic</a></li><li><a href="#fields">Reduce fields</a></li><li><a href="#custom-fields">Custom fields</a></li><li><a href="#design">Match your brand</a></li><li><a href="#mobile">Mobile first</a></li><li><a href="#speed">Keep it fast</a></li><li><a href="#testing">Testing</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#which">Block or classic</a></li><li><a href="#fields">Reduce fields</a></li><li><a href="#custom-fields">Custom fields</a></li><li><a href="#design">Match your brand</a></li><li><a href="#mobile">Mobile first</a></li><li><a href="#speed">Keep it fast</a></li><li><a href="#testing">Testing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
       <article class="prose">
 <p class="answer">To customize the WooCommerce checkout, first check whether your store uses the Checkout block or the classic shortcode checkout. Block checkouts are edited in the block editor and extended with WooCommerce's block APIs; classic checkouts are customized with PHP filters, hooks and template overrides in your theme. Keep fields to a minimum, style it to match your brand, and test every payment method.</p>
 <h2 id="which">Block checkout or classic checkout?</h2>
@@ -293,8 +355,20 @@
 <p>As few as the business needs to take payment and deliver the order. Review each field and remove or make optional anything that isn't used in fulfilment.</p>
 <h3>Should I switch from the classic checkout to the Checkout block?</h3>
 <p>If your payment gateways and checkout extensions support the block, it's usually worth testing on staging. If a key extension only works with the classic checkout, stay on the shortcode until it's supported.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul class="sources"><li><a href="https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/" rel="noopener" target="_blank">Customizing the cart and checkout pages (WooCommerce documentation)</a></li><li><a href="https://developer.woocommerce.com/docs/code-snippets/customising-checkout-fields" rel="noopener" target="_blank">Customizing checkout fields using actions and filters (WooCommerce developer docs)</a></li><li><a href="https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/additional-checkout-fields/" rel="noopener" target="_blank">Additional checkout fields API (WooCommerce developer docs)</a></li><li><a href="https://developer.woocommerce.com/docs/theming/theme-development/template-structure/" rel="noopener" target="_blank">Template structure and overriding templates via a theme (WooCommerce developer docs)</a></li><li><a href="https://web.dev/articles/vitals" rel="noopener" target="_blank">Web Vitals (web.dev, Google)</a></li></ul>
 <div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
       </article>
+    </div>
+  </section>
+  <section class="sec services">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Keep reading</span><h2>Related guides.</h2></div>
+      <ul class="cards">
+<li><a href="/blog/wordpress-core-web-vitals-checklist/"><span class="kicker">WordPress</span><h3>WordPress Core Web Vitals checklist.</h3><p>A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.</p></a></li>
+<li><a href="/blog/why-hire-a-web-developer-in-kosovo/"><span class="kicker">Planning</span><h3>Why hire a web developer in Kosovo.</h3><p>Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.</p></a></li>
+<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/"><span class="kicker">Planning</span><h3>How to hire a web developer in Kosovo.</h3><p>A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.</p></a></li>
+      </ul>
     </div>
   </section>
 
@@ -312,7 +386,7 @@
 
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
-    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav><nav aria-label="Social profiles" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
+    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav><nav aria-label="Social profiles" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://github.com/lekecermjani137" rel="me noopener">GitHub</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

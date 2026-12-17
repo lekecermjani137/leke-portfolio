@@ -27,7 +27,7 @@
 <meta name="description" content="How to prepare a Figma file for WordPress development: file structure, styles and variables, components, real content, states, assets and sharing.">
 <meta name="author" content="Leke Cermjani">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0B3D2E">
 <link rel="canonical" href="https://leke.dev/blog/figma-to-wordpress-handoff-checklist/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -81,9 +81,14 @@
    "url": "https://leke.dev/blog/figma-to-wordpress-handoff-checklist/",
    "headline": "Figma to WordPress Handoff Checklist for Designers",
    "description": "How to prepare a Figma file for WordPress theme development.",
-   "image": "https://leke.dev/images/og/blog-figma-to-wordpress-handoff-checklist.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://leke.dev/images/og/blog-figma-to-wordpress-handoff-checklist.jpg",
+    "width": 1200,
+    "height": 630
+   },
    "datePublished": "2026-12-10",
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-17",
    "inLanguage": "en",
    "author": {
     "@id": "https://leke.dev/#person"
@@ -97,6 +102,35 @@
     "name": "Leke Cermjani's WordPress development blog",
     "url": "https://leke.dev/blog/"
    },
+   "articleSection": "Planning",
+   "wordCount": 971,
+   "citation": [
+    {
+     "@type": "CreativeWork",
+     "name": "Guide to components in Figma (Figma Help Center)",
+     "url": "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Guide to variables in Figma (Figma Help Center)",
+     "url": "https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Guide to auto layout in Figma (Figma Help Center)",
+     "url": "https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Guide to Dev Mode in Figma (Figma Help Center)",
+     "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Using CSS custom properties (MDN Web Docs)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+    }
+   ],
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -174,9 +208,37 @@
    "name": "Leke Cermjani",
    "url": "https://leke.dev/",
    "jobTitle": "Web Developer",
+   "description": "Web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores.",
    "image": "https://leke.dev/images/leke-cermjani-web-developer-kosovo.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Prishtina",
+    "addressCountry": "XK"
+   },
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Hennessey Digital",
+    "url": "https://hennessey.com/"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Business and Technology",
+    "url": "https://www.ubt-uni.net/"
+   },
+   "knowsAbout": [
+    "WordPress",
+    "Custom WordPress themes",
+    "Advanced Custom Fields",
+    "WooCommerce",
+    "PHP",
+    "JavaScript",
+    "Figma to WordPress",
+    "Core Web Vitals",
+    "Technical SEO"
+   ],
    "sameAs": [
     "https://www.linkedin.com/in/lekecermjani",
+    "https://github.com/lekecermjani137",
     "https://www.facebook.com/lekecermjani/",
     "https://www.instagram.com/lekcermjani/"
    ]
@@ -215,14 +277,14 @@
       <p class="role">Blog</p>
       <h1>Figma to WordPress handoff checklist.</h1>
       <p class="lede">How to prepare a Figma file so it can be built into an accurate, editable WordPress theme.</p>
-      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-12-10">December 10, 2026</time> · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
       <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-figma-to-wordpress-handoff-checklist.webp"><img src="/images/og/blog-figma-to-wordpress-handoff-checklist.jpg" alt="Seven-step Figma to WordPress handoff checklist: structure, styles, components, real content, states, assets and sharing" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap layout">
-      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#why">Why it matters</a></li><li><a href="#structure">Structure</a></li><li><a href="#styles">Styles</a></li><li><a href="#components">Components</a></li><li><a href="#content">Real content</a></li><li><a href="#states">States</a></li><li><a href="#assets">Assets &amp; fonts</a></li><li><a href="#problems">Common problems</a></li><li><a href="#handover">Sharing</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#why">Why it matters</a></li><li><a href="#structure">Structure</a></li><li><a href="#styles">Styles</a></li><li><a href="#components">Components</a></li><li><a href="#content">Real content</a></li><li><a href="#states">States</a></li><li><a href="#assets">Assets &amp; fonts</a></li><li><a href="#problems">Common problems</a></li><li><a href="#handover">Sharing</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
       <article class="prose">
 <p class="answer">A Figma file is ready for WordPress development when every page template has desktop and mobile frames, repeated sections are built as components, colours and text styles are defined as styles or variables, and real content, states and assets are included. A clean handoff gets you a more accurate build, a firmer quote and fewer revision rounds.</p>
 <h2 id="why">Why the handoff matters</h2>
@@ -237,11 +299,11 @@
 <h2 id="styles">2. Define styles and variables</h2>
 <p>Colours, text styles, spacing and corner radii should come from defined styles or variables, not values typed by hand. They map directly to CSS custom properties in the theme:</p>
 <pre><code>:root {
-  --color-noir: #111111;
-  --color-gold: #C9A84C;
+  --color-green: #0B3D2E;
+  --color-gold: #D4AF37;
   --font-serif: "Playfair Display", Georgia, serif;
   --space-4: 1rem;
-  --radius-card: 6px;
+  --radius-card: 22px;
 }</code></pre>
 <p>A short type scale (for example H1, H2, H3, body, small) is easier to build and keep consistent than a dozen near-identical sizes.</p>
 <h2 id="components">3. Build sections as components</h2>
@@ -299,8 +361,20 @@
 <p>A good developer will flag anything that's hard to build, slow to load or hard for editors to manage, and suggest an alternative. Agree up front that these notes go back to the designer before anything changes.</p>
 <h3>What if my design changes during the build?</h3>
 <p>Small changes are normal. Agree on how changes are requested, for example comments in Figma, and keep a version history so both sides know which frame is current.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul class="sources"><li><a href="https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma" rel="noopener" target="_blank">Guide to components in Figma (Figma Help Center)</a></li><li><a href="https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma" rel="noopener" target="_blank">Guide to variables in Figma (Figma Help Center)</a></li><li><a href="https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma" rel="noopener" target="_blank">Guide to auto layout in Figma (Figma Help Center)</a></li><li><a href="https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma" rel="noopener" target="_blank">Guide to Dev Mode in Figma (Figma Help Center)</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" rel="noopener" target="_blank">Using CSS custom properties (MDN Web Docs)</a></li></ul>
 <div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
       </article>
+    </div>
+  </section>
+  <section class="sec services">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Keep reading</span><h2>Related guides.</h2></div>
+      <ul class="cards">
+<li><a href="/blog/acf-flexible-content-guide/"><span class="kicker">WordPress</span><h3>ACF flexible content: a practical guide.</h3><p>How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.</p></a></li>
+<li><a href="/blog/acf-blocks-vs-flexible-content/"><span class="kicker">WordPress</span><h3>ACF blocks vs. flexible content.</h3><p>ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.</p></a></li>
+<li><a href="/blog/woocommerce-checkout-customization/"><span class="kicker">WooCommerce</span><h3>WooCommerce checkout customization.</h3><p>How to customize the WooCommerce checkout: block vs classic checkout, removing fields, adding custom fields, matching your brand, speed and testing.</p></a></li>
+      </ul>
     </div>
   </section>
 
@@ -318,7 +392,7 @@
 
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
-    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav><nav aria-label="Social profiles" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
+    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav><nav aria-label="Social profiles" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://github.com/lekecermjani137" rel="me noopener">GitHub</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

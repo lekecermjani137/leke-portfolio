@@ -27,7 +27,7 @@
 <meta name="description" content="Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.">
 <meta name="author" content="Leke Cermjani">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0B3D2E">
 <link rel="canonical" href="https://leke.dev/blog/custom-wordpress-theme-vs-page-builder/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -81,9 +81,14 @@
    "url": "https://leke.dev/blog/custom-wordpress-theme-vs-page-builder/",
    "headline": "Custom WordPress Theme vs Page Builder: Which to Choose?",
    "description": "Compare custom WordPress themes and page builders on speed, editing, cost and maintenance.",
-   "image": "https://leke.dev/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://leke.dev/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg",
+    "width": 1200,
+    "height": 630
+   },
    "datePublished": "2026-11-26",
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-17",
    "inLanguage": "en",
    "author": {
     "@id": "https://leke.dev/#person"
@@ -97,6 +102,35 @@
     "name": "Leke Cermjani's WordPress development blog",
     "url": "https://leke.dev/blog/"
    },
+   "articleSection": "Planning",
+   "wordCount": 992,
+   "citation": [
+    {
+     "@type": "CreativeWork",
+     "name": "Web Vitals (web.dev, Google)",
+     "url": "https://web.dev/articles/vitals"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "PageSpeed Insights (Google)",
+     "url": "https://pagespeed.web.dev/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Theme Handbook (WordPress.org)",
+     "url": "https://developer.wordpress.org/themes/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Block Editor Handbook (WordPress.org)",
+     "url": "https://developer.wordpress.org/block-editor/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ACF Blocks (Advanced Custom Fields documentation)",
+     "url": "https://www.advancedcustomfields.com/resources/blocks/"
+    }
+   ],
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -166,9 +200,37 @@
    "name": "Leke Cermjani",
    "url": "https://leke.dev/",
    "jobTitle": "Web Developer",
+   "description": "Web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores.",
    "image": "https://leke.dev/images/leke-cermjani-web-developer-kosovo.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Prishtina",
+    "addressCountry": "XK"
+   },
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Hennessey Digital",
+    "url": "https://hennessey.com/"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Business and Technology",
+    "url": "https://www.ubt-uni.net/"
+   },
+   "knowsAbout": [
+    "WordPress",
+    "Custom WordPress themes",
+    "Advanced Custom Fields",
+    "WooCommerce",
+    "PHP",
+    "JavaScript",
+    "Figma to WordPress",
+    "Core Web Vitals",
+    "Technical SEO"
+   ],
    "sameAs": [
     "https://www.linkedin.com/in/lekecermjani",
+    "https://github.com/lekecermjani137",
     "https://www.facebook.com/lekecermjani/",
     "https://www.instagram.com/lekcermjani/"
    ]
@@ -207,14 +269,14 @@
       <p class="role">Blog</p>
       <h1>Custom WordPress theme vs. page builder.</h1>
       <p class="lede">How they differ in speed, editing, cost and maintenance, and how to choose for your site.</p>
-      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-10">December 10, 2026</time></p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
       <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-custom-wordpress-theme-vs-page-builder.webp"><img src="/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg" alt="Comparison chart of a custom WordPress theme and a page builder across code loaded, editing, new layouts, upfront cost and maintenance" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap layout">
-      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#difference">The difference</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#performance">Performance</a></li><li><a href="#editing">Editing</a></li><li><a href="#when">When to choose each</a></li><li><a href="#cost">Cost over time</a></li><li><a href="#middle">The middle ground</a></li><li><a href="#switching">Switching</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#difference">The difference</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#performance">Performance</a></li><li><a href="#editing">Editing</a></li><li><a href="#when">When to choose each</a></li><li><a href="#cost">Cost over time</a></li><li><a href="#middle">The middle ground</a></li><li><a href="#switching">Switching</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
       <article class="prose">
 <p class="answer">A custom WordPress theme is coded for one site and loads only what that site needs, so it's usually faster and easier to edit safely. A page builder such as Elementor lets non-developers design pages by drag and drop, at the cost of heavier markup. Choose custom for performance and long-term brand sites; choose a builder when frequent layout freedom matters most.</p>
 <h2 id="difference">What's the difference?</h2>
@@ -274,8 +336,20 @@
 <p>Yes. A custom theme can support the block editor fully, with styles for core blocks and custom blocks built for the design, or it can use ACF fields with a simpler editing screen. The choice depends on how your team prefers to edit.</p>
 <h3>Can editors still build new pages with a custom theme?</h3>
 <p>Yes. With ACF flexible content or ACF blocks, editors combine predesigned sections into new pages. What they can't do is invent new layouts, which keeps the site consistent.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul class="sources"><li><a href="https://web.dev/articles/vitals" rel="noopener" target="_blank">Web Vitals (web.dev, Google)</a></li><li><a href="https://pagespeed.web.dev/" rel="noopener" target="_blank">PageSpeed Insights (Google)</a></li><li><a href="https://developer.wordpress.org/themes/" rel="noopener" target="_blank">Theme Handbook (WordPress.org)</a></li><li><a href="https://developer.wordpress.org/block-editor/" rel="noopener" target="_blank">Block Editor Handbook (WordPress.org)</a></li><li><a href="https://www.advancedcustomfields.com/resources/blocks/" rel="noopener" target="_blank">ACF Blocks (Advanced Custom Fields documentation)</a></li></ul>
 <div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
       </article>
+    </div>
+  </section>
+  <section class="sec services">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Keep reading</span><h2>Related guides.</h2></div>
+      <ul class="cards">
+<li><a href="/blog/acf-blocks-vs-flexible-content/"><span class="kicker">WordPress</span><h3>ACF blocks vs. flexible content.</h3><p>ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.</p></a></li>
+<li><a href="/blog/wordpress-core-web-vitals-checklist/"><span class="kicker">WordPress</span><h3>WordPress Core Web Vitals checklist.</h3><p>A practical WordPress checklist to pass Core Web Vitals: how to measure, then fix LCP, INP and CLS with image, font, script and plugin changes in your theme.</p></a></li>
+<li><a href="/blog/figma-to-wordpress-handoff-checklist/"><span class="kicker">Planning</span><h3>Figma to WordPress handoff checklist.</h3><p>How to prepare a Figma file for WordPress development: file structure, styles and variables, components, real content, states, assets and sharing.</p></a></li>
+      </ul>
     </div>
   </section>
 
@@ -293,7 +367,7 @@
 
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer in Kosovo · WordPress, Prishtina</span>
-    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav><nav aria-label="Social profiles" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
+    <nav aria-label="Footer"><a href="/services/">Services</a><a href="/wordpress-developer-kosovo/">WordPress developer Kosovo</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav><nav aria-label="Social profiles" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://github.com/lekecermjani137" rel="me noopener">GitHub</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

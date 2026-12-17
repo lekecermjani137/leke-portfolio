@@ -4,17 +4,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://leke.dev"
 PERSON = SITE + "/#person"
 TODAY = "2026-11-26"
-MODIFIED = "2026-12-10"  # dateModified for service pages (shown on the page too)
-MODIFIED_LABEL = "December 10, 2026"
+MODIFIED = "2026-12-17"  # dateModified for service pages (shown on the page too)
+MODIFIED_LABEL = "December 17, 2026"
 OGI = SITE + "/images/og-leke-cermjani-web-developer-kosovo.jpg"
 
-SAME_AS = ["https://www.linkedin.com/in/lekecermjani", "https://www.facebook.com/lekecermjani/", "https://www.instagram.com/lekcermjani/"]
+SAME_AS = ["https://www.linkedin.com/in/lekecermjani", "https://github.com/lekecermjani137", "https://www.facebook.com/lekecermjani/", "https://www.instagram.com/lekcermjani/"]
+SAME_AS_NAMES = ["LinkedIn", "GitHub", "Facebook", "Instagram"]
 
 def site_nodes():
     """Minimal WebSite and Person nodes so @id references resolve on every subpage."""
     return [{"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Leke Cermjani","inLanguage":"en","publisher":{"@id":PERSON}},
             {"@type":"Person","@id":PERSON,"name":"Leke Cermjani","url":SITE+"/","jobTitle":"Web Developer",
-             "image":SITE+"/images/leke-cermjani-web-developer-kosovo.jpg","sameAs":SAME_AS}]
+             "description":"Web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores.",
+             "image":SITE+"/images/leke-cermjani-web-developer-kosovo.jpg",
+             "address":{"@type":"PostalAddress","addressLocality":"Prishtina","addressCountry":"XK"},
+             "worksFor":{"@type":"Organization","name":"Hennessey Digital","url":"https://hennessey.com/"},
+             "alumniOf":{"@type":"CollegeOrUniversity","name":"University of Business and Technology","url":"https://www.ubt-uni.net/"},
+             "knowsAbout":["WordPress","Custom WordPress themes","Advanced Custom Fields","WooCommerce","PHP","JavaScript","Figma to WordPress","Core Web Vitals","Technical SEO"],
+             "sameAs":SAME_AS}]
 
 def img_slug(path): return path.strip("/").replace("/", "-")
 def img_url(path): return f"{SITE}/images/og/{img_slug(path)}.jpg"
@@ -139,7 +146,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
     ft, flinks = FOOT[lang]
     fnav = "".join(f'<a href="{u}">{n}</a>' for u,n in flinks)
     social = '<nav aria-label="Social profiles" class="social">' + "".join(
-        f'<a href="{u}" rel="me noopener">{n}</a>' for u, n in zip(SAME_AS, ["LinkedIn", "Facebook", "Instagram"])) + '</nav>'
+        f'<a href="{u}" rel="me noopener">{n}</a>' for u, n in zip(SAME_AS, SAME_AS_NAMES)) + '</nav>'
     if 'class="answer"' in body:
         for n in ld_nodes:
             if n.get("@type") in ("WebPage", "CollectionPage", "BlogPosting"):
@@ -187,7 +194,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 <meta name="description" content="{esc(desc)}">
 <meta name="author" content="Leke Cermjani">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0B3D2E">
 <link rel="canonical" href="{url}">
 {alt}<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

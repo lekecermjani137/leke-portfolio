@@ -96,6 +96,12 @@ body = section(f'''<p class="answer">I'm Leke Cermjani, a WordPress developer in
 <li><strong>Review.</strong> You review the site on a staging link and request changes.</li>
 <li><strong>Launch and handover.</strong> I launch the site, check speed and SEO basics, and show your team how to edit it.</li>
 </ol>
+<h2 id="guides">Guides for hiring a developer in Kosovo</h2>
+<ul>
+<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/">How to hire a web developer in Kosovo</a>: a checklist covering scope, portfolios, questions to ask and written terms.</li>
+<li><a href="/blog/why-hire-a-web-developer-in-kosovo/">Why hire a web developer in Kosovo</a>: time-zone overlap, euro invoicing, English and Albanian, and when a developer isn't the right fit.</li>
+<li><a href="/blog/figma-to-wordpress-handoff-checklist/">Figma to WordPress handoff checklist</a>: how to prepare a design file before the build.</li>
+</ul>
 <h2 id="faq">Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
 pages.append(dict(path=p, title="WordPress Developer in Kosovo | Leke Cermjani, Prishtina",
@@ -160,6 +166,9 @@ body = section(f'''<p class="answer">Custom WordPress theme development means co
 <ul>
 <li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
 <li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
+<li><a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content: which should you use?</a></li>
+<li><a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a></li>
+<li><a href="/blog/figma-to-wordpress-handoff-checklist/">Figma to WordPress handoff checklist</a></li>
 </ul>
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
@@ -213,11 +222,28 @@ body = section(f'''<p class="answer">I build WooCommerce stores on custom WordPr
 <li>Businesses already on WordPress that want to add a store without moving platforms.</li>
 <li>Existing WooCommerce stores that need redesigned templates, speed fixes or new features.</li>
 </ul>
+<h2>What affects the quote and timeline</h2>
+<p>Every store gets a fixed quote, and these are the things that move it most:</p>
+<ul>
+<li><strong>Number of unique templates:</strong> shop, category, product, cart, checkout, account and any landing pages.</li>
+<li><strong>Catalogue complexity:</strong> simple products versus variations, bundles, subscriptions or custom product data.</li>
+<li><strong>Checkout changes:</strong> extra fields, delivery dates, custom shipping rules or a redesigned checkout.</li>
+<li><strong>Integrations:</strong> payment gateways, shipping carriers, invoicing, ERP or CRM connections.</li>
+<li><strong>Migration:</strong> moving products, customers and orders from another platform.</li>
+</ul>
+<h2>What you receive at launch</h2>
+<ul>
+<li>The custom theme in a Git repository, with full ownership of the code.</li>
+<li>Admin access to WordPress, WooCommerce and every extension, registered to your business.</li>
+<li>A list of plugins and licences with renewal dates.</li>
+<li>A walkthrough of adding products, managing orders and editing store content.</li>
+</ul>
 <h2>Store setup and operations</h2>
 <p>Beyond templates, I configure what the store needs to run day to day: payment gateways, shipping zones and rates, inventory settings, tax options and order emails. Custom product data and store features are built in PHP so they stay maintainable as the store grows.</p>
 <h2>Related reading</h2>
 <ul>
 <li><a href="/blog/woocommerce-checkout-customization/">WooCommerce checkout customization: a practical guide</a></li>
+<li><a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a></li>
 <li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
 <li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
 </ul>
@@ -273,6 +299,22 @@ body = section(f'''<p class="answer">Figma to WordPress is the process of turnin
 <li>Businesses that commissioned a design and now need it turned into an editable site.</li>
 <li>Teams moving from a template theme to a design of their own.</li>
 </ul>
+<h2>How a Figma build runs</h2>
+<ol>
+<li><strong>File review.</strong> I go through every frame and component and send questions about missing states or breakpoints.</li>
+<li><strong>Quote and content model.</strong> You get a fixed quote, and we agree which sections become ACF layouts or blocks.</li>
+<li><strong>Build on staging.</strong> I code the theme in Git and share a staging link so you and your designer can review pages as they're built.</li>
+<li><strong>Design review.</strong> We compare each template with the Figma frames side by side and fix any differences.</li>
+<li><strong>Launch and handover.</strong> I deploy the site and walk your team through editing it.</li>
+</ol>
+<h2>What affects the quote and timeline</h2>
+<ul>
+<li><strong>Number of unique templates</strong> in the design, not the number of pages.</li>
+<li><strong>Breakpoints provided:</strong> desktop-only designs need extra decisions for tablet and mobile.</li>
+<li><strong>Interactions and animations</strong> such as sliders, filters, tabs and scroll effects.</li>
+<li><strong>Content entry:</strong> whether I add your text and images or your team does.</li>
+<li><strong>Integrations</strong> such as forms, CRMs, booking tools or a WooCommerce store.</li>
+</ul>
 <h2>Quality checks before launch</h2>
 <ul>
 <li>Side-by-side comparison with the design at desktop, tablet and mobile widths.</li>
@@ -284,6 +326,7 @@ body = section(f'''<p class="answer">Figma to WordPress is the process of turnin
 <ul>
 <li><a href="/blog/figma-to-wordpress-handoff-checklist/">Figma to WordPress handoff checklist</a></li>
 <li><a href="/blog/acf-flexible-content-guide/">ACF flexible content: a practical guide</a></li>
+<li><a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content: which should you use?</a></li>
 <li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder: which to choose?</a></li>
 </ul>
 
@@ -335,7 +378,16 @@ body = section(f'''<p class="answer">I offer four WordPress development services
 <li><strong>Build:</strong> I build the theme and share a staging link for review.</li>
 <li><strong>Launch:</strong> I test, launch and show your team how to edit the site.</li>
 </ol>
-<p>For background reading, see <a href="/blog/custom-wordpress-theme-vs-page-builder/">custom WordPress theme vs. page builder</a> and the <a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a>.</p>
+<h2 id="pricing">How projects are priced</h2>
+<p>Every project gets a fixed quote before work starts. The price depends on the number of unique page templates, whether a finished design exists, the content model (post types and editable sections), integrations such as stores, forms or CRMs, and whether I handle content entry. Changes outside the agreed scope are quoted separately, so there are no surprise costs.</p>
+<h2 id="guides">Guides before you start</h2>
+<ul>
+<li><a href="/blog/how-to-hire-a-web-developer-in-kosovo/">How to hire a web developer in Kosovo</a></li>
+<li><a href="/blog/figma-to-wordpress-handoff-checklist/">Figma to WordPress handoff checklist</a></li>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/">Custom WordPress theme vs. page builder</a></li>
+<li><a href="/blog/woocommerce-checkout-customization/">WooCommerce checkout customization</a></li>
+<li><a href="/blog/wordpress-core-web-vitals-checklist/">WordPress Core Web Vitals checklist</a></li>
+</ul>
 <h2 id="faq">Frequently asked questions</h2>
 {faq_html(hub_faq)}''') + f'''
   <section class="sec services">
