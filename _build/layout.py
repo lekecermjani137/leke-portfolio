@@ -205,7 +205,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="/" class="mono" aria-label="leke.dev, Leke Cermjani, home"><img class="logo-mark" src="/images/logo-mark.webp" alt="" width="240" height="116"></a>
+    <a href="/" class="mono" aria-label="leke.dev, Leke Cermjani, home"><img class="logo-full" src="/images/logo-full.webp" alt="" width="330" height="256"></a>
     <nav aria-label="Main">
       <ul id="menu">
 {nav}

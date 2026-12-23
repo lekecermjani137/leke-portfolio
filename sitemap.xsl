@@ -62,7 +62,7 @@
       <body>
         <header>
           <div class="wrap">
-            <a class="brand" href="/" aria-label="leke.dev"><img src="/images/logo-mark.webp" alt="" width="95" height="46"/></a>
+            <a class="brand" href="/" aria-label="leke.dev"><img src="/images/logo-full.webp" alt="" width="124" height="96"/></a>
             <h1>Site<em>map</em></h1>
             <p class="lede">Every page on leke.dev, with its language versions and last update. This is the XML sitemap search engines read, shown here in a readable form.</p>
             <div class="stats">
