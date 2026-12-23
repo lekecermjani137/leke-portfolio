@@ -88,7 +88,7 @@ body = section(f'''<p class="answer">I'm Leke Cermjani, a WordPress developer in
 </tbody>
 </table>
 <h2 id="experience">Experience</h2>
-<p>I've worked as a web developer since June 2020: first at two Prishtina agencies, <strong>BBROS</strong> and <strong>Frakton</strong>, and since March 2022 remotely at <strong>Hennessey Digital</strong>, a US digital marketing agency. Across those roles I've completed 200+ WordPress projects. I hold a Bachelor in Computer Science and Engineering from the University of Business and Technology in Prishtina.</p>
+<p>I've worked as a web developer since June 2020: first at two Prishtina agencies, <strong>BBROS</strong> and <strong>Frakton</strong>, and since March 2022 remotely at <strong>Hennessey Digital</strong>, a US digital marketing agency. WordPress has been the main part of my work in all three roles. I hold a Bachelor in Computer Science and Engineering from the University of Business and Technology in Prishtina.</p>
 <h2 id="process">How a project works</h2>
 <ol>
 <li><strong>Brief and quote.</strong> You send a design or brief. I ask questions and reply with a fixed quote and timeline.</li>

@@ -1,6 +1,6 @@
 # Leke Cermjani, Web Developer in Kosovo
 
-> Leke Cermjani is a web developer based in Prishtina, Kosovo. He builds custom WordPress themes from Figma and Adobe XD designs, makes them editable with Advanced Custom Fields (ACF), and develops WooCommerce stores and AI-powered site features. 5+ years of experience and 200+ completed projects.
+> Leke Cermjani is a web developer based in Prishtina, Kosovo. He builds custom WordPress themes from Figma and Adobe XD designs, makes them editable with Advanced Custom Fields (ACF), and develops WooCommerce stores and AI-powered site features. 5+ years of experience.
 
 ## Profile
 - Location: Prishtina, Kosovo (works with clients in Kosovo and remotely with teams abroad)

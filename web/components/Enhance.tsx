@@ -235,7 +235,7 @@ export default function Enhance({ paths }: { paths: string[] }) {
       });
     }
 
-    // Count up numbers such as "5+ years" and "200+" when they scroll into view.
+    // Count up numbers such as "5+ years" when they scroll into view.
     // The real value is in the HTML; it is only animated on screen.
     if (!reduced && "IntersectionObserver" in window) {
       const nums = Array.from(document.querySelectorAll<HTMLElement>(".facts dd")).filter((d) => /^\d+\+/.test(d.textContent ?? ""));

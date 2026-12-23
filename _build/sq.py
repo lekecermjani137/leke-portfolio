@@ -8,7 +8,7 @@ def R(a,b,n=1):
     c=h.count(a); assert c==n,(a[:70],c); h=h.replace(a,b)
 
 TITLE="Web Developer në Kosovë | Leke Cermjani, Zhvillues WordPress"
-DESC="Leke Cermjani është web developer në Kosovë (Prishtinë): tema WordPress me porosi, ACF dhe dyqane WooCommerce. 5+ vite përvojë, 200+ projekte. Kërkoni ofertë."
+DESC="Leke Cermjani është web developer në Kosovë (Prishtinë): tema WordPress me porosi, ACF dhe dyqane WooCommerce. 5+ vite përvojë. Kërkoni ofertë me çmim fiks."
 U=SITE+"/sq/"
 R('<html lang="en">','<html lang="sq">')
 h=re.sub(r'<title>.*?</title>',f'<title>{TITLE}</title>',h,1)
@@ -21,10 +21,10 @@ h=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og
 R('<meta property="og:image:alt" content="Leke Cermjani, web developer in Kosovo">','<meta property="og:image:alt" content="Leke Cermjani, web developer në Kosovë">')
 R('<meta property="og:locale" content="en_US">','<meta property="og:locale" content="sq_AL">\n<meta property="og:locale:alternate" content="en_US">')
 h=re.sub(r'<meta name="twitter:title" content="[^"]*">','<meta name="twitter:title" content="Leke Cermjani | Web Developer në Kosovë">',h,1)
-h=re.sub(r'<meta name="twitter:description" content="[^"]*">','<meta name="twitter:description" content="Zhvillim WordPress, ACF dhe WooCommerce nga Prishtina, Kosovë. 200+ projekte të përfunduara.">',h,1)
+h=re.sub(r'<meta name="twitter:description" content="[^"]*">','<meta name="twitter:description" content="Zhvillim WordPress, ACF dhe WooCommerce nga Prishtina, Kosovë. 5+ vite përvojë.">',h,1)
 
 FAQ=[
-("Kush është Leke Cermjani?","Leke Cermjani është web developer në Kosovë, me bazë në Prishtinë, që ndërton tema WordPress me porosi, faqe të fuqizuara me ACF dhe dyqane WooCommerce. Ka mbi 5 vite përvojë, mbi 200 projekte të përfunduara dhe që nga marsi 2022 punon në distancë si web developer në Hennessey Digital."),
+("Kush është Leke Cermjani?","Leke Cermjani është web developer në Kosovë, me bazë në Prishtinë, që ndërton tema WordPress me porosi, faqe të fuqizuara me ACF dhe dyqane WooCommerce. Ka mbi 5 vite përvojë dhe që nga marsi 2022 punon në distancë si web developer në Hennessey Digital."),
 ("A jeni i disponueshëm si web developer në Kosovë për projekte lokale?","Po. Jam me bazë në Prishtinë dhe marr projekte WordPress për biznese dhe agjenci në Kosovë, si dhe punë në distancë për ekipe jashtë vendit. Para se të kaloja në punë në distancë në 2022, kam punuar në dy agjenci web në Prishtinë, BBROS dhe Frakton."),
 ("A punoni me klientë jashtë Kosovës?","Po. Pjesa më e madhe e punës sime aktuale është për ekipe në SHBA, plotësisht në distancë, me Git, Jira dhe sprinte Agile."),
 ("Sa kushton një faqe WordPress me porosi?","Varet nga numri i shablloneve të faqeve, nëse ju duhet WooCommerce, funksionalitete të veçanta apo veçori me AI, dhe nëse keni dizajn të gatshëm. Më dërgoni skedarin Figma ose Adobe XD, ose një përshkrim të shkurtër, dhe do t’ju kthej një ofertë fikse me afat kohor."),
@@ -62,7 +62,7 @@ pairs=[
 ('<span class="kw">Web developer in Kosovo</span>','<span class="kw">Web developer në Kosovë</span>'),
 ]
 for a,b in pairs: R(a,b)
-h=re.sub(r'<p class="lede">.*?</p>','<p class="lede">Jam web developer në Kosovë dhe ndërtoj tema WordPress me porosi, plugin-e dhe dyqane WooCommerce, duke i kthyer dizajnet Figma dhe Adobe XD në kod të pastër e preciz që klientët e editojnë me ACF, për biznese në Kosovë dhe ekipe jashtë vendit. Mbi 200 projekte të përfunduara në më shumë se pesë vite, dhe sot AI është pjesë e shumicës së punës sime.</p>',h,1,flags=re.S)
+h=re.sub(r'<p class="lede">.*?</p>','<p class="lede">Jam web developer në Kosovë dhe ndërtoj tema WordPress me porosi, plugin-e dhe dyqane WooCommerce, duke i kthyer dizajnet Figma dhe Adobe XD në kod të pastër e preciz që klientët e editojnë me ACF, për biznese në Kosovë dhe ekipe jashtë vendit. Këtë punë e bëj që nga viti 2020, dhe sot AI është pjesë e shumicës së punës sime.</p>',h,1,flags=re.S)
 pairs=[
 ('>See my work</a>','>Shiko punët e mia</a>'),
 ('>Email me</a>','>Më shkruaj</a>'),
@@ -109,7 +109,7 @@ pairs=[
 ('<span class="tag">Selected work</span>','<span class="tag">Punë të zgjedhura</span>'),
 ('WordPress websites I’ve built.','Faqe WordPress që kam ndërtuar.'),
 ('<span id="newtab" hidden>Opens in a new tab</span>','<span id="newtab" hidden>Hapet në skedë të re</span>'),
-('A selection from 200+ completed projects. Some were built during previous roles, others in my current one.','Një përzgjedhje nga mbi 200 projekte të përfunduara. Disa janë ndërtuar në punët e mëparshme, të tjerat në atë aktuale.'),
+('A selection of completed projects. Some were built during previous roles, others in my current one.','Një përzgjedhje e projekteve të përfunduara. Disa janë ndërtuar në punët e mëparshme, të tjerat në atë aktuale.'),
 ('<span class="tag">Process</span>','<span class="tag">Procesi</span>'),
 ('How I build a WordPress website.','Si e ndërtoj një faqe WordPress.'),
 ('<span class="tag">FAQ</span>','<span class="tag">Pyetje</span>'),
