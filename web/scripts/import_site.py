@@ -17,7 +17,7 @@ def page_files():
     out = {"/": "index.html", "/sq/": "sq/index.html"}
     for d, _, files in os.walk(ROOT):
         rel = os.path.relpath(d, ROOT)
-        if rel == "." or rel.split(os.sep)[0] in {"web", "node_modules", "crawl", "pdfwork", "audit-v2", "audit-v3", "_build", "assets", "images", ".git", ".claude"}:
+        if rel == "." or rel.split(os.sep)[0] in {"web", "node_modules", "audit", "crawl", "pdfwork", "audit-v2", "audit-v3", "_build", "assets", "images", ".git", ".claude"}:
             continue
         if "index.html" in files:
             out["/" + rel.replace(os.sep, "/") + "/"] = os.path.join(rel, "index.html")

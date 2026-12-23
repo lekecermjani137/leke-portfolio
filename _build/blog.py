@@ -1,5 +1,6 @@
 from layout import *
 from services import section
+import services
 
 def article_ld(path, headline, desc, date=TODAY, modified=None):
     url=SITE+path
@@ -33,6 +34,8 @@ faq=[("Is a custom WordPress theme faster than a page builder?","Usually, yes, b
 ("Can I switch from a page builder to a custom theme later?","Yes, but content built inside a page builder is stored in that builder's format, so pages usually need to be rebuilt in the new theme. Plan it as a redesign, not a quick switch."),
 ("Is a custom WordPress theme more expensive?","Usually more upfront, because templates are coded by hand. Over several years the gap often narrows, since there are fewer builder licences, add-ons and performance fixes to pay for."),
 ("Does a custom theme work with the WordPress block editor?","Yes. A custom theme can support the block editor fully, with styles for core blocks and custom blocks built for the design, or it can use ACF fields with a simpler editing screen. The choice depends on how your team prefers to edit."),
+("Can my marketing team still edit pages easily on a custom WordPress theme?","Yes, if the theme is built for it. Your team edits text, images and buttons in labelled fields or blocks, and can add, reorder or remove sections without code. Ask the developer to show you the editing screen before launch."),
+("Is a page builder the same as a WordPress theme?","No. A theme controls the design of the whole site, and every WordPress site needs one. A page builder is a plugin that adds a visual editor for creating page layouts, and it runs alongside a theme."),
 ("Can editors still build new pages with a custom theme?","Yes. With ACF flexible content or ACF blocks, editors combine predesigned sections into new pages. What they can't do is invent new layouts, which keeps the site consistent.")]
 inner=f'''<p class="answer">A custom WordPress theme is coded for one site and loads only what that site needs, so it's usually faster and easier to edit safely. A page builder such as Elementor lets non-developers design pages by drag and drop, at the cost of heavier markup. Choose custom for performance and long-term brand sites; choose a builder when frequent layout freedom matters most.</p>
 <h2 id="difference">What's the difference?</h2>
@@ -47,6 +50,18 @@ inner=f'''<p class="answer">A custom WordPress theme is coded for one site and l
 <tr><td>New layouts</td><td>Need a developer to add new block types</td><td>Editors can build them</td></tr>
 <tr><td>Upfront cost</td><td>Higher, because more is built by hand</td><td>Lower for simple sites</td></tr>
 <tr><td>Long-term maintenance</td><td>Fewer plugin dependencies</td><td>Tied to the builder's updates and licensing</td></tr>
+<tr><td>SEO</td><td>Full control of headings, markup and speed</td><td>Can rank well, but needs more care with markup and speed</td></tr>
+<tr><td>Changing it later</td><td>ACF content can often be kept and restyled</td><td>Pages usually need rebuilding</td></tr>
+</tbody>
+</table>
+<h2 id="template">Page builder vs. template vs. custom theme</h2>
+<p>These terms get mixed up. A WordPress <strong>theme</strong> controls how the whole site looks. A <strong>page builder</strong> is a plugin that works on top of a theme. A <strong>template</strong> usually means a ready-made design, either a premade theme or a layout you import into a builder.</p>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">What it is</th><th scope="col">Good fit</th><th scope="col">Main limit</th></tr></thead>
+<tbody>
+<tr><td>Premade theme or template</td><td>A finished design you fill with your content</td><td>Small sites that need to launch quickly</td><td>The design isn't yours, and big changes can be awkward</td></tr>
+<tr><td>Page builder</td><td>A visual editor for creating layouts</td><td>Teams that design new pages often</td><td>More code to load, and content tied to the builder</td></tr>
+<tr><td>Custom theme</td><td>A theme coded from your own design</td><td>Brand sites meant to last for years</td><td>Higher upfront cost, and new section types need a developer</td></tr>
 </tbody>
 </table>
 <h2 id="performance">Performance and Core Web Vitals</h2>
@@ -74,7 +89,7 @@ inner=f'''<p class="answer">A custom WordPress theme is coded for one site and l
 <p>If you already run a builder site and it's slow or hard to keep consistent, a move to a custom theme usually follows these steps:</p>
 <ol>
 <li><strong>Inventory:</strong> list every page template and repeated section on the current site.</li>
-<li><strong>Design:</strong> refresh the design, or keep the current one as the reference.</li>
+<li><strong>Design:</strong> refresh the design, or keep the current one as the reference. A new design made in Figma can go straight into a <a href="/services/figma-to-wordpress/">Figma to WordPress build</a>.</li>
 <li><strong>Content model:</strong> turn repeated sections into ACF layouts or blocks.</li>
 <li><strong>Build and migrate:</strong> build the theme on staging and move content into the new fields.</li>
 <li><strong>Protect SEO:</strong> keep URLs, titles and headings, and redirect anything that changes.</li>
@@ -87,7 +102,7 @@ posts.append(dict(path=p,title="Custom WordPress Theme vs Page Builder: Which to
   desc="Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.",
   eyebrow="Blog", h1="Custom WordPress theme vs. page builder.",
   lede="How they differ in speed, editing, cost and maintenance, and how to choose for your site.",
-  body=art_section([("difference","The difference"),("comparison","Comparison"),("performance","Performance"),("editing","Editing"),("when","When to choose each"),("cost","Cost over time"),("middle","The middle ground"),("switching","Switching"),("faq","FAQ")],inner),
+  body=art_section([("difference","The difference"),("comparison","Comparison"),("template","Builder vs template"),("performance","Performance"),("editing","Editing"),("when","When to choose each"),("cost","Cost over time"),("middle","The middle ground"),("switching","Switching"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"Custom theme vs page builder")],
   ld_nodes=article_ld(p,"Custom WordPress Theme vs Page Builder: Which to Choose?","Compare custom WordPress themes and page builders on speed, editing, cost and maintenance.",modified=UPD)+[faq_ld(SITE+p,faq)],
   og_type="article", meta_line=META+UPD_LINE,
@@ -148,6 +163,34 @@ $button  = get_sub_field( 'button' ); // Link array: url, title, target
     </a>
   <?php endif; ?>
 </section>'''
+B_CARDS = r'''<?php if ( have_rows( 'cards' ) ) : ?>
+  <ul class="cards">
+    <?php while ( have_rows( 'cards' ) ) : the_row(); ?>
+      <li>
+        <h3><?php echo esc_html( get_sub_field( 'title' ) ); ?></h3>
+        <p><?php echo esc_html( get_sub_field( 'text' ) ); ?></p>
+      </li>
+    <?php endwhile; ?>
+  </ul>
+<?php endif; ?>'''
+B_ASSETS = r'''add_action( 'wp_enqueue_scripts', function () {
+  if ( ! is_singular() || ! function_exists( 'get_field' ) ) {
+    return;
+  }
+
+  // false = raw value, so ACF doesn't format every sub-field just to read layout names.
+  $rows = get_field( 'sections', get_queried_object_id(), false );
+  if ( ! is_array( $rows ) ) {
+    return;
+  }
+
+  foreach ( array_unique( array_column( $rows, 'acf_fc_layout' ) ) as $layout ) {
+    $file = '/assets/css/sections/' . sanitize_file_name( $layout ) . '.css';
+    if ( file_exists( get_theme_file_path( $file ) ) ) {
+      wp_enqueue_style( 'section-' . $layout, get_theme_file_uri( $file ), array(), filemtime( get_theme_file_path( $file ) ) );
+    }
+  }
+} );'''
 B_TITLE = r'''add_filter( 'acf/fields/flexible_content/layout_title/name=sections', function ( $title, $field, $layout, $i ) {
   $heading = get_sub_field( 'heading' );
   return $heading ? $title . ': ' . esc_html( $heading ) : $title;
@@ -163,7 +206,7 @@ inner='''<aside class="answer"><strong>Need flexible content built for your site
 <h2 id="plan">Plan your layouts first</h2>
 <p>Before creating fields, list the sections that appear across the design and group similar ones. A marketing site might use layouts such as:</p>
 <ul><li>Hero (heading, text, image, buttons)</li><li>Text and image (with an image-left or image-right option)</li><li>Card grid</li><li>Testimonials</li><li>FAQ</li><li>Call to action</li></ul>
-<p>Fewer, well-designed layouts with a few options are easier to maintain than many near-duplicates.</p>
+<p>Fewer, well-designed layouts with a few options are easier to maintain than many near-duplicates. If you're starting from a design file, this list is also the first step of a <a href="/services/figma-to-wordpress/">Figma to WordPress build</a>.</p>
 <h2 id="build">Build the field group</h2>
 <ol>
 <li>In WordPress, go to <strong>ACF → Field Groups</strong> and add a new group, for example "Page sections".</li>
@@ -186,12 +229,19 @@ endif; ?&gt;</code></pre>
 <p>Then create <code>template-parts/sections/hero.php</code> to render it. The file name matches the layout name, so the loop above finds it automatically:</p>
 <pre><code>''' + esc(B_HERO) + '''</code></pre>
 <p>The hero uses <code>fetchpriority="high"</code> and eager loading because it's usually the largest element above the fold, which helps Largest Contentful Paint. Images in lower sections can keep WordPress's default lazy loading.</p>
+<h2 id="nested">Use a repeater inside a layout</h2>
+<p>A card grid needs a list inside a section. Add a <strong>Repeater</strong> sub-field named <code>cards</code> to a layout named <code>cards</code>, with <code>title</code> and <code>text</code> sub-fields. Then loop over it in <code>template-parts/sections/cards.php</code>:</p>
+<pre><code>''' + esc(B_CARDS) + '''</code></pre>
+<p>The inner <code>have_rows()</code> reads from the current section, so you don't pass a post ID. Finish the inner loop before reading more fields from the section itself.</p>
+<h2 id="assets">Load CSS only for the layouts on the page</h2>
+<p>This looks up which layouts the current page uses and enqueues a matching stylesheet for each, for example <code>assets/css/sections/hero.css</code>:</p>
+<pre><code>''' + esc(B_ASSETS) + '''</code></pre>
 <h2 id="tips">Tips for editors and performance</h2>
 <ul>
 <li><strong>Name layouts the way editors talk.</strong> "Testimonials" beats "Quote slider v2".</li>
 <li><strong>Customize row titles</strong> with the <code>acf/fields/flexible_content/layout_title</code> filter so collapsed rows on long pages are easy to scan:
 <pre><code>''' + esc(B_TITLE) + '''</code></pre></li>
-<li><strong>Load assets per section</strong> where you can, so a slider script only loads on pages that use the slider.</li>
+<li><strong>Load scripts per section too</strong>, so a slider script only loads on pages that use the slider.</li>
 <li><strong>Keep heading levels consistent.</strong> Give the hero the page's only H1 and use H2s for section titles.</li>
 <li><strong>Consider ACF blocks</strong> if your editors prefer Gutenberg. The same layouts can be registered as blocks.</li>
 </ul>
@@ -203,16 +253,23 @@ endif; ?&gt;</code></pre>
 <li><strong>Unescaped output.</strong> Escape every value with <code>esc_html()</code>, <code>esc_url()</code> or <code>esc_attr()</code>, or allow safe HTML with <code>wp_kses_post()</code>.</li>
 <li><strong>Too many near-identical layouts.</strong> Merge them and add a select field for the variation instead.</li>
 </ul>
+<h2 id="not-showing">Flexible content not showing? Check these first</h2>
+<ul>
+<li><strong>The field name doesn't match.</strong> <code>have_rows( 'sections' )</code> needs the field's name, not its label.</li>
+<li><strong>The template file is missing.</strong> <code>get_template_part()</code> doesn't print an error when it can't find a file. A layout named <code>text_image</code> needs <code>text_image.php</code>, with the same underscore.</li>
+<li><strong>The fields belong to another object.</strong> For an options page, pass the location: <code>have_rows( 'sections', 'option' )</code>. For another post, pass its ID.</li>
+<li><strong>The page uses a different template.</strong> Confirm that the loop is in the template WordPress loads for that page.</li>
+</ul>
 <p>Need flexible content set up on your site? See <a href="/services/custom-wordpress-theme-development/">custom WordPress theme development</a>, or read how a <a href="/blog/custom-wordpress-theme-vs-page-builder/">custom theme compares with a page builder</a>.</p>
 <h2 id="faq">FAQ</h2>
 ''' + faq_html(faq)
-posts.append(dict(path=p,title="ACF Flexible Content: A Practical Guide with Code Examples",
-  desc="How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.",
+posts.append(dict(path=p,title="ACF Flexible Content Tutorial: Copy-Paste PHP Examples",
+  desc="Set up ACF flexible content step by step, with PHP you can copy: the have_rows() loop, a hero layout, nested repeaters, per-section CSS and common fixes.",
   eyebrow="Blog", h1="ACF flexible content: a practical guide.",
   lede="How to plan, build and render editable page sections in WordPress with Advanced Custom Fields.",
-  body=art_section([("what","What it is"),("plan","Plan layouts"),("build","Build the field group"),("render","Render in your theme"),("example","Complete example"),("tips","Tips"),("mistakes","Common mistakes"),("faq","FAQ")],inner),
+  body=art_section([("what","What it is"),("plan","Plan layouts"),("build","Build the field group"),("render","Render in your theme"),("example","Complete example"),("nested","Repeater in a layout"),("assets","Load CSS per layout"),("tips","Tips"),("mistakes","Common mistakes"),("not-showing","Not showing?"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"ACF flexible content guide")],
-  ld_nodes=article_ld(p,"ACF Flexible Content: A Practical Guide with Code Examples","How to plan, build, register and render ACF flexible content layouts in a WordPress theme.",modified="2026-12-09")+[faq_ld(SITE+p,faq),
+  ld_nodes=article_ld(p,"ACF Flexible Content Tutorial: Copy-Paste PHP Examples","How to plan, build, register and render ACF flexible content layouts in a WordPress theme.",modified="2026-12-09")+[faq_ld(SITE+p,faq),
    {"@type":"HowTo","@id":SITE+p+"#howto","name":"How to build an ACF flexible content field group","step":[
     {"@type":"HowToStep","position":1,"text":"Go to ACF, Field Groups and add a new group."},
     {"@type":"HowToStep","position":2,"text":"Add a Flexible Content field named sections."},
@@ -541,7 +598,7 @@ inner=f'''<p class="answer">Use ACF flexible content when you want a structured,
 <li><strong>Loading assets everywhere.</strong> Enqueue each block's CSS and JavaScript only when the block is on the page, which also helps <a href="/blog/wordpress-core-web-vitals-checklist/">Core Web Vitals</a>.</li>
 <li><strong>Renaming saved names.</strong> Changing a layout name or block name after content exists breaks the saved content.</li>
 </ul>
-<p>I build both approaches in <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>. If you're not sure which fits your team, <a href="mailto:lekecermjani@gmail.com">send me a short brief</a>.</p>
+<p>I build both approaches in <a href="/services/custom-wordpress-theme-development/">custom WordPress themes</a>, often from a <a href="/services/figma-to-wordpress/">Figma or Adobe XD design</a>. If you're not sure which fits your team, <a href="mailto:lekecermjani@gmail.com">send me a short brief</a>.</p>
 <h2 id="faq">FAQ</h2>
 {faq_html(faq)}'''
 posts.insert(0, dict(path=p,title="ACF Blocks vs Flexible Content: Which Should You Use?",
@@ -708,7 +765,7 @@ inner=f'''<p class="answer">A Figma file is ready for WordPress development when
 <li>Icons export as SVG, photos are full size, fonts are licensed.</li>
 <li>View and export access is shared, with the approved frames marked.</li>
 </ol>
-<p>Send a file like this and I can turn it into a responsive, editable theme. See how I work on <a href="/services/figma-to-wordpress/">Figma to WordPress</a> projects, or <a href="mailto:lekecermjani@gmail.com">send me your Figma link</a>.</p>
+<p>Send a file like this and I can turn it into a responsive, editable <a href="/services/custom-wordpress-theme-development/">custom WordPress theme</a>. See how I work on <a href="/services/figma-to-wordpress/">Figma to WordPress</a> projects, or <a href="mailto:lekecermjani@gmail.com">send me your Figma link</a>.</p>
 <h2 id="faq">FAQ</h2>
 {faq_html(faq)}'''
 posts.insert(0, dict(path=p,title="Figma to WordPress Handoff Checklist for Designers",
@@ -725,6 +782,9 @@ posts.insert(0, dict(path=p,title="Figma to WordPress Handoff Checklist for Desi
 # Sources are official documentation that backs specific claims in each post
 # (every URL checked by hand; keep them current when the post changes).
 REVIEWED, REVIEWED_LABEL = "2026-12-17", "December 17, 2026"
+# Posts whose content changed after the last full review
+UPDATED={"/blog/acf-flexible-content-guide/":("2026-12-23","December 23, 2026"),
+ "/blog/custom-wordpress-theme-vs-page-builder/":("2026-12-23","December 23, 2026")}
 S_VITALS=("https://web.dev/articles/vitals","Web Vitals (web.dev, Google)")
 S_PSI=("https://pagespeed.web.dev/","PageSpeed Insights (Google)")
 SOURCES={
@@ -734,6 +794,7 @@ SOURCES={
    ("https://www.advancedcustomfields.com/resources/blocks/","ACF Blocks (Advanced Custom Fields documentation)")],
  "/blog/acf-flexible-content-guide/":[
    ("https://www.advancedcustomfields.com/resources/flexible-content/","Flexible Content (Advanced Custom Fields documentation)"),
+   ("https://www.advancedcustomfields.com/resources/have_rows/","have_rows() (Advanced Custom Fields documentation)"),
    ("https://www.advancedcustomfields.com/resources/register-fields-via-php/","Register fields via PHP (Advanced Custom Fields documentation)"),
    ("https://www.advancedcustomfields.com/resources/acf-fields-flexible_content-layout_title/","acf/fields/flexible_content/layout_title filter (Advanced Custom Fields documentation)"),
    ("https://www.advancedcustomfields.com/resources/local-json/","Local JSON (Advanced Custom Fields documentation)"),
@@ -788,6 +849,16 @@ RELATED={
 _TOPICS={"/blog/why-hire-a-web-developer-in-kosovo/":"Planning","/blog/how-to-hire-a-web-developer-in-kosovo/":"Planning","/blog/custom-wordpress-theme-vs-page-builder/":"Planning","/blog/figma-to-wordpress-handoff-checklist/":"Planning",
  "/blog/acf-flexible-content-guide/":"WordPress","/blog/acf-blocks-vs-flexible-content/":"WordPress","/blog/wordpress-core-web-vitals-checklist/":"WordPress","/blog/woocommerce-checkout-customization/":"WooCommerce"}
 _BY={x["path"]:x for x in posts}
+# schema.org "about": the main topics of each post
+_ACF=("Advanced Custom Fields","https://www.advancedcustomfields.com/")
+_WP=("WordPress","https://wordpress.org/")
+ABOUT={"/blog/acf-flexible-content-guide/":[_ACF,_WP],"/blog/acf-blocks-vs-flexible-content/":[_ACF,_WP],
+ "/blog/custom-wordpress-theme-vs-page-builder/":[_WP],"/blog/wordpress-core-web-vitals-checklist/":[("Core Web Vitals","https://web.dev/articles/vitals"),_WP],
+ "/blog/woocommerce-checkout-customization/":[("WooCommerce","https://woocommerce.com/"),_WP],"/blog/figma-to-wordpress-handoff-checklist/":[("Figma","https://www.figma.com/"),_WP]}
+# "mentions": the service pages a post links to, tied to the Service nodes on those pages
+_SERVICES={pg["path"]:n for pg in services.pages for n in pg["ld_nodes"] if n.get("@type")=="Service"}
+def service_mentions(body):
+    return [{"@type":"Service","@id":n["@id"],"name":n["name"],"url":SITE+u} for u,n in _SERVICES.items() if f'href="{u}"' in body]
 assert sorted(SOURCES)==sorted(_BY)==sorted(RELATED), "every post needs sources and related guides"
 
 def sources_html(items):
@@ -808,16 +879,19 @@ def related_guides(paths):
 
 for x in posts:
     u=x["path"]
+    upd,upd_label=UPDATED.get(u,(REVIEWED,REVIEWED_LABEL))
     # Sources go after the FAQ, before the author box; add them to "On this page" too.
     x["body"]=x["body"].replace('<div class="author">', sources_html(SOURCES[u])+'<div class="author">',1)
     x["body"]=x["body"].replace('</ol></nav>','<li><a href="#sources">Sources</a></li></ol></nav>',1)
     x["body"]+=related_guides(RELATED[u])
     text=re.sub(r"<[^>]+>"," ",x["body"].split('<article class="prose">',1)[1].split('<h2 id="sources">')[0])
     art=x["ld_nodes"][0]
-    art.update({"dateModified":REVIEWED,"articleSection":_TOPICS[u],"wordCount":len(text.split()),
+    art.update({"dateModified":upd,"articleSection":_TOPICS[u],"wordCount":len(text.split()),
         "image":{"@type":"ImageObject","url":img_url(u),"width":1200,"height":630},
         "citation":[{"@type":"CreativeWork","name":n,"url":s} for s,n in SOURCES[u]]})
-    x["meta_line"]=re.sub(r' · Updated <time[^>]*>[^<]*</time>','',x["meta_line"])+f' · Updated <time datetime="{REVIEWED}">{REVIEWED_LABEL}</time>'
+    if u in ABOUT: art["about"]=[{"@type":"Thing","name":n,"url":l} for n,l in ABOUT[u]]
+    if service_mentions(x["body"]): art["mentions"]=service_mentions(x["body"])
+    x["meta_line"]=re.sub(r' · Updated <time[^>]*>[^<]*</time>','',x["meta_line"])+f' · Updated <time datetime="{upd}">{upd_label}</time>'
 
 # ---------- blog index ----------
 p="/blog/"
@@ -846,6 +920,6 @@ index=dict(path=p,title="WordPress Development Blog | Leke Cermjani",
   body=body, crumbs=[("/","Home"),(p,"Blog")], hero_fig=False, image_alt="Leke Cermjani's WordPress development blog: guides on custom themes, ACF, WooCommerce, speed and hiring in Kosovo", meta_line=f'Updated <time datetime="{UPD}">{UPD_LABEL}</time>',
   ld_nodes=[{"@type":"CollectionPage","@id":SITE+p+"#webpage","url":SITE+p,"name":"WordPress development blog","inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},"mainEntity":{"@id":SITE+p+"#blog"},"primaryImageOfPage":img_url(p),"dateModified":UPD},{"@type":"Blog","@id":SITE+p+"#blog","url":SITE+p,"name":"Leke Cermjani's WordPress development blog","author":{"@id":PERSON},"inLanguage":"en",
     "blogPost":[{"@type":"BlogPosting","@id":SITE+x["path"]+"#article","headline":re.sub(r"<[^>]+>|&amp;","",x["title"]),"url":SITE+x["path"]} for x in posts]}])
-index["meta_line"]=f'Updated <time datetime="{REVIEWED}">{REVIEWED_LABEL}</time>'
-index["ld_nodes"][0].update({"dateModified":REVIEWED,"speakable":{"@type":"SpeakableSpecification","cssSelector":[".page-hero h1",".page-hero .lede"]}})
+index["meta_line"]=f'Updated <time datetime="{max([(REVIEWED,REVIEWED_LABEL)]+list(UPDATED.values()))[0]}">{max([(REVIEWED,REVIEWED_LABEL)]+list(UPDATED.values()))[1]}</time>'
+index["ld_nodes"][0].update({"dateModified":max([REVIEWED]+[d for d,_ in UPDATED.values()]),"speakable":{"@type":"SpeakableSpecification","cssSelector":[".page-hero h1",".page-hero .lede"]}})
 posts_all = posts+[index]

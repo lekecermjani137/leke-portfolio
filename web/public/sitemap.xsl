@@ -138,7 +138,7 @@
       <xsl:when test="$path = '/'">Web Developer in Prishtina, Kosovo</xsl:when>
       <xsl:when test="$path = '/blog/'">WordPress Development Blog</xsl:when>
       <xsl:when test="$path = '/blog/acf-blocks-vs-flexible-content/'">ACF Blocks vs Flexible Content: Which Should You Use?</xsl:when>
-      <xsl:when test="$path = '/blog/acf-flexible-content-guide/'">ACF Flexible Content: A Practical Guide with Code Examples</xsl:when>
+      <xsl:when test="$path = '/blog/acf-flexible-content-guide/'">ACF Flexible Content Tutorial: Copy-Paste PHP Examples</xsl:when>
       <xsl:when test="$path = '/blog/custom-wordpress-theme-vs-page-builder/'">Custom WordPress Theme vs Page Builder: Which to Choose?</xsl:when>
       <xsl:when test="$path = '/blog/figma-to-wordpress-handoff-checklist/'">Figma to WordPress Handoff Checklist for Designers</xsl:when>
       <xsl:when test="$path = '/blog/how-to-hire-a-web-developer-in-kosovo/'">How to Hire a Web Developer in Kosovo (Checklist)</xsl:when>
@@ -146,7 +146,7 @@
       <xsl:when test="$path = '/blog/woocommerce-checkout-customization/'">WooCommerce Checkout Customization: A Practical Guide</xsl:when>
       <xsl:when test="$path = '/blog/wordpress-core-web-vitals-checklist/'">WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS</xsl:when>
       <xsl:when test="$path = '/services/'">WordPress Development Services</xsl:when>
-      <xsl:when test="$path = '/services/custom-wordpress-theme-development/'">Custom WordPress Theme Development</xsl:when>
+      <xsl:when test="$path = '/services/custom-wordpress-theme-development/'">Custom WordPress Theme Developer for Hire</xsl:when>
       <xsl:when test="$path = '/services/figma-to-wordpress/'">Figma to WordPress Development</xsl:when>
       <xsl:when test="$path = '/services/woocommerce-development/'">WooCommerce Development</xsl:when>
       <xsl:when test="$path = '/sq/'">Web Developer në Kosovë</xsl:when>

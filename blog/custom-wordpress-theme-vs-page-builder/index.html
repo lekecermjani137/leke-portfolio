@@ -68,7 +68,7 @@
     "height": 630
    },
    "datePublished": "2026-11-26",
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-23",
    "inLanguage": "en",
    "author": {
     "@id": "https://leke.dev/#person"
@@ -83,7 +83,7 @@
     "url": "https://leke.dev/blog/"
    },
    "articleSection": "Planning",
-   "wordCount": 992,
+   "wordCount": 1282,
    "citation": [
     {
      "@type": "CreativeWork",
@@ -109,6 +109,27 @@
      "@type": "CreativeWork",
      "name": "ACF Blocks (Advanced Custom Fields documentation)",
      "url": "https://www.advancedcustomfields.com/resources/blocks/"
+    }
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "WordPress",
+     "url": "https://wordpress.org/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Service",
+     "@id": "https://leke.dev/services/custom-wordpress-theme-development/#service",
+     "name": "Custom WordPress Theme Development",
+     "url": "https://leke.dev/services/custom-wordpress-theme-development/"
+    },
+    {
+     "@type": "Service",
+     "@id": "https://leke.dev/services/figma-to-wordpress/#service",
+     "name": "Figma to WordPress",
+     "url": "https://leke.dev/services/figma-to-wordpress/"
     }
    ],
    "speakable": {
@@ -152,6 +173,22 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. A custom theme can support the block editor fully, with styles for core blocks and custom blocks built for the design, or it can use ACF fields with a simpler editing screen. The choice depends on how your team prefers to edit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can my marketing team still edit pages easily on a custom WordPress theme?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if the theme is built for it. Your team edits text, images and buttons in labelled fields or blocks, and can add, reorder or remove sections without code. Ask the developer to show you the editing screen before launch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a page builder the same as a WordPress theme?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A theme controls the design of the whole site, and every WordPress site needs one. A page builder is a plugin that adds a visual editor for creating page layouts, and it runs alongside a theme."
      }
     },
     {
@@ -249,14 +286,14 @@
       <p class="role">Blog</p>
       <h1>Custom WordPress theme vs. page builder.</h1>
       <p class="lede">How they differ in speed, editing, cost and maintenance, and how to choose for your site.</p>
-      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-23">December 23, 2026</time></p>
       <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-custom-wordpress-theme-vs-page-builder.webp"><img src="/images/og/blog-custom-wordpress-theme-vs-page-builder.jpg" alt="Comparison chart of a custom WordPress theme and a page builder across code loaded, editing, new layouts, upfront cost and maintenance" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap layout">
-      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#difference">The difference</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#performance">Performance</a></li><li><a href="#editing">Editing</a></li><li><a href="#when">When to choose each</a></li><li><a href="#cost">Cost over time</a></li><li><a href="#middle">The middle ground</a></li><li><a href="#switching">Switching</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#difference">The difference</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#template">Builder vs template</a></li><li><a href="#performance">Performance</a></li><li><a href="#editing">Editing</a></li><li><a href="#when">When to choose each</a></li><li><a href="#cost">Cost over time</a></li><li><a href="#middle">The middle ground</a></li><li><a href="#switching">Switching</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
       <article class="prose">
 <p class="answer">A custom WordPress theme is coded for one site and loads only what that site needs, so it's usually faster and easier to edit safely. A page builder such as Elementor lets non-developers design pages by drag and drop, at the cost of heavier markup. Choose custom for performance and long-term brand sites; choose a builder when frequent layout freedom matters most.</p>
 <h2 id="difference">What's the difference?</h2>
@@ -271,6 +308,18 @@
 <tr><td>New layouts</td><td>Need a developer to add new block types</td><td>Editors can build them</td></tr>
 <tr><td>Upfront cost</td><td>Higher, because more is built by hand</td><td>Lower for simple sites</td></tr>
 <tr><td>Long-term maintenance</td><td>Fewer plugin dependencies</td><td>Tied to the builder's updates and licensing</td></tr>
+<tr><td>SEO</td><td>Full control of headings, markup and speed</td><td>Can rank well, but needs more care with markup and speed</td></tr>
+<tr><td>Changing it later</td><td>ACF content can often be kept and restyled</td><td>Pages usually need rebuilding</td></tr>
+</tbody>
+</table>
+<h2 id="template">Page builder vs. template vs. custom theme</h2>
+<p>These terms get mixed up. A WordPress <strong>theme</strong> controls how the whole site looks. A <strong>page builder</strong> is a plugin that works on top of a theme. A <strong>template</strong> usually means a ready-made design, either a premade theme or a layout you import into a builder.</p>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">What it is</th><th scope="col">Good fit</th><th scope="col">Main limit</th></tr></thead>
+<tbody>
+<tr><td>Premade theme or template</td><td>A finished design you fill with your content</td><td>Small sites that need to launch quickly</td><td>The design isn't yours, and big changes can be awkward</td></tr>
+<tr><td>Page builder</td><td>A visual editor for creating layouts</td><td>Teams that design new pages often</td><td>More code to load, and content tied to the builder</td></tr>
+<tr><td>Custom theme</td><td>A theme coded from your own design</td><td>Brand sites meant to last for years</td><td>Higher upfront cost, and new section types need a developer</td></tr>
 </tbody>
 </table>
 <h2 id="performance">Performance and Core Web Vitals</h2>
@@ -298,7 +347,7 @@
 <p>If you already run a builder site and it's slow or hard to keep consistent, a move to a custom theme usually follows these steps:</p>
 <ol>
 <li><strong>Inventory:</strong> list every page template and repeated section on the current site.</li>
-<li><strong>Design:</strong> refresh the design, or keep the current one as the reference.</li>
+<li><strong>Design:</strong> refresh the design, or keep the current one as the reference. A new design made in Figma can go straight into a <a href="/services/figma-to-wordpress/">Figma to WordPress build</a>.</li>
 <li><strong>Content model:</strong> turn repeated sections into ACF layouts or blocks.</li>
 <li><strong>Build and migrate:</strong> build the theme on staging and move content into the new fields.</li>
 <li><strong>Protect SEO:</strong> keep URLs, titles and headings, and redirect anything that changes.</li>
@@ -314,6 +363,10 @@
 <p>Usually more upfront, because templates are coded by hand. Over several years the gap often narrows, since there are fewer builder licences, add-ons and performance fixes to pay for.</p>
 <h3>Does a custom theme work with the WordPress block editor?</h3>
 <p>Yes. A custom theme can support the block editor fully, with styles for core blocks and custom blocks built for the design, or it can use ACF fields with a simpler editing screen. The choice depends on how your team prefers to edit.</p>
+<h3>Can my marketing team still edit pages easily on a custom WordPress theme?</h3>
+<p>Yes, if the theme is built for it. Your team edits text, images and buttons in labelled fields or blocks, and can add, reorder or remove sections without code. Ask the developer to show you the editing screen before launch.</p>
+<h3>Is a page builder the same as a WordPress theme?</h3>
+<p>No. A theme controls the design of the whole site, and every WordPress site needs one. A page builder is a plugin that adds a visual editor for creating page layouts, and it runs alongside a theme.</p>
 <h3>Can editors still build new pages with a custom theme?</h3>
 <p>Yes. With ACF flexible content or ACF blocks, editors combine predesigned sections into new pages. What they can't do is invent new layouts, which keeps the site consistent.</p>
 <h2 id="sources">Sources and further reading</h2>

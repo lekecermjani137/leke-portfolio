@@ -172,8 +172,8 @@ body = section(f'''<p class="answer">Custom WordPress theme development means co
 </ul>
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
-pages.append(dict(path=p, title="Custom WordPress Theme Development | Leke Cermjani",
-  desc="Hand-coded custom WordPress themes built from your Figma or Adobe XD design and made editable with ACF. Fast, clean code from a web developer in Kosovo.",
+pages.append(dict(path=p, title="Custom WordPress Theme Developer for Hire | Leke Cermjani",
+  desc="Hire a custom WordPress theme developer. I hand-code fast themes from your Figma or Adobe XD design, with ACF fields your team can edit without code.",
   eyebrow="Service", h1="Custom WordPress theme development.",
   lede="Themes coded by hand from your design, with no page-builder bloat, and fully editable with ACF.",
   body=body, crumbs=[("/","Home"),("/services/","Services"),(p,"Custom WordPress themes")],

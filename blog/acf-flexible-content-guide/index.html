@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ACF Flexible Content: A Practical Guide with Code Examples</title>
-<meta name="description" content="How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.">
+<title>ACF Flexible Content Tutorial: Copy-Paste PHP Examples</title>
+<meta name="description" content="Set up ACF flexible content step by step, with PHP you can copy: the have_rows() loop, a hero layout, nested repeaters, per-section CSS and common fixes.">
 <meta name="author" content="Leke Cermjani">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0B3D2E">
@@ -16,15 +16,15 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Leke Cermjani">
 <meta property="og:url" content="https://leke.dev/blog/acf-flexible-content-guide/">
-<meta property="og:title" content="ACF Flexible Content: A Practical Guide with Code Examples">
-<meta property="og:description" content="How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.">
+<meta property="og:title" content="ACF Flexible Content Tutorial: Copy-Paste PHP Examples">
+<meta property="og:description" content="Set up ACF flexible content step by step, with PHP you can copy: the have_rows() loop, a hero layout, nested repeaters, per-section CSS and common fixes.">
 <meta property="og:image" content="https://leke.dev/images/og/blog-acf-flexible-content-guide.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ACF Flexible Content: A Practical Guide with Code Examples">
-<meta name="twitter:description" content="How to use ACF flexible content in WordPress: plan layouts, register the field group in PHP, render each section with get_template_part(), plus common mistakes.">
+<meta name="twitter:title" content="ACF Flexible Content Tutorial: Copy-Paste PHP Examples">
+<meta name="twitter:description" content="Set up ACF flexible content step by step, with PHP you can copy: the have_rows() loop, a hero layout, nested repeaters, per-section CSS and common fixes.">
 <meta name="twitter:image" content="https://leke.dev/images/og/blog-acf-flexible-content-guide.jpg">
 <meta property="og:image:alt" content="Diagram of an ACF flexible content field: a page built from stacked hero, text and image, and call-to-action layouts">
 <script type="application/ld+json">
@@ -59,7 +59,7 @@
    "@id": "https://leke.dev/blog/acf-flexible-content-guide/#article",
    "mainEntityOfPage": "https://leke.dev/blog/acf-flexible-content-guide/",
    "url": "https://leke.dev/blog/acf-flexible-content-guide/",
-   "headline": "ACF Flexible Content: A Practical Guide with Code Examples",
+   "headline": "ACF Flexible Content Tutorial: Copy-Paste PHP Examples",
    "description": "How to plan, build, register and render ACF flexible content layouts in a WordPress theme.",
    "image": {
     "@type": "ImageObject",
@@ -68,7 +68,7 @@
     "height": 630
    },
    "datePublished": "2026-11-26",
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-23",
    "inLanguage": "en",
    "author": {
     "@id": "https://leke.dev/#person"
@@ -83,12 +83,17 @@
     "url": "https://leke.dev/blog/"
    },
    "articleSection": "WordPress",
-   "wordCount": 1049,
+   "wordCount": 1401,
    "citation": [
     {
      "@type": "CreativeWork",
      "name": "Flexible Content (Advanced Custom Fields documentation)",
      "url": "https://www.advancedcustomfields.com/resources/flexible-content/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "have_rows() (Advanced Custom Fields documentation)",
+     "url": "https://www.advancedcustomfields.com/resources/have_rows/"
     },
     {
      "@type": "CreativeWork",
@@ -114,6 +119,32 @@
      "@type": "CreativeWork",
      "name": "Escaping data (WordPress Common APIs Handbook)",
      "url": "https://developer.wordpress.org/apis/security/escaping-data/"
+    }
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Advanced Custom Fields",
+     "url": "https://www.advancedcustomfields.com/"
+    },
+    {
+     "@type": "Thing",
+     "name": "WordPress",
+     "url": "https://wordpress.org/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Service",
+     "@id": "https://leke.dev/services/custom-wordpress-theme-development/#service",
+     "name": "Custom WordPress Theme Development",
+     "url": "https://leke.dev/services/custom-wordpress-theme-development/"
+    },
+    {
+     "@type": "Service",
+     "@id": "https://leke.dev/services/figma-to-wordpress/#service",
+     "name": "Figma to WordPress",
+     "url": "https://leke.dev/services/figma-to-wordpress/"
     }
    ],
    "speakable": {
@@ -278,14 +309,14 @@
       <p class="role">Blog</p>
       <h1>ACF flexible content: a practical guide.</h1>
       <p class="lede">How to plan, build and render editable page sections in WordPress with Advanced Custom Fields.</p>
-      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
+      <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-23">December 23, 2026</time></p>
       <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-acf-flexible-content-guide.webp"><img src="/images/og/blog-acf-flexible-content-guide.jpg" alt="Diagram of an ACF flexible content field: a page built from stacked hero, text and image, and call-to-action layouts" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap layout">
-      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what">What it is</a></li><li><a href="#plan">Plan layouts</a></li><li><a href="#build">Build the field group</a></li><li><a href="#render">Render in your theme</a></li><li><a href="#example">Complete example</a></li><li><a href="#tips">Tips</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what">What it is</a></li><li><a href="#plan">Plan layouts</a></li><li><a href="#build">Build the field group</a></li><li><a href="#render">Render in your theme</a></li><li><a href="#example">Complete example</a></li><li><a href="#nested">Repeater in a layout</a></li><li><a href="#assets">Load CSS per layout</a></li><li><a href="#tips">Tips</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#not-showing">Not showing?</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
       <article class="prose">
 <aside class="answer"><strong>Need flexible content built for your site?</strong> I set up ACF-powered themes for agencies and businesses. See <a href="/services/custom-wordpress-theme-development/">custom WordPress theme development</a> or <a href="mailto:lekecermjani@gmail.com">email me your project</a>.</aside>
 <p class="answer">ACF flexible content is a field type in Advanced Custom Fields that lets editors build a page from a list of predefined layouts, such as a hero, a text block or a gallery, in any order. Developers design and code each layout once; editors then mix and reorder them without touching code.</p>
@@ -294,7 +325,7 @@
 <h2 id="plan">Plan your layouts first</h2>
 <p>Before creating fields, list the sections that appear across the design and group similar ones. A marketing site might use layouts such as:</p>
 <ul><li>Hero (heading, text, image, buttons)</li><li>Text and image (with an image-left or image-right option)</li><li>Card grid</li><li>Testimonials</li><li>FAQ</li><li>Call to action</li></ul>
-<p>Fewer, well-designed layouts with a few options are easier to maintain than many near-duplicates.</p>
+<p>Fewer, well-designed layouts with a few options are easier to maintain than many near-duplicates. If you're starting from a design file, this list is also the first step of a <a href="/services/figma-to-wordpress/">Figma to WordPress build</a>.</p>
 <h2 id="build">Build the field group</h2>
 <ol>
 <li>In WordPress, go to <strong>ACF → Field Groups</strong> and add a new group, for example "Page sections".</li>
@@ -368,6 +399,39 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
   &lt;?php endif; ?&gt;
 &lt;/section&gt;</code></pre>
 <p>The hero uses <code>fetchpriority="high"</code> and eager loading because it's usually the largest element above the fold, which helps Largest Contentful Paint. Images in lower sections can keep WordPress's default lazy loading.</p>
+<h2 id="nested">Use a repeater inside a layout</h2>
+<p>A card grid needs a list inside a section. Add a <strong>Repeater</strong> sub-field named <code>cards</code> to a layout named <code>cards</code>, with <code>title</code> and <code>text</code> sub-fields. Then loop over it in <code>template-parts/sections/cards.php</code>:</p>
+<pre><code>&lt;?php if ( have_rows( &#x27;cards&#x27; ) ) : ?&gt;
+  &lt;ul class=&quot;cards&quot;&gt;
+    &lt;?php while ( have_rows( &#x27;cards&#x27; ) ) : the_row(); ?&gt;
+      &lt;li&gt;
+        &lt;h3&gt;&lt;?php echo esc_html( get_sub_field( &#x27;title&#x27; ) ); ?&gt;&lt;/h3&gt;
+        &lt;p&gt;&lt;?php echo esc_html( get_sub_field( &#x27;text&#x27; ) ); ?&gt;&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;?php endwhile; ?&gt;
+  &lt;/ul&gt;
+&lt;?php endif; ?&gt;</code></pre>
+<p>The inner <code>have_rows()</code> reads from the current section, so you don't pass a post ID. Finish the inner loop before reading more fields from the section itself.</p>
+<h2 id="assets">Load CSS only for the layouts on the page</h2>
+<p>This looks up which layouts the current page uses and enqueues a matching stylesheet for each, for example <code>assets/css/sections/hero.css</code>:</p>
+<pre><code>add_action( &#x27;wp_enqueue_scripts&#x27;, function () {
+  if ( ! is_singular() || ! function_exists( &#x27;get_field&#x27; ) ) {
+    return;
+  }
+
+  // false = raw value, so ACF doesn&#x27;t format every sub-field just to read layout names.
+  $rows = get_field( &#x27;sections&#x27;, get_queried_object_id(), false );
+  if ( ! is_array( $rows ) ) {
+    return;
+  }
+
+  foreach ( array_unique( array_column( $rows, &#x27;acf_fc_layout&#x27; ) ) as $layout ) {
+    $file = &#x27;/assets/css/sections/&#x27; . sanitize_file_name( $layout ) . &#x27;.css&#x27;;
+    if ( file_exists( get_theme_file_path( $file ) ) ) {
+      wp_enqueue_style( &#x27;section-&#x27; . $layout, get_theme_file_uri( $file ), array(), filemtime( get_theme_file_path( $file ) ) );
+    }
+  }
+} );</code></pre>
 <h2 id="tips">Tips for editors and performance</h2>
 <ul>
 <li><strong>Name layouts the way editors talk.</strong> "Testimonials" beats "Quote slider v2".</li>
@@ -376,7 +440,7 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
   $heading = get_sub_field( &#x27;heading&#x27; );
   return $heading ? $title . &#x27;: &#x27; . esc_html( $heading ) : $title;
 }, 10, 4 );</code></pre></li>
-<li><strong>Load assets per section</strong> where you can, so a slider script only loads on pages that use the slider.</li>
+<li><strong>Load scripts per section too</strong>, so a slider script only loads on pages that use the slider.</li>
 <li><strong>Keep heading levels consistent.</strong> Give the hero the page's only H1 and use H2s for section titles.</li>
 <li><strong>Consider ACF blocks</strong> if your editors prefer Gutenberg. The same layouts can be registered as blocks.</li>
 </ul>
@@ -387,6 +451,13 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
 <li><strong>Duplicate field keys.</strong> Every key in a code-registered group must be unique across the site.</li>
 <li><strong>Unescaped output.</strong> Escape every value with <code>esc_html()</code>, <code>esc_url()</code> or <code>esc_attr()</code>, or allow safe HTML with <code>wp_kses_post()</code>.</li>
 <li><strong>Too many near-identical layouts.</strong> Merge them and add a select field for the variation instead.</li>
+</ul>
+<h2 id="not-showing">Flexible content not showing? Check these first</h2>
+<ul>
+<li><strong>The field name doesn't match.</strong> <code>have_rows( 'sections' )</code> needs the field's name, not its label.</li>
+<li><strong>The template file is missing.</strong> <code>get_template_part()</code> doesn't print an error when it can't find a file. A layout named <code>text_image</code> needs <code>text_image.php</code>, with the same underscore.</li>
+<li><strong>The fields belong to another object.</strong> For an options page, pass the location: <code>have_rows( 'sections', 'option' )</code>. For another post, pass its ID.</li>
+<li><strong>The page uses a different template.</strong> Confirm that the loop is in the template WordPress loads for that page.</li>
 </ul>
 <p>Need flexible content set up on your site? See <a href="/services/custom-wordpress-theme-development/">custom WordPress theme development</a>, or read how a <a href="/blog/custom-wordpress-theme-vs-page-builder/">custom theme compares with a page builder</a>.</p>
 <h2 id="faq">FAQ</h2>
@@ -399,7 +470,7 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
 <h3>Can I register flexible content fields in code?</h3>
 <p>Yes. Use acf_add_local_field_group() on the acf/init hook, as in the example above, or use ACF's Local JSON feature. Both keep your fields in version control.</p>
 <h2 id="sources">Sources and further reading</h2>
-<ul class="sources"><li><a href="https://www.advancedcustomfields.com/resources/flexible-content/" rel="noopener" target="_blank">Flexible Content (Advanced Custom Fields documentation)</a></li><li><a href="https://www.advancedcustomfields.com/resources/register-fields-via-php/" rel="noopener" target="_blank">Register fields via PHP (Advanced Custom Fields documentation)</a></li><li><a href="https://www.advancedcustomfields.com/resources/acf-fields-flexible_content-layout_title/" rel="noopener" target="_blank">acf/fields/flexible_content/layout_title filter (Advanced Custom Fields documentation)</a></li><li><a href="https://www.advancedcustomfields.com/resources/local-json/" rel="noopener" target="_blank">Local JSON (Advanced Custom Fields documentation)</a></li><li><a href="https://developer.wordpress.org/reference/functions/get_template_part/" rel="noopener" target="_blank">get_template_part() (WordPress Code Reference)</a></li><li><a href="https://developer.wordpress.org/apis/security/escaping-data/" rel="noopener" target="_blank">Escaping data (WordPress Common APIs Handbook)</a></li></ul>
+<ul class="sources"><li><a href="https://www.advancedcustomfields.com/resources/flexible-content/" rel="noopener" target="_blank">Flexible Content (Advanced Custom Fields documentation)</a></li><li><a href="https://www.advancedcustomfields.com/resources/have_rows/" rel="noopener" target="_blank">have_rows() (Advanced Custom Fields documentation)</a></li><li><a href="https://www.advancedcustomfields.com/resources/register-fields-via-php/" rel="noopener" target="_blank">Register fields via PHP (Advanced Custom Fields documentation)</a></li><li><a href="https://www.advancedcustomfields.com/resources/acf-fields-flexible_content-layout_title/" rel="noopener" target="_blank">acf/fields/flexible_content/layout_title filter (Advanced Custom Fields documentation)</a></li><li><a href="https://www.advancedcustomfields.com/resources/local-json/" rel="noopener" target="_blank">Local JSON (Advanced Custom Fields documentation)</a></li><li><a href="https://developer.wordpress.org/reference/functions/get_template_part/" rel="noopener" target="_blank">get_template_part() (WordPress Code Reference)</a></li><li><a href="https://developer.wordpress.org/apis/security/escaping-data/" rel="noopener" target="_blank">Escaping data (WordPress Common APIs Handbook)</a></li></ul>
 <div class="author"><img src="/images/leke-cermjani-web-developer-kosovo.webp" alt="Leke Cermjani" width="64" height="64" loading="lazy"><p><strong>Leke Cermjani</strong> is a web developer in Prishtina, Kosovo, building custom WordPress themes, ACF-powered sites and WooCommerce stores since 2020. <a href="/">More about Leke</a></p></div>
       </article>
     </div>
