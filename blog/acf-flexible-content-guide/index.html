@@ -83,7 +83,7 @@
     "url": "https://leke.dev/blog/"
    },
    "articleSection": "WordPress",
-   "wordCount": 1401,
+   "wordCount": 1569,
    "citation": [
     {
      "@type": "CreativeWork",
@@ -286,7 +286,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="/" class="mono" aria-label="leke.dev, Leke Cermjani, home"><img class="logo-full" src="/images/logo-full.webp" alt="" width="330" height="256"></a>
+    <a href="/" class="mono" aria-label="leke.dev, Leke Cermjani, home"><img class="logo-full" src="/images/logo-nav.webp" alt="" width="216" height="168"></a>
     <nav aria-label="Main">
       <ul id="menu">
         <li><a href="/#about">About</a></li>
@@ -310,18 +310,31 @@
       <h1>ACF flexible content: a practical guide.</h1>
       <p class="lede">How to plan, build and render editable page sections in WordPress with Advanced Custom Fields.</p>
       <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="2026-11-26">November 26, 2026</time> · Updated <time datetime="2026-12-23">December 23, 2026</time></p>
-      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-acf-flexible-content-guide.webp"><img src="/images/og/blog-acf-flexible-content-guide.jpg" alt="Diagram of an ACF flexible content field: a page built from stacked hero, text and image, and call-to-action layouts" width="1200" height="630" decoding="async"></picture></figure>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/blog-acf-flexible-content-guide-720.webp 720w, /images/og/blog-acf-flexible-content-guide.webp 1200w" sizes="(max-width:940px) calc(100vw - 44px), 900px"><img src="/images/og/blog-acf-flexible-content-guide.jpg" alt="Diagram of an ACF flexible content field: a page built from stacked hero, text and image, and call-to-action layouts" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap layout">
-      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what">What it is</a></li><li><a href="#plan">Plan layouts</a></li><li><a href="#build">Build the field group</a></li><li><a href="#render">Render in your theme</a></li><li><a href="#example">Complete example</a></li><li><a href="#nested">Repeater in a layout</a></li><li><a href="#assets">Load CSS per layout</a></li><li><a href="#tips">Tips</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#not-showing">Not showing?</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what">What it is</a></li><li><a href="#compare">Vs. repeater and blocks</a></li><li><a href="#plan">Plan layouts</a></li><li><a href="#build">Build the field group</a></li><li><a href="#render">Render in your theme</a></li><li><a href="#example">Complete example</a></li><li><a href="#nested">Repeater in a layout</a></li><li><a href="#assets">Load CSS per layout</a></li><li><a href="#tips">Tips</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#not-showing">Not showing?</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
       <article class="prose">
 <aside class="answer"><strong>Need flexible content built for your site?</strong> I set up ACF-powered themes for agencies and businesses. See <a href="/services/custom-wordpress-theme-development/">custom WordPress theme development</a> or <a href="mailto:lekecermjani@gmail.com">email me your project</a>.</aside>
 <p class="answer">ACF flexible content is a field type in Advanced Custom Fields that lets editors build a page from a list of predefined layouts, such as a hero, a text block or a gallery, in any order. Developers design and code each layout once; editors then mix and reorder them without touching code.</p>
 <h2 id="what">What is ACF flexible content?</h2>
 <p><a href="https://www.advancedcustomfields.com/resources/flexible-content/" rel="noopener" target="_blank">Flexible Content</a> is an ACF Pro field. It holds a set of <strong>layouts</strong>, and each layout has its own sub-fields. On the edit screen, editors click "Add row", pick a layout and fill in its fields. The theme then renders each row with a matching template.</p>
+<h2 id="compare">Flexible content vs. repeater vs. ACF blocks</h2>
+<p>Use flexible content when editors build a page from different sections, a repeater when every row has the same fields, and ACF blocks when editors work in the block editor. All three need ACF PRO.</p>
+<table>
+<thead><tr><th scope="col">Question</th><th scope="col">Flexible content</th><th scope="col">Repeater</th><th scope="col">ACF blocks</th></tr></thead>
+<tbody>
+<tr><td>What a row is</td><td>One of several layouts, each with its own fields</td><td>The same set of fields every time</td><td>A block with its own fields</td></tr>
+<tr><td>Good for</td><td>Page sections in any order</td><td>Team members, FAQs, logos, opening hours</td><td>Sections mixed with core blocks</td></tr>
+<tr><td>Where editors work</td><td>Fields on the edit screen</td><td>Fields on the edit screen</td><td>The block editor, with a preview</td></tr>
+<tr><td>Where data is saved</td><td>Post meta</td><td>Post meta</td><td>Post content by default</td></tr>
+<tr><td>How you render it</td><td><code>have_rows()</code> with <code>get_row_layout()</code></td><td><code>have_rows()</code> with <code>get_sub_field()</code></td><td>A render template set in <code>block.json</code></td></tr>
+</tbody>
+</table>
+<p>They also combine: a repeater inside a flexible content layout is a common way to build card grids. For a longer comparison, see <a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>.</p>
 <h2 id="plan">Plan your layouts first</h2>
 <p>Before creating fields, list the sections that appear across the design and group similar ones. A marketing site might use layouts such as:</p>
 <ul><li>Hero (heading, text, image, buttons)</li><li>Text and image (with an image-left or image-right option)</li><li>Card grid</li><li>Testimonials</li><li>FAQ</li><li>Call to action</li></ul>
@@ -481,7 +494,7 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
       <ul class="cards">
 <li><a href="/blog/acf-blocks-vs-flexible-content/"><span class="kicker">WordPress</span><h3>ACF blocks vs. flexible content.</h3><p>ACF blocks or ACF flexible content? Compare editing, previews, data storage and design control, with a block.json example and advice on when to use each.</p></a></li>
 <li><a href="/blog/figma-to-wordpress-handoff-checklist/"><span class="kicker">Planning</span><h3>Figma to WordPress handoff checklist.</h3><p>How to prepare a Figma file for WordPress development: file structure, styles and variables, components, real content, states, assets and sharing.</p></a></li>
-<li><a href="/blog/custom-wordpress-theme-vs-page-builder/"><span class="kicker">Planning</span><h3>Custom WordPress theme vs. page builder.</h3><p>Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.</p></a></li>
+<li><a href="/blog/custom-wordpress-theme-vs-page-builder/"><span class="kicker">Planning</span><h3>Custom WordPress theme vs. page builder.</h3><p>Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see which one fits your site, budget and team.</p></a></li>
       </ul>
     </div>
   </section>
@@ -491,6 +504,7 @@ $button  = get_sub_field( &#x27;button&#x27; ); // Link array: url, title, targe
       <h2>Have a site in mind? <em>Let’s talk.</em></h2>
       <div class="contact-row">
         <a class="btn solid" href="mailto:lekecermjani@gmail.com">Send an email</a>
+        <a class="btn ghost" href="https://wa.me/38345665669" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn ghost" href="tel:+38345665669">Call +383 45 665 669</a>
         <a class="btn ghost" href="/#work">See my work</a>
       </div>

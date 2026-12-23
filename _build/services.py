@@ -108,7 +108,7 @@ pages.append(dict(path=p, title="WordPress Developer in Kosovo | Leke Cermjani, 
   desc="Hire a WordPress developer in Kosovo. Leke Cermjani builds custom WordPress themes, ACF and WooCommerce sites from Prishtina for local and remote clients.",
   eyebrow="WordPress developer, Prishtina", h1="WordPress developer in Kosovo.",
   lede="Custom WordPress themes, ACF and WooCommerce from Prishtina, for businesses in Kosovo and teams abroad.",
-  body=body, crumbs=[("/","Home"),(p,"WordPress developer in Kosovo")],
+  body=body, crumbs=[("/","Home"),(p,"WordPress developer in Kosovo")], alternates=[("en",p),("sq","/sq/zhvillues-wordpress-kosove/")],
   ld_nodes=service_ld(p,"WordPress Developer in Kosovo","WordPress web development in Kosovo: custom themes, ACF and WooCommerce sites built in Prishtina.","WordPress development")+[faq_ld(SITE+p,faq)],
   ))
 
@@ -215,7 +215,7 @@ body = section(f'''<p class="answer">I build WooCommerce stores on custom WordPr
 </ol>
 <p>Learn more about the platform in the <a href="https://woocommerce.com/documentation/woocommerce/" rel="noopener" target="_blank">official WooCommerce documentation</a>.</p>
 <h2>Example project</h2>
-<p><a href="https://dentimed.ch" target="_blank" rel="noopener">Dentimed</a>: a custom WooCommerce theme with custom store functionality built around the client's catalogue.</p>
+<p><a href="https://www.dentimed.ch/fr/" target="_blank" rel="noopener">Dentimed</a>: a custom WooCommerce theme with custom store functionality built around the client's catalogue.</p>
 <h2>Who it's for</h2>
 <ul>
 <li>Shops in Kosovo and abroad that want a store matching their brand rather than a stock template.</li>
@@ -250,11 +250,11 @@ body = section(f'''<p class="answer">I build WooCommerce stores on custom WordPr
 
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
-pages.append(dict(path=p, title="WooCommerce Development | Leke Cermjani, Kosovo",
+pages.append(dict(path=p, title="WooCommerce Development Services | Leke Cermjani, Kosovo",
   desc="Custom WooCommerce stores with branded product, cart and checkout pages, built on hand-coded WordPress themes by Leke Cermjani, web developer in Kosovo.",
   eyebrow="Service", h1="WooCommerce development.",
   lede="Online stores built on custom WordPress themes, with product, cart and checkout pages that match your brand.",
-  body=body, crumbs=[("/","Home"),("/services/","Services"),(p,"WooCommerce development")],
+  body=body, crumbs=[("/","Home"),("/services/","Services"),(p,"WooCommerce development")], alternates=[("en",p),("sq","/sq/dyqan-online/")],
   ld_nodes=service_ld(p,"WooCommerce Development","Custom WooCommerce store development on hand-coded WordPress themes.","WooCommerce development")+[faq_ld(SITE+p,faq)]))
 
 # ---------- 4. Figma to WordPress ----------
@@ -332,7 +332,7 @@ body = section(f'''<p class="answer">Figma to WordPress is the process of turnin
 
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}''') + related(rel(p))
-pages.append(dict(path=p, title="Figma to WordPress Development | Leke Cermjani",
+pages.append(dict(path=p, title="Figma to WordPress Development Service | Leke Cermjani",
   desc="Turn your Figma or Adobe XD design into a responsive, pixel-accurate WordPress site, editable with ACF. Built by Leke Cermjani, web developer in Kosovo.",
   eyebrow="Service", h1="Figma &amp; Adobe XD to WordPress.",
   lede="Your design turned into a responsive, pixel-accurate WordPress theme, with every section editable.",

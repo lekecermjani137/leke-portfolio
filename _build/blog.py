@@ -99,7 +99,7 @@ inner=f'''<p class="answer">A custom WordPress theme is coded for one site and l
 <h2 id="faq">FAQ</h2>
 {faq_html(faq)}'''
 posts.append(dict(path=p,title="Custom WordPress Theme vs Page Builder: Which to Choose?",
-  desc="Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see when each makes sense.",
+  desc="Custom WordPress theme or page builder like Elementor? Compare speed, editing, cost and maintenance, and see which one fits your site, budget and team.",
   eyebrow="Blog", h1="Custom WordPress theme vs. page builder.",
   lede="How they differ in speed, editing, cost and maintenance, and how to choose for your site.",
   body=art_section([("difference","The difference"),("comparison","Comparison"),("template","Builder vs template"),("performance","Performance"),("editing","Editing"),("when","When to choose each"),("cost","Cost over time"),("middle","The middle ground"),("switching","Switching"),("faq","FAQ")],inner),
@@ -203,6 +203,19 @@ inner='''<aside class="answer"><strong>Need flexible content built for your site
 <p class="answer">ACF flexible content is a field type in Advanced Custom Fields that lets editors build a page from a list of predefined layouts, such as a hero, a text block or a gallery, in any order. Developers design and code each layout once; editors then mix and reorder them without touching code.</p>
 <h2 id="what">What is ACF flexible content?</h2>
 <p><a href="https://www.advancedcustomfields.com/resources/flexible-content/" rel="noopener" target="_blank">Flexible Content</a> is an ACF Pro field. It holds a set of <strong>layouts</strong>, and each layout has its own sub-fields. On the edit screen, editors click "Add row", pick a layout and fill in its fields. The theme then renders each row with a matching template.</p>
+<h2 id="compare">Flexible content vs. repeater vs. ACF blocks</h2>
+<p>Use flexible content when editors build a page from different sections, a repeater when every row has the same fields, and ACF blocks when editors work in the block editor. All three need ACF PRO.</p>
+<table>
+<thead><tr><th scope="col">Question</th><th scope="col">Flexible content</th><th scope="col">Repeater</th><th scope="col">ACF blocks</th></tr></thead>
+<tbody>
+<tr><td>What a row is</td><td>One of several layouts, each with its own fields</td><td>The same set of fields every time</td><td>A block with its own fields</td></tr>
+<tr><td>Good for</td><td>Page sections in any order</td><td>Team members, FAQs, logos, opening hours</td><td>Sections mixed with core blocks</td></tr>
+<tr><td>Where editors work</td><td>Fields on the edit screen</td><td>Fields on the edit screen</td><td>The block editor, with a preview</td></tr>
+<tr><td>Where data is saved</td><td>Post meta</td><td>Post meta</td><td>Post content by default</td></tr>
+<tr><td>How you render it</td><td><code>have_rows()</code> with <code>get_row_layout()</code></td><td><code>have_rows()</code> with <code>get_sub_field()</code></td><td>A render template set in <code>block.json</code></td></tr>
+</tbody>
+</table>
+<p>They also combine: a repeater inside a flexible content layout is a common way to build card grids. For a longer comparison, see <a href="/blog/acf-blocks-vs-flexible-content/">ACF blocks vs. flexible content</a>.</p>
 <h2 id="plan">Plan your layouts first</h2>
 <p>Before creating fields, list the sections that appear across the design and group similar ones. A marketing site might use layouts such as:</p>
 <ul><li>Hero (heading, text, image, buttons)</li><li>Text and image (with an image-left or image-right option)</li><li>Card grid</li><li>Testimonials</li><li>FAQ</li><li>Call to action</li></ul>
@@ -267,7 +280,7 @@ posts.append(dict(path=p,title="ACF Flexible Content Tutorial: Copy-Paste PHP Ex
   desc="Set up ACF flexible content step by step, with PHP you can copy: the have_rows() loop, a hero layout, nested repeaters, per-section CSS and common fixes.",
   eyebrow="Blog", h1="ACF flexible content: a practical guide.",
   lede="How to plan, build and render editable page sections in WordPress with Advanced Custom Fields.",
-  body=art_section([("what","What it is"),("plan","Plan layouts"),("build","Build the field group"),("render","Render in your theme"),("example","Complete example"),("nested","Repeater in a layout"),("assets","Load CSS per layout"),("tips","Tips"),("mistakes","Common mistakes"),("not-showing","Not showing?"),("faq","FAQ")],inner),
+  body=art_section([("what","What it is"),("compare","Vs. repeater and blocks"),("plan","Plan layouts"),("build","Build the field group"),("render","Render in your theme"),("example","Complete example"),("nested","Repeater in a layout"),("assets","Load CSS per layout"),("tips","Tips"),("mistakes","Common mistakes"),("not-showing","Not showing?"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"ACF flexible content guide")],
   ld_nodes=article_ld(p,"ACF Flexible Content Tutorial: Copy-Paste PHP Examples","How to plan, build, register and render ACF flexible content layouts in a WordPress theme.",modified="2026-12-09")+[faq_ld(SITE+p,faq),
    {"@type":"HowTo","@id":SITE+p+"#howto","name":"How to build an ACF flexible content field group","step":[
@@ -355,13 +368,13 @@ inner=f'''<p class="answer">To hire a web developer in Kosovo, define your scope
 <p>I'm a <a href="/wordpress-developer-kosovo/">WordPress developer in Kosovo</a> based in Prishtina. If you'd like a quote, <a href="mailto:lekecermjani@gmail.com">send me your brief</a>.</p>
 <h2 id="faq">FAQ</h2>
 {faq_html(faq)}'''
-posts.append(dict(path=p,title="How to Hire a Web Developer in Kosovo (Checklist)",
+posts.append(dict(path=p,title="How to Hire a Web Developer in Kosovo: A Checklist",
   desc="A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.",
   eyebrow="Blog", h1="How to hire a web developer in Kosovo.",
   lede="A practical checklist for businesses in Kosovo and companies hiring remotely.",
   body=art_section([("scope","Define your scope"),("platform","Choose the platform"),("portfolio","Check portfolios"),("questions","Questions to ask"),("agreement","Agree on terms"),("brief","Brief template"),("quotes","Compare quotes"),("red-flags","Red flags"),("handover","Handover"),("remote","Hiring from abroad"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"How to hire a web developer in Kosovo")],
-  ld_nodes=article_ld(p,"How to Hire a Web Developer in Kosovo (Checklist)","A checklist for hiring a web developer in Kosovo.",modified=UPD)+[faq_ld(SITE+p,faq)],
+  ld_nodes=article_ld(p,"How to Hire a Web Developer in Kosovo: A Checklist","A checklist for hiring a web developer in Kosovo.",modified=UPD)+[faq_ld(SITE+p,faq)],
   og_type="article", meta_line=META+UPD_LINE,
   image_alt="Five-step checklist for hiring a web developer in Kosovo: define scope, choose the platform, check portfolios, ask questions, agree on terms"))
 
@@ -427,13 +440,13 @@ inner=f'''<p class="answer">Hiring a web developer in Kosovo gives you a custom,
 <p>I'm a <a href="/">web developer in Prishtina</a> building custom websites, <a href="/wordpress-developer-kosovo/">WordPress sites</a> and <a href="/services/woocommerce-development/">WooCommerce stores</a> for businesses in Kosovo and teams abroad. If you'd like a quote, <a href="mailto:lekecermjani@gmail.com">send me your brief</a>.</p>
 <h2 id="faq">FAQ</h2>
 {faq_html(faq)}'''
-posts.insert(0, dict(path=p,title="Why Hire a Web Developer in Kosovo? 8 Benefits",
+posts.insert(0, dict(path=p,title="Why Hire a Web Developer in Kosovo? 8 Business Benefits",
   desc="Why hire a web developer, and why in Kosovo? Time-zone overlap, euro invoicing, English and Albanian, competitive rates and more, explained for businesses.",
   eyebrow="Blog", h1="Why hire a web developer in Kosovo.",
   lede="What a professional developer adds over a template, and the benefits of working with one in Kosovo, for local businesses and companies abroad.",
   body=art_section([("why-developer","Why hire a developer"),("benefits","8 benefits"),("experience","My experience"),("compare","Freelancer, agency or in-house"),("when","When you may not need one"),("next","What to do next"),("faq","FAQ")],inner),
   crumbs=[("/","Home"),("/blog/","Blog"),(p,"Why hire a web developer in Kosovo")],
-  ld_nodes=article_ld(p,"Why Hire a Web Developer in Kosovo? 8 Benefits","The benefits of hiring a web developer, and of working with one based in Kosovo.",date=D_DATE,modified=UPD)+[faq_ld(SITE+p,faq)],
+  ld_nodes=article_ld(p,"Why Hire a Web Developer in Kosovo? 8 Business Benefits","The benefits of hiring a web developer, and of working with one based in Kosovo.",date=D_DATE,modified=UPD)+[faq_ld(SITE+p,faq)],
   og_type="article", meta_line=f'By <a href="/" style="color:inherit">Leke Cermjani</a> · Published <time datetime="{D_DATE}">{D_LABEL}</time>'+UPD_LINE,
   image_alt="Eight benefits of hiring a web developer in Kosovo, from time-zone overlap and euro invoicing to English and Albanian"))
 
@@ -913,7 +926,7 @@ body=f'''
       <p class="blog-cta">Need help with a project rather than an article? See my <a href="/services/">WordPress development services</a> or <a href="mailto:lekecermjani@gmail.com">send me a brief</a>.</p>
     </div>
   </section>'''
-index=dict(path=p,title="WordPress Development Blog | Leke Cermjani",
+index=dict(path=p,title="WordPress Development Blog and Guides | Leke Cermjani",
   desc="Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.",
   eyebrow="Blog", h1="Notes on WordPress development.",
   lede="Practical guides on custom themes, ACF, WooCommerce, site speed and hiring a web developer in Kosovo, written from real project work.",

@@ -6,7 +6,7 @@ import { loadAnalytics, readChoice, saveChoice, stopAnalytics, subscribeChoice, 
 const TEXT = {
   en: {
     label: "Cookie choice",
-    body: "May I use Google Analytics cookies to see how visitors use this site? They stay off unless you accept.",
+    body: "May I use Google Analytics cookies? They stay off unless you accept.",
     more: "How Google uses this data",
     accept: "Accept",
     decline: "Decline",
@@ -14,7 +14,7 @@ const TEXT = {
   },
   sq: {
     label: "Zgjedhja për cookies",
-    body: "A mund të përdor cookies të Google Analytics për të parë si përdoret kjo faqe? Ato mbeten të fikura nëse nuk pranon.",
+    body: "A mund të përdor cookies të Google Analytics? Mbeten të fikura nëse nuk pranon.",
     more: "Si i përdor Google këto të dhëna",
     accept: "Prano",
     decline: "Refuzo",

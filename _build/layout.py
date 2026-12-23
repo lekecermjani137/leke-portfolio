@@ -114,7 +114,7 @@ NAV = {
 }
 FOOT = {
  "en": ("Web developer in Kosovo · WordPress, Prishtina", [("/services/","Services"),("/wordpress-developer-kosovo/","WordPress developer Kosovo"),("/blog/","Blog"),("/#contact","Contact")]),
- "sq": ("Web developer në Kosovë · WordPress, Prishtinë", [("/sq/#services","Shërbimet"),("/sq/sa-kushton-nje-faqe-interneti-ne-kosove/","Çmimet"),("/sq/#faq","Pyetje"),("/sq/#contact","Kontakt"),("/","English")]),
+ "sq": ("Web developer në Kosovë · WordPress, Prishtinë", [("/sq/krijimi-i-faqeve-te-internetit/","Faqe interneti"),("/sq/zhvillues-wordpress-kosove/","WordPress"),("/sq/dyqan-online/","Dyqan online"),("/sq/sa-kushton-nje-faqe-interneti-ne-kosove/","Çmimet"),("/sq/#faq","Pyetje"),("/sq/#contact","Kontakt"),("/","English")]),
 }
 
 # Interface text around the page content
@@ -123,6 +123,23 @@ UI = {
             email="Send an email", call="Call", work="See my work", work_url="/#work", social="Social profiles"),
  "sq": dict(skip="Kalo te përmbajtja", home="/sq/", home_label="leke.dev, Leke Cermjani, kryefaqja", menu="Hap menynë", cta="Keni një projekt në mendje? <em>Le të flasim.</em>",
             email="Dërgo email", call="Telefono", work="Shiko punët e mia", work_url="/sq/#work", social="Profilet sociale"),
+}
+
+BRIEF = {
+ "en": """<form class="brief" aria-label="Describe your project">
+        <label>Name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+        <label>What do you need?<select name="type"><option>Custom WordPress theme</option><option>Figma to WordPress</option><option>WooCommerce store</option><option>Fixes to an existing site</option><option>Something else</option></select></label>
+        <label class="full">Message<textarea name="message" rows="4" maxlength="1200" placeholder="What the site is for, pages you need, deadline…" required></textarea></label>
+        <div class="full brief-send"><button class="btn solid" type="submit" value="whatsapp">Send with WhatsApp</button><button class="btn ghost" type="submit" value="email">Send by email</button></div>
+        <p class="full">Opens WhatsApp or your email app with the message ready. Nothing is stored on this site.</p>
+      </form>""",
+ "sq": """<form class="brief" aria-label="Përshkruani projektin">
+        <label>Emri<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+        <label>Çfarë ju duhet?<select name="type"><option>Faqe e thjeshtë</option><option>Faqe me WordPress</option><option>Dyqan online</option><option>Rregullim i faqes ekzistuese</option><option>Diçka tjetër</option></select></label>
+        <label class="full">Përshkrimi<textarea name="message" rows="4" maxlength="1200" placeholder="Çfarë bën biznesi, sa faqe ju duhen, afati…" required></textarea></label>
+        <div class="full brief-send"><button class="btn solid" type="submit" value="whatsapp">Dërgo me WhatsApp</button><button class="btn ghost" type="submit" value="email">Dërgo me email</button></div>
+        <p class="full">Hap WhatsApp-in ose emailin tuaj me mesazhin gati. Kjo faqe nuk ruan asgjë.</p>
+      </form>""",
 }
 
 def esc(s): return H.escape(s, quote=True)
@@ -144,13 +161,14 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
     fig = ""
     if image_alt and hero_fig:
         sl = img_slug(path)
-        fig = (f'<figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/{sl}.webp">'
+        fig = (f'<figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/{sl}-720.webp 720w, /images/og/{sl}.webp 1200w" sizes="(max-width:940px) calc(100vw - 44px), 900px">'
                f'<img src="/images/og/{sl}.jpg" alt="{esc(image_alt)}" width="1200" height="630" decoding="async"></picture></figure>')
     alt = ""
     if alternates:
         for hl,u in alternates: alt += f'<link rel="alternate" hreflang="{hl}" href="{SITE+u}">\n'
     nav = "\n".join(f'        <li><a href="{u}">{n}</a></li>' for u,n in NAV[lang])
-    lang_link = '<li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>' if lang=="en" else '<li class="lang"><a href="/" hreflang="en" lang="en">EN</a></li>'
+    other = dict(alternates or []).get("sq" if lang=="en" else "en")  # the same page in the other language, if there is one
+    lang_link = '<li class="lang"><a href="%s" hreflang="sq" lang="sq">SQ</a></li>' % (other or "/sq/") if lang=="en" else '<li class="lang"><a href="%s" hreflang="en" lang="en">EN</a></li>' % (other or "/")
     ft, flinks = FOOT[lang]
     fnav = "".join(f'<a href="{u}">{n}</a>' for u,n in flinks)
     social = f'<nav aria-label="{t["social"]}" class="social">' + "".join(
@@ -161,6 +179,8 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
                 n.setdefault("speakable", {"@type": "SpeakableSpecification", "cssSelector": [".prose .answer"]})
     graph = {"@context":"https://schema.org","@graph":[breadcrumb_ld(crumbs)]+ld_nodes+site_nodes()}
     cta = ""
+    # The project form goes on service pages and Albanian pages; posts keep the buttons only.
+    brief = "\n      " + BRIEF[lang] if not path.startswith("/blog/") else ""
     if ctas:
         cta = f'''
   <section class="sec contact cta-band">
@@ -168,9 +188,10 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
       <h2>{t["cta"]}</h2>
       <div class="contact-row">
         <a class="btn solid" href="mailto:lekecermjani@gmail.com">{t["email"]}</a>
+        <a class="btn ghost" href="https://wa.me/38345665669" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn ghost" href="tel:+38345665669">{t["call"]} +383 45 665 669</a>
         <a class="btn ghost" href="{t["work_url"]}">{t["work"]}</a>
-      </div>
+      </div>{brief}
     </div>
   </section>'''
     return f'''<!DOCTYPE html>
@@ -213,7 +234,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="{t["home"]}" class="mono" aria-label="{t["home_label"]}"><img class="logo-full" src="/images/logo-full.webp" alt="" width="330" height="256"></a>
+    <a href="{t["home"]}" class="mono" aria-label="{t["home_label"]}"><img class="logo-full" src="/images/logo-nav.webp" alt="" width="216" height="168"></a>
     <nav aria-label="Main">
       <ul id="menu">
 {nav}

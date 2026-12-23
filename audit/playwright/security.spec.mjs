@@ -181,3 +181,23 @@ test("CSP blocks other scripts from Google's tag host", async ({ page, context }
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => window.__gaLoaded ?? null)).toBeNull();
 });
+
+// The project form has no server: it only opens WhatsApp or the email app with the text filled in.
+test("project form opens WhatsApp with the message and sends nothing itself", async ({ page, context }) => {
+  await context.route("https://wa.me/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
+  for (const path of ["/", "/sq/", "/sq/dyqan-online/"]) {
+    await page.goto(BASE + path, { waitUntil: "networkidle" });
+    const posts = [];
+    page.on("request", (r) => r.method() === "POST" && new URL(r.url()).pathname !== "/cdn-cgi/rum" && posts.push(r.url()));
+    await page.locator('.brief [name="name"]').fill("Test & Co");
+    await page.locator('.brief [name="message"]').fill("Përshëndetje ë ç");
+    const [popup] = await Promise.all([context.waitForEvent("page"), page.locator('.brief button[value="whatsapp"]').click()]);
+    const url = new URL(popup.url() === "about:blank" ? await popup.waitForURL(/wa\.me/).then(() => popup.url()) : popup.url());
+    expect(url.origin + url.pathname).toBe("https://wa.me/38345665669");
+    expect(url.searchParams.get("text")).toContain("Test & Co");
+    expect(url.searchParams.get("text")).toContain("Përshëndetje ë ç");
+    expect(posts).toEqual([]);
+    expect(await page.evaluate(() => window.__cspViolations)).toEqual([]);
+    await popup.close();
+  }
+});

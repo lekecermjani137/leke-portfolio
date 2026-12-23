@@ -111,6 +111,12 @@ IMAGES = {
  "services-figma-to-wordpress": ("Service", "Figma &amp; Adobe XD to <em>WordPress</em>.", devices(), "Responsive, pixel-accurate, editable"),
  "sq-sa-kushton-nje-faqe-interneti-ne-kosove": ("Udhëzues", "Sa kushton një faqe <em>interneti</em> në Kosovë?",
     '<div class="metrics"><div><b>200 €</b><strong>Faqe e thjeshtë</strong><span>nga rreth</span></div><div><b>500 €</b><strong>Faqe WordPress</strong><span>nga rreth</span></div><div><b>1.000 €</b><strong>Dyqan online</strong><span>nga rreth</span></div></div>', "Çmime fillestare"),
+ "sq-krijimi-i-faqeve-te-internetit": ("Shërbim", "Krijimi i faqeve të <em>internetit</em>.",
+    flow([("Biseda", "Biznesi, faqet, afati"), ("Oferta", "Çmim fiks me afat"), ("Ndërtimi", "Për telefon dhe kompjuter"), ("Prova", "Komentet tuaja"), ("Lansimi", "Në domainin tuaj")]), "Prishtinë, Kosovë"),
+ "sq-zhvillues-wordpress-kosove": ("Shërbim", "Zhvillues <em>WordPress</em> në Kosovë.",
+    grid(["Tema me porosi", "Nga Figma në WordPress", "Përmbajtje me ACF", "Dyqane WooCommerce", "Core Web Vitals", "SEO teknike"]), "Leke Cermjani &middot; Prishtinë"),
+ "sq-dyqan-online": ("Shërbim", "Dyqan online me <em>WooCommerce</em>.",
+    flow([("Katalogu", "Kategori dhe filtra"), ("Produkti", "Foto, çmim, variante"), ("Shporta", "Totale të qarta"), ("Porosia", "Hapa të shkurtër"), ("Dërgesa", "Zona dhe tarifa")]), "Nga katalogu te dërgesa"),
  "services": ("Services", "WordPress development <em>services</em>.",
     grid(["Custom WordPress themes", "WooCommerce stores", "Figma &amp; Adobe XD to WordPress", "WordPress developer in Kosovo", "ACF flexible content &amp; blocks", "Speed &amp; technical SEO"]), "Leke Cermjani &middot; web developer"),
  "blog": ("Blog", "Notes on WordPress <em>development</em>.",
@@ -144,9 +150,12 @@ def render(slug, kicker, title, inner, right):
         jpg = os.path.join(OUT, slug + ".jpg"); webp = os.path.join(OUT, slug + ".webp")
         subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", jpg], check=True, capture_output=True)
         subprocess.run(["cwebp", "-quiet", "-q", "80", png, "-o", webp], check=True, capture_output=True)
+        subprocess.run(["cwebp", "-quiet", "-q", "78", "-resize", "720", "0", png, "-o", webp.replace(".webp", "-720.webp")], check=True, capture_output=True)
     return jpg
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for slug, args in IMAGES.items():
-        print(render(slug, *args))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as pool:
+        for path in pool.map(lambda kv: render(kv[0], *kv[1]), IMAGES.items()):
+            print(path)

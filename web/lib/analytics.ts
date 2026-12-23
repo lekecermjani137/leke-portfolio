@@ -69,6 +69,7 @@ export function trackContact(href: string) {
   if (!loaded) return;
   if (href.startsWith("mailto:")) gtag("event", "contact_email");
   else if (href.startsWith("tel:")) gtag("event", "contact_phone");
+  else if (href.startsWith("https://wa.me/")) gtag("event", "contact_whatsapp");
 }
 
 // Consent withdrawn: delete GA's cookies and reload, which is the only way to unload gtag.js.

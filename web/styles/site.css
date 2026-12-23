@@ -87,7 +87,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08;text
 p{text-wrap:pretty}
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 main{animation:pagein .7s var(--ease) both}
-@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* No opacity here: text that starts at opacity 0 is ignored for LCP. */
+@keyframes pagein{from{transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---------- scroll progress + back to top (added by Enhance) ---------- */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--gold),var(--gold-soft),var(--gold));transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
@@ -171,6 +172,7 @@ main{animation:pagein .7s var(--ease) both}
 
 @keyframes rise{to{transform:translateY(0)}}
 @keyframes fade{to{opacity:1}}
+@keyframes slideup{from{transform:translateY(22px)}to{transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes unveil{to{transform:translateY(-101%)}}
 @keyframes settle{to{transform:scale(1)}}
@@ -322,6 +324,17 @@ section{position:relative}
 .contact::before{content:"";position:absolute;width:50vw;height:50vw;left:-15vw;bottom:-25vw;border-radius:50%;background:radial-gradient(circle,rgba(237,192,106,.2),transparent 65%);filter:blur(40px);z-index:-1;animation:drift 20s ease-in-out infinite alternate}
 .contact h2{font-size:clamp(46px,8vw,124px);font-weight:500;letter-spacing:-.03em;line-height:.98}
 .contact h2 em{font-style:italic;color:var(--gold)}
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin-top:44px;padding:clamp(20px,3vw,32px);border:1px solid var(--line-d);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+.brief label{display:grid;gap:8px;font-size:15px;color:var(--mist)}
+.brief .full{grid-column:1/-1}
+.brief input,.brief select,.brief textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(237,192,106,.45);border-radius:10px;background:var(--g950);color:var(--cream);font:inherit;font-size:16px}
+.brief textarea{resize:vertical}
+.brief ::placeholder{color:var(--mist);opacity:.75}
+.brief :is(input,select,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.brief-send{display:flex;flex-wrap:wrap;gap:14px}
+.brief button{font-family:inherit;cursor:pointer}
+.brief p{margin:0;font-size:14px;color:var(--mist)}
+@media (max-width:640px){.brief{grid-template-columns:1fr}}
 .mail{display:inline-block;margin-top:46px;font-family:var(--serif);font-size:clamp(22px,3.4vw,42px);color:var(--gold-soft);text-decoration:none;position:relative;word-break:break-word}
 .mail::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);transform-origin:left;transform:scaleX(.25);transition:transform .6s var(--ease)}
 .mail:hover::after{transform:scaleX(1)}
@@ -342,9 +355,9 @@ footer nav.social a{border:1px solid var(--line-d);margin-right:6px}
 .page-hero{padding:clamp(150px,16vw,200px) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 92% 20%,var(--g600) 0%,var(--g700) 24%,var(--green) 60%,var(--g950) 100%)}
 .page-hero::before{width:44vw;height:44vw;right:-10vw;top:-12vw;background:radial-gradient(circle,rgba(237,192,106,.26),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
 .page-hero::after{width:30vw;height:30vw;left:-10vw;bottom:-12vw;background:radial-gradient(circle,rgba(45,126,74,.9),transparent 65%);animation:drift 22s ease-in-out infinite alternate-reverse}
-.page-hero h1{font-size:clamp(44px,7vw,96px);font-weight:500;letter-spacing:-.03em;line-height:1;max-width:15ch;animation:up 1s .1s var(--ease) both}
+.page-hero h1{font-size:clamp(44px,7vw,96px);font-weight:500;letter-spacing:-.03em;line-height:1;max-width:15ch;animation:slideup 1s .1s var(--ease) both}
 .page-hero .role{opacity:1;animation:up .8s var(--ease) both}
-.page-hero .lede{opacity:1;animation:up 1s .25s var(--ease) both;margin-bottom:30px}
+.page-hero .lede{opacity:1;animation:slideup 1s .25s var(--ease) both;margin-bottom:30px}
 .page-hero .meta-line{animation:up 1s .35s var(--ease) both}
 .crumbs{font-size:14px;color:var(--mist-2);margin:0 0 26px}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -494,7 +507,7 @@ footer nav.social a{border:1px solid var(--line-d);margin-right:6px}
 .consent-settings{background:var(--g950);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .consent-settings button{background:none;border:0;padding:8px 0;font:inherit;font-size:14px;color:var(--mist);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .consent-settings button:hover{color:var(--gold)}
-.consent{position:fixed;left:clamp(12px,3vw,32px);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(12px,3vw,32px));z-index:48;width:min(420px,calc(100vw - 24px));padding:20px 22px;border-radius:var(--radius);background:var(--g900);color:var(--cream);border:1px solid var(--line-d);box-shadow:var(--shadow);font-size:15px;line-height:1.55}
+.consent{position:fixed;left:clamp(12px,3vw,32px);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(12px,3vw,32px));z-index:48;width:min(420px,calc(100vw - 24px));padding:20px 22px;border-radius:var(--radius);background:var(--g900);color:var(--cream);border:1px solid var(--line-d);box-shadow:var(--shadow);font-size:14px;line-height:1.5}
 .consent p{margin:0 0 14px}
 .consent a{color:var(--gold-soft)}
 .consent div{display:flex;gap:10px}

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { trackContact } from "@/lib/analytics";
 
 /**
  * Page behaviour for the imported markup (menu, reveal-on-scroll, split headings,
@@ -69,10 +70,30 @@ export default function Enhance({ paths }: { paths: string[] }) {
       router.prefetch(url.pathname);
     }
 
+    // Project form: there is no server behind it. It opens WhatsApp or the visitor's
+    // email app with the message filled in, and nothing is sent or stored by this site.
+    function onSubmit(e: SubmitEvent) {
+      const form = e.target as HTMLFormElement;
+      if (!form.classList.contains("brief")) return;
+      e.preventDefault();
+      const data = new FormData(form);
+      const type = String(data.get("type"));
+      const text = `${data.get("name")}\n${type}\n\n${data.get("message")}`;
+      const byEmail = (e.submitter as HTMLButtonElement | null)?.value === "email";
+      const url = byEmail
+        ? `mailto:lekecermjani@gmail.com?subject=${encodeURIComponent(type)}&body=${encodeURIComponent(text)}`
+        : `https://wa.me/38345665669?text=${encodeURIComponent(text)}`;
+      trackContact(url);
+      if (byEmail) location.href = url;
+      else window.open(url, "_blank", "noopener");
+    }
+
+    document.addEventListener("submit", onSubmit);
     document.addEventListener("click", onClick);
     document.addEventListener("mouseover", onIntent, { passive: true });
     document.addEventListener("touchstart", onIntent, { passive: true });
     return () => {
+      document.removeEventListener("submit", onSubmit);
       document.removeEventListener("click", onClick);
       document.removeEventListener("mouseover", onIntent);
       document.removeEventListener("touchstart", onIntent);

@@ -135,21 +135,24 @@
     <xsl:param name="path"/>
     <xsl:choose>
       <xsl:when test="$path = '/'">Web Developer in Prishtina, Kosovo</xsl:when>
-      <xsl:when test="$path = '/blog/'">WordPress Development Blog</xsl:when>
+      <xsl:when test="$path = '/blog/'">WordPress Development Blog and Guides</xsl:when>
       <xsl:when test="$path = '/blog/acf-blocks-vs-flexible-content/'">ACF Blocks vs Flexible Content: Which Should You Use?</xsl:when>
       <xsl:when test="$path = '/blog/acf-flexible-content-guide/'">ACF Flexible Content Tutorial: Copy-Paste PHP Examples</xsl:when>
       <xsl:when test="$path = '/blog/custom-wordpress-theme-vs-page-builder/'">Custom WordPress Theme vs Page Builder: Which to Choose?</xsl:when>
       <xsl:when test="$path = '/blog/figma-to-wordpress-handoff-checklist/'">Figma to WordPress Handoff Checklist for Designers</xsl:when>
-      <xsl:when test="$path = '/blog/how-to-hire-a-web-developer-in-kosovo/'">How to Hire a Web Developer in Kosovo (Checklist)</xsl:when>
-      <xsl:when test="$path = '/blog/why-hire-a-web-developer-in-kosovo/'">Why Hire a Web Developer in Kosovo? 8 Benefits</xsl:when>
+      <xsl:when test="$path = '/blog/how-to-hire-a-web-developer-in-kosovo/'">How to Hire a Web Developer in Kosovo: A Checklist</xsl:when>
+      <xsl:when test="$path = '/blog/why-hire-a-web-developer-in-kosovo/'">Why Hire a Web Developer in Kosovo? 8 Business Benefits</xsl:when>
       <xsl:when test="$path = '/blog/woocommerce-checkout-customization/'">WooCommerce Checkout Customization: A Practical Guide</xsl:when>
       <xsl:when test="$path = '/blog/wordpress-core-web-vitals-checklist/'">WordPress Core Web Vitals Checklist: Fix LCP, INP, CLS</xsl:when>
       <xsl:when test="$path = '/services/'">WordPress Development Services</xsl:when>
       <xsl:when test="$path = '/services/custom-wordpress-theme-development/'">Custom WordPress Theme Developer for Hire</xsl:when>
-      <xsl:when test="$path = '/services/figma-to-wordpress/'">Figma to WordPress Development</xsl:when>
-      <xsl:when test="$path = '/services/woocommerce-development/'">WooCommerce Development</xsl:when>
+      <xsl:when test="$path = '/services/figma-to-wordpress/'">Figma to WordPress Development Service</xsl:when>
+      <xsl:when test="$path = '/services/woocommerce-development/'">WooCommerce Development Services</xsl:when>
       <xsl:when test="$path = '/sq/'">Web Developer në Kosovë</xsl:when>
+      <xsl:when test="$path = '/sq/dyqan-online/'">Krijimi i dyqanit online në Kosovë</xsl:when>
+      <xsl:when test="$path = '/sq/krijimi-i-faqeve-te-internetit/'">Krijimi i faqeve të internetit në Kosovë</xsl:when>
       <xsl:when test="$path = '/sq/sa-kushton-nje-faqe-interneti-ne-kosove/'">Sa kushton një faqe interneti në Kosovë?</xsl:when>
+      <xsl:when test="$path = '/sq/zhvillues-wordpress-kosove/'">Zhvillues WordPress në Kosovë</xsl:when>
       <xsl:when test="$path = '/wordpress-developer-kosovo/'">WordPress Developer in Kosovo</xsl:when>
       <xsl:otherwise><xsl:value-of select="$path"/></xsl:otherwise>
     </xsl:choose>

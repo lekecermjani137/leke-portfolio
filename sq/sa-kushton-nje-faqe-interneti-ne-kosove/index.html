@@ -234,7 +234,7 @@
 <a class="skip" href="#main">Kalo te përmbajtja</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="/sq/" class="mono" aria-label="leke.dev, Leke Cermjani, kryefaqja"><img class="logo-full" src="/images/logo-full.webp" alt="" width="330" height="256"></a>
+    <a href="/sq/" class="mono" aria-label="leke.dev, Leke Cermjani, kryefaqja"><img class="logo-full" src="/images/logo-nav.webp" alt="" width="216" height="168"></a>
     <nav aria-label="Main">
       <ul id="menu">
         <li><a href="/sq/#about">Rreth meje</a></li>
@@ -257,7 +257,7 @@
       <h1>Sa kushton një faqe interneti në Kosovë?</h1>
       <p class="lede">Çmime fillestare, çfarë i ndryshon ato dhe si të krahasoni ofertat para se të vendosni.</p>
       <p class="meta-line">Nga <a href="/sq/" style="color:inherit">Leke Cermjani</a> · Publikuar më <time datetime="2026-12-23">23 dhjetor 2026</time></p>
-      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/sq-sa-kushton-nje-faqe-interneti-ne-kosove.webp"><img src="/images/og/sq-sa-kushton-nje-faqe-interneti-ne-kosove.jpg" alt="Çmimet fillestare: faqe e thjeshtë nga rreth 200 euro, faqe WordPress nga rreth 500 euro, dyqan online nga rreth 1000 euro" width="1200" height="630" decoding="async"></picture></figure>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/sq-sa-kushton-nje-faqe-interneti-ne-kosove-720.webp 720w, /images/og/sq-sa-kushton-nje-faqe-interneti-ne-kosove.webp 1200w" sizes="(max-width:940px) calc(100vw - 44px), 900px"><img src="/images/og/sq-sa-kushton-nje-faqe-interneti-ne-kosove.jpg" alt="Çmimet fillestare: faqe e thjeshtë nga rreth 200 euro, faqe WordPress nga rreth 500 euro, dyqan online nga rreth 1000 euro" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
@@ -300,7 +300,7 @@
 <h3>Faqe biznesi me WordPress</h3>
 <p>Zgjidheni kur keni disa shërbime, doni faqe të veçantë për secilin ose planifikoni të shkruani blog. Ekipi juaj e ndryshon përmbajtjen vetë, pa pritur developerin.</p>
 <h3>Dyqan online</h3>
-<p>Ju duhet kur klientët do të porosisin drejtpërdrejt në faqe. Përpara se të nisni, mendoni për produktet, dërgesën, kthimet dhe mënyrat e pagesës, sepse këto përcaktojnë pjesën më të madhe të punës.</p>
+<p>Një <a href="/sq/dyqan-online/">dyqan online</a> ju duhet kur klientët do të porosisin drejtpërdrejt në faqe. Përpara se të nisni, mendoni për produktet, dërgesën, kthimet dhe mënyrat e pagesës, sepse këto përcaktojnë pjesën më të madhe të punës.</p>
 <h2 id="oferta">Si t'i krahasoni ofertat</h2>
 <p>Dy oferta me çmime të ndryshme mund të jenë për punë krejt të ndryshme. Bëni këto pyetje para se të nënshkruani:</p>
 <ol>
@@ -319,7 +319,7 @@
 <li>Tregoni dy ose tri faqe që ju pëlqejnë dhe shpjegoni pse.</li>
 <li>Mblidhni komentet nga ekipi dhe dërgojini bashkë, jo një nga një.</li>
 </ul>
-<p>Doni një shumë të saktë? <a href="mailto:lekecermjani@gmail.com">Më shkruani me pak fjalë çfarë ju duhet</a> dhe ju kthej ofertë me çmim fiks dhe afat. Mund të shihni edhe <a href="/sq/#work">punët e mia</a> dhe <a href="/sq/#services">shërbimet që ofroj</a>.</p>
+<p>Doni një shumë të saktë? <a href="mailto:lekecermjani@gmail.com">Më shkruani me pak fjalë çfarë ju duhet</a> dhe ju kthej ofertë me çmim fiks dhe afat. Mund të shihni edhe <a href="/sq/#work">punët e mia</a> dhe shërbimet: <a href="/sq/krijimi-i-faqeve-te-internetit/">krijimi i faqeve të internetit</a>, <a href="/sq/zhvillues-wordpress-kosove/">zhvillim WordPress</a> dhe <a href="/sq/dyqan-online/">dyqan online</a>.</p>
 <h2 id="faq">Pyetje të shpeshta</h2>
 <h3>Sa kushton një faqe e thjeshtë interneti?</h3>
 <p>Te unë, një faqe e thjeshtë prezantuese fillon nga rreth 200 €. Çmimi rritet kur duhen më shumë faqe, dizajn i veçantë ose funksione shtesë.</p>
@@ -341,16 +341,24 @@
       <h2>Keni një projekt në mendje? <em>Le të flasim.</em></h2>
       <div class="contact-row">
         <a class="btn solid" href="mailto:lekecermjani@gmail.com">Dërgo email</a>
+        <a class="btn ghost" href="https://wa.me/38345665669" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn ghost" href="tel:+38345665669">Telefono +383 45 665 669</a>
         <a class="btn ghost" href="/sq/#work">Shiko punët e mia</a>
       </div>
+      <form class="brief" aria-label="Përshkruani projektin">
+        <label>Emri<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+        <label>Çfarë ju duhet?<select name="type"><option>Faqe e thjeshtë</option><option>Faqe me WordPress</option><option>Dyqan online</option><option>Rregullim i faqes ekzistuese</option><option>Diçka tjetër</option></select></label>
+        <label class="full">Përshkrimi<textarea name="message" rows="4" maxlength="1200" placeholder="Çfarë bën biznesi, sa faqe ju duhen, afati…" required></textarea></label>
+        <div class="full brief-send"><button class="btn solid" type="submit" value="whatsapp">Dërgo me WhatsApp</button><button class="btn ghost" type="submit" value="email">Dërgo me email</button></div>
+        <p class="full">Hap WhatsApp-in ose emailin tuaj me mesazhin gati. Kjo faqe nuk ruan asgjë.</p>
+      </form>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Leke Cermjani</span><span>Web developer në Kosovë · WordPress, Prishtinë</span>
-    <nav aria-label="Footer"><a href="/sq/#services">Shërbimet</a><a href="/sq/sa-kushton-nje-faqe-interneti-ne-kosove/">Çmimet</a><a href="/sq/#faq">Pyetje</a><a href="/sq/#contact">Kontakt</a><a href="/">English</a></nav><nav aria-label="Profilet sociale" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://github.com/lekecermjani137" rel="me noopener">GitHub</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
+    <nav aria-label="Footer"><a href="/sq/krijimi-i-faqeve-te-internetit/">Faqe interneti</a><a href="/sq/zhvillues-wordpress-kosove/">WordPress</a><a href="/sq/dyqan-online/">Dyqan online</a><a href="/sq/sa-kushton-nje-faqe-interneti-ne-kosove/">Çmimet</a><a href="/sq/#faq">Pyetje</a><a href="/sq/#contact">Kontakt</a><a href="/">English</a></nav><nav aria-label="Profilet sociale" class="social"><a href="https://www.linkedin.com/in/lekecermjani" rel="me noopener">LinkedIn</a><a href="https://github.com/lekecermjani137" rel="me noopener">GitHub</a><a href="https://www.facebook.com/lekecermjani/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/lekcermjani/" rel="me noopener">Instagram</a></nav></div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

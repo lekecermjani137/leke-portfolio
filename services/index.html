@@ -184,7 +184,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="/" class="mono" aria-label="leke.dev, Leke Cermjani, home"><img class="logo-full" src="/images/logo-full.webp" alt="" width="330" height="256"></a>
+    <a href="/" class="mono" aria-label="leke.dev, Leke Cermjani, home"><img class="logo-full" src="/images/logo-nav.webp" alt="" width="216" height="168"></a>
     <nav aria-label="Main">
       <ul id="menu">
         <li><a href="/#about">About</a></li>
@@ -208,7 +208,7 @@
       <h1>WordPress development services.</h1>
       <p class="lede">Custom themes, WooCommerce stores and design-to-code builds, from a web developer in Prishtina, Kosovo.</p>
       <p class="meta-line">By <a href="/" style="color:inherit">Leke Cermjani</a> · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
-      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/services.webp"><img src="/images/og/services.jpg" alt="Four WordPress services by Leke Cermjani: custom themes, WooCommerce, Figma to WordPress and local development in Kosovo" width="1200" height="630" decoding="async"></picture></figure>
+      <figure class="hero-fig"><picture><source type="image/webp" srcset="/images/og/services-720.webp 720w, /images/og/services.webp 1200w" sizes="(max-width:940px) calc(100vw - 44px), 900px"><img src="/images/og/services.jpg" alt="Four WordPress services by Leke Cermjani: custom themes, WooCommerce, Figma to WordPress and local development in Kosovo" width="1200" height="630" decoding="async"></picture></figure>
     </div>
   </section>
 
@@ -281,9 +281,17 @@
       <h2>Have a site in mind? <em>Let’s talk.</em></h2>
       <div class="contact-row">
         <a class="btn solid" href="mailto:lekecermjani@gmail.com">Send an email</a>
+        <a class="btn ghost" href="https://wa.me/38345665669" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn ghost" href="tel:+38345665669">Call +383 45 665 669</a>
         <a class="btn ghost" href="/#work">See my work</a>
       </div>
+      <form class="brief" aria-label="Describe your project">
+        <label>Name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+        <label>What do you need?<select name="type"><option>Custom WordPress theme</option><option>Figma to WordPress</option><option>WooCommerce store</option><option>Fixes to an existing site</option><option>Something else</option></select></label>
+        <label class="full">Message<textarea name="message" rows="4" maxlength="1200" placeholder="What the site is for, pages you need, deadline…" required></textarea></label>
+        <div class="full brief-send"><button class="btn solid" type="submit" value="whatsapp">Send with WhatsApp</button><button class="btn ghost" type="submit" value="email">Send by email</button></div>
+        <p class="full">Opens WhatsApp or your email app with the message ready. Nothing is stored on this site.</p>
+      </form>
     </div>
   </section>
 </main>
