@@ -21,7 +21,7 @@
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
         <link rel="stylesheet" href="/assets/fonts/fonts.css"/>
         <style>
-          :root{--noir:#111;--charcoal:#1a1a1a;--ivory:#F8F5EF;--muted:rgba(248,245,239,.62);--line:rgba(232,214,179,.16);--gold:#C9A84C;--champagne:#E8D6B3}
+          :root{--noir:#001306;--charcoal:#001B08;--ivory:#EDFAF2;--muted:rgba(237,250,242,.68);--line:rgba(237,192,106,.2);--gold:#EDC06A;--champagne:#F9D58A}
           *{box-sizing:border-box}
           html{background:var(--noir)}
           body{margin:0;color:var(--ivory);font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}

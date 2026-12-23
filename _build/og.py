@@ -1,10 +1,11 @@
 """Renders the per-page images in /images/og/ (1200x630, used in the page hero and as og:image).
 Run: python3 _build/og.py   (needs Google Chrome, sips and cwebp)"""
 import os, subprocess, tempfile, html as H
+from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "images", "og")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-FONTS = "file://" + os.path.join(ROOT, "assets", "fonts")
+FONTS = "file://" + quote(os.path.join(ROOT, "assets", "fonts"))  # the path can contain spaces
 
 CSS = f"""
 @font-face{{font-family:PF;src:url({FONTS}/playfair-display-normal-latin.woff2) format('woff2');font-weight:400 700}}
@@ -12,54 +13,54 @@ CSS = f"""
 @font-face{{font-family:RB;src:url({FONTS}/roboto-normal-latin.woff2) format('woff2');font-weight:300 500}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{width:1200px;height:630px;overflow:hidden}}
-body{{background:radial-gradient(90% 120% at 100% 0%,#11513D,transparent 60%),#0B3D2E;color:#F6F3EA;font-family:RB,Arial,sans-serif;padding:56px 64px;position:relative}}
-body::before{{content:"";position:absolute;right:-220px;bottom:-320px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.16),transparent 62%)}}
-.k{{font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#D4AF37;margin-bottom:16px}}
+body{{background:radial-gradient(90% 120% at 100% 0%,#095531,transparent 60%),#001B08;color:#EDFAF2;font-family:RB,Arial,sans-serif;padding:56px 64px;position:relative}}
+body::before{{content:"";position:absolute;right:-220px;bottom:-320px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(237,192,106,.16),transparent 62%)}}
+.k{{font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#EDC06A;margin-bottom:16px}}
 h1{{font-family:PF,Georgia,serif;font-weight:500;font-size:50px;line-height:1.08;letter-spacing:-.01em;max-width:1000px}}
-h1 em{{color:#D4AF37;font-style:italic}}
-.foot{{position:absolute;left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;font-size:16px;color:rgba(246,243,234,.55)}}
-.foot b{{font-family:PF,serif;font-weight:500;color:#D4AF37;font-size:20px}}
+h1 em{{color:#EDC06A;font-style:italic}}
+.foot{{position:absolute;left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;font-size:16px;color:rgba(237,250,242,.55)}}
+.foot b{{font-family:PF,serif;font-weight:500;color:#EDC06A;font-size:20px}}
 .flow{{display:flex;gap:14px;margin-top:46px;align-items:stretch}}
-.flow div{{flex:1;border:1px solid rgba(212,175,55,.28);border-radius:10px;padding:20px 18px;position:relative;background:rgba(255,255,255,.02)}}
-.flow div+div::before{{content:"\\2192";position:absolute;left:-14px;top:50%;transform:translate(-50%,-50%);color:#D4AF37;font-size:20px}}
-.flow i{{display:block;font-style:normal;color:#D4AF37;font-size:15px;margin-bottom:8px}}
+.flow div{{flex:1;border:1px solid rgba(237,192,106,.28);border-radius:10px;padding:20px 18px;position:relative;background:rgba(255,255,255,.02)}}
+.flow div+div::before{{content:"\\2192";position:absolute;left:-14px;top:50%;transform:translate(-50%,-50%);color:#EDC06A;font-size:20px}}
+.flow i{{display:block;font-style:normal;color:#EDC06A;font-size:15px;margin-bottom:8px}}
 .flow b{{display:block;font-family:PF,serif;font-weight:500;font-size:24px;margin-bottom:8px}}
-.flow span{{font-size:15px;color:rgba(246,243,234,.7);line-height:1.4}}
+.flow span{{font-size:15px;color:rgba(237,250,242,.7);line-height:1.4}}
 table{{border-collapse:collapse;margin-top:34px;width:100%;font-size:19px}}
-th,td{{text-align:left;padding:11px 16px;border-bottom:1px solid rgba(212,175,55,.2)}}
-th{{color:#D4AF37;font-weight:500;font-size:16px;letter-spacing:.06em;text-transform:uppercase}}
-td:first-child{{color:rgba(246,243,234,.65)}}
+th,td{{text-align:left;padding:11px 16px;border-bottom:1px solid rgba(237,192,106,.2)}}
+th{{color:#EDC06A;font-weight:500;font-size:16px;letter-spacing:.06em;text-transform:uppercase}}
+td:first-child{{color:rgba(237,250,242,.65)}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin-top:36px;font-size:21px}}
-.grid div{{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid rgba(212,175,55,.16);padding-bottom:10px}}
-.grid em{{font-family:PF,serif;color:#D4AF37;font-style:normal;font-size:24px;min-width:28px}}
+.grid div{{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid rgba(237,192,106,.16);padding-bottom:10px}}
+.grid em{{font-family:PF,serif;color:#EDC06A;font-style:normal;font-size:24px;min-width:28px}}
 .metrics{{display:flex;gap:20px;margin-top:44px}}
-.metrics div{{flex:1;border:1px solid rgba(212,175,55,.3);border-radius:12px;padding:24px 26px}}
-.metrics b{{display:block;font-family:PF,serif;font-weight:500;font-size:64px;color:#D4AF37;line-height:1}}
+.metrics div{{flex:1;border:1px solid rgba(237,192,106,.3);border-radius:12px;padding:24px 26px}}
+.metrics b{{display:block;font-family:PF,serif;font-weight:500;font-size:64px;color:#EDC06A;line-height:1}}
 .metrics strong{{display:block;font-size:22px;font-weight:500;margin:14px 0 6px}}
-.metrics span{{font-size:16px;color:rgba(246,243,234,.7)}}
+.metrics span{{font-size:16px;color:rgba(237,250,242,.7)}}
 .tz{{margin-top:40px;position:relative}}
 .tz .row{{display:flex;align-items:center;height:56px}}
-.tz .lab{{width:250px;font-size:19px}}.tz .lab small{{display:block;font-size:14px;color:rgba(246,243,234,.55)}}
+.tz .lab{{width:250px;font-size:19px}}.tz .lab small{{display:block;font-size:14px;color:rgba(237,250,242,.55)}}
 .tz .track{{flex:1;position:relative;height:30px;border-radius:6px;background:rgba(255,255,255,.04)}}
-.tz .bar{{position:absolute;top:0;bottom:0;border-radius:6px;background:rgba(212,175,55,.35);border:1px solid #D4AF37}}
-.tz .bar.me{{background:#D4AF37}}
-.tz .axis{{display:flex;margin-left:250px;justify-content:space-between;font-size:14px;color:rgba(246,243,234,.5);margin-top:6px}}
+.tz .bar{{position:absolute;top:0;bottom:0;border-radius:6px;background:rgba(237,192,106,.35);border:1px solid #EDC06A}}
+.tz .bar.me{{background:#EDC06A}}
+.tz .axis{{display:flex;margin-left:250px;justify-content:space-between;font-size:14px;color:rgba(237,250,242,.5);margin-top:6px}}
 .stack{{display:flex;gap:40px;margin-top:34px;align-items:flex-start}}
-.page{{width:300px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:14px;display:grid;gap:10px}}
-.page div{{border-radius:6px;padding:12px 14px;font-size:16px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4)}}
-.page div.h{{height:86px;background:rgba(212,175,55,.28)}}
-.page div small{{display:block;color:rgba(246,243,234,.6);font-size:13px;margin-top:4px}}
-.note{{flex:1;font-size:20px;line-height:1.55;color:rgba(246,243,234,.82)}}
-.note code{{font-family:Menlo,monospace;font-size:17px;color:#E8CF7E}}
+.page{{width:300px;border:1px solid rgba(237,192,106,.35);border-radius:10px;padding:14px;display:grid;gap:10px}}
+.page div{{border-radius:6px;padding:12px 14px;font-size:16px;background:rgba(237,192,106,.12);border:1px solid rgba(237,192,106,.4)}}
+.page div.h{{height:86px;background:rgba(237,192,106,.28)}}
+.page div small{{display:block;color:rgba(237,250,242,.6);font-size:13px;margin-top:4px}}
+.note{{flex:1;font-size:20px;line-height:1.55;color:rgba(237,250,242,.82)}}
+.note code{{font-family:Menlo,monospace;font-size:17px;color:#F9D58A}}
 .cols{{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}}
-.cols div{{border:1px solid rgba(212,175,55,.3);border-radius:12px;padding:22px 24px}}
-.cols b{{font-family:PF,serif;font-weight:500;font-size:28px;color:#D4AF37}}
-.cols ul{{list-style:none;margin-top:12px;font-size:18px;line-height:1.7;color:rgba(246,243,234,.82)}}
-.cols li::before{{content:"\\2014  ";color:#D4AF37}}
+.cols div{{border:1px solid rgba(237,192,106,.3);border-radius:12px;padding:22px 24px}}
+.cols b{{font-family:PF,serif;font-weight:500;font-size:28px;color:#EDC06A}}
+.cols ul{{list-style:none;margin-top:12px;font-size:18px;line-height:1.7;color:rgba(237,250,242,.82)}}
+.cols li::before{{content:"\\2014  ";color:#EDC06A}}
 .devices{{display:flex;gap:26px;align-items:flex-end;margin-top:40px}}
-.dev{{border:2px solid rgba(212,175,55,.5);border-radius:10px;padding:10px;display:grid;gap:7px;align-content:start}}
-.dev div{{border-radius:4px;background:rgba(212,175,55,.22)}}
-.dev p{{font-size:14px;color:rgba(246,243,234,.6);margin-top:4px;text-align:center}}
+.dev{{border:2px solid rgba(237,192,106,.5);border-radius:10px;padding:10px;display:grid;gap:7px;align-content:start}}
+.dev div{{border-radius:4px;background:rgba(237,192,106,.22)}}
+.dev p{{font-size:14px;color:rgba(237,250,242,.6);margin-top:4px;text-align:center}}
 """
 
 def foot(right):
@@ -93,7 +94,7 @@ def devices():
         return f'<div><div class="dev" style="width:{w}px;height:{h}px;grid-template-columns:repeat({n},1fr)">{blocks}</div><p>{label}</p></div>'
     return ('<div class="devices">'
             + '<div class="cols" style="margin:0;grid-template-columns:1fr;width:300px"><div><b>Figma</b><ul><li>Frames per breakpoint</li><li>Styles &amp; components</li><li>Exported assets</li></ul></div></div>'
-            + '<div style="font-size:40px;color:#D4AF37;align-self:center">&rarr;</div>'
+            + '<div style="font-size:40px;color:#EDC06A;align-self:center">&rarr;</div>'
             + dev(380, 250, [(60, 2), (90, 1), (90, 1), (40, 2)], "Desktop")
             + dev(190, 250, [(50, 1), (70, 1), (60, 1), (30, 1)], "Tablet")
             + dev(110, 200, [(40, 1), (55, 1), (55, 1), (20, 1)], "Mobile")

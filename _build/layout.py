@@ -174,7 +174,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 <meta name="description" content="{esc(desc)}">
 <meta name="author" content="Leke Cermjani">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0B3D2E">
+<meta name="theme-color" content="#001B08">
 <link rel="canonical" href="{url}">
 {alt}<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
