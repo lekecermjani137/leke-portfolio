@@ -112,15 +112,72 @@ test("no source maps in the deployed bundle", async ({ page, request }) => {
   }
 });
 
-test("no tracking cookies and no Google requests, even after interaction", async ({ page, context }) => {
+// Google Analytics must stay off until the visitor accepts. Google's hosts are stubbed here,
+// so the tests never send hits to the real GA property.
+const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com/;
+async function stubGoogle(context) {
+  const hits = [];
+  await context.route(GOOGLE, (route) => {
+    hits.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: "text/javascript", body: 'document.cookie = "_ga=test; path=/"; window.__gaLoaded = 1;' });
+  });
+  return hits;
+}
+
+test("no tracking cookies and no Google requests before consent, even after interaction", async ({ page, context }) => {
   const thirdParty = [];
   page.on("request", (r) => {
     const host = new URL(r.url()).host;
     if (host !== new URL(BASE).host && host !== "static.cloudflareinsights.com" && host !== "cloudflareinsights.com") thirdParty.push(host);
   });
+  await stubGoogle(context);
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await expect(page.locator(".consent")).toBeVisible();
   await page.mouse.wheel(0, 800);
   await page.waitForTimeout(4500);
   expect(await context.cookies()).toEqual([]);
   expect([...new Set(thirdParty)]).toEqual([]);
+});
+
+test("declining keeps analytics off and is remembered", async ({ page, context }) => {
+  const hits = await stubGoogle(context);
+  await page.goto(BASE + "/sq/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Refuzo" }).click();
+  await expect(page.locator(".consent")).toHaveCount(0);
+  await page.goto(BASE + "/blog/", { waitUntil: "networkidle" });
+  await expect(page.locator(".consent")).toHaveCount(0);
+  expect(hits).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+});
+
+test("accepting loads gtag.js under the CSP; withdrawing removes it and its cookies", async ({ page, context }) => {
+  const hits = await stubGoogle(context);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Accept" }).click();
+  await page.waitForFunction(() => window.__gaLoaded === 1);
+  await expect(page.locator(".consent")).toHaveCount(0);
+  expect(await page.evaluate(() => window.__cspViolations)).toEqual([]);
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.__gaLoaded === 1);
+  expect(hits.length).toBe(2);
+
+  await page.getByRole("button", { name: "Cookie settings" }).click();
+  await Promise.all([page.waitForEvent("load"), page.getByRole("button", { name: "Decline" }).click()]);
+  await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(() => window.__gaLoaded ?? null)).toBeNull();
+  expect(await context.cookies()).toEqual([]);
+  expect(hits.length).toBe(2);
+});
+
+test("CSP blocks other scripts from Google's tag host", async ({ page, context }) => {
+  await stubGoogle(context);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    const s = document.createElement("script");
+    s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TEST";
+    document.head.appendChild(s);
+  });
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.__gaLoaded ?? null)).toBeNull();
 });

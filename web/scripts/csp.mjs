@@ -16,20 +16,22 @@ import { join } from "node:path";
 const OUT = join(import.meta.dirname, "..", "out");
 
 // Third parties the pages legitimately load. Keep this list short and explicit.
-// (Google Analytics was removed 12/17/2026: it set cookies without consent. Visits are
-// counted by Cloudflare Web Analytics, which is cookieless.)
+// Google Analytics only loads after the visitor accepts it (components/Consent.tsx). Its script
+// source is limited to the gtag.js path, so other scripts on that host (GTM containers) stay blocked.
+const GA_SCRIPT = ["https://www.googletagmanager.com/gtag/js"];
+const GA_BEACON = ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"];
 const CF_INSIGHTS_SCRIPT = ["https://static.cloudflareinsights.com"]; // auto-injected by Cloudflare Web Analytics
 const CF_INSIGHTS_BEACON = ["https://cloudflareinsights.com"];
 
 function policy(hashes) {
   return [
     "default-src 'self'",
-    `script-src 'self' ${hashes.map((h) => `'sha256-${h}'`).join(" ")} ${CF_INSIGHTS_SCRIPT.join(" ")}`,
+    `script-src 'self' ${hashes.map((h) => `'sha256-${h}'`).join(" ")} ${[...CF_INSIGHTS_SCRIPT, ...GA_SCRIPT].join(" ")}`,
     // Inline <style> comes from Next's experimental inlineCss; styles can't run code.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com",
     "font-src 'self'",
-    `connect-src 'self' ${CF_INSIGHTS_BEACON.join(" ")}`,
+    `connect-src 'self' ${[...CF_INSIGHTS_BEACON, ...GA_BEACON].join(" ")}`,
     "manifest-src 'self'",
     "media-src 'self'",
     "frame-src 'none'",
