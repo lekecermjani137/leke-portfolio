@@ -29,7 +29,6 @@
           .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
           header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
           .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
-          .brand span{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px;letter-spacing:0;text-transform:none}
           h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
           h1 em{color:var(--gold)}
           .lede{color:var(--muted);max-width:640px;margin:0}
@@ -63,7 +62,7 @@
       <body>
         <header>
           <div class="wrap">
-            <a class="brand" href="/"><span>LC</span>leke.dev</a>
+            <a class="brand" href="/" aria-label="leke.dev"><img src="/images/logo-mark.webp" alt="" width="79" height="38"/><img src="/images/logo-word.webp" alt="" width="117" height="18"/></a>
             <h1>Site<em>map</em></h1>
             <p class="lede">Every page on leke.dev, with its language versions and last update. This is the XML sitemap search engines read, shown here in a readable form.</p>
             <div class="stats">

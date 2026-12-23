@@ -194,7 +194,7 @@ export default function Enhance({ paths }: { paths: string[] }) {
       });
 
       // Magnetic buttons
-      document.querySelectorAll<HTMLElement>(".btn, .mono").forEach((b) => {
+      document.querySelectorAll<HTMLElement>(".btn").forEach((b) => {
         const move = (e: PointerEvent) => {
           const r = b.getBoundingClientRect();
           const x = (e.clientX - r.left - r.width / 2) * 0.22;

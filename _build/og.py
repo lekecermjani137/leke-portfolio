@@ -7,6 +7,8 @@ OUT = os.path.join(ROOT, "images", "og")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FONTS = "file://" + quote(os.path.join(ROOT, "assets", "fonts"))  # the path can contain spaces
 
+IMGS = "file://" + quote(os.path.join(ROOT, "images"))
+
 CSS = f"""
 @font-face{{font-family:PF;src:url({FONTS}/playfair-display-normal-latin.woff2) format('woff2');font-weight:400 700}}
 @font-face{{font-family:PF;font-style:italic;src:url({FONTS}/playfair-display-italic-latin.woff2) format('woff2');font-weight:400 500}}
@@ -19,7 +21,7 @@ body::before{{content:"";position:absolute;right:-220px;bottom:-320px;width:760p
 h1{{font-family:PF,Georgia,serif;font-weight:500;font-size:50px;line-height:1.08;letter-spacing:-.01em;max-width:1000px}}
 h1 em{{color:#EDC06A;font-style:italic}}
 .foot{{position:absolute;left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;font-size:16px;color:rgba(237,250,242,.55)}}
-.foot b{{font-family:PF,serif;font-weight:500;color:#EDC06A;font-size:20px}}
+.foot{{align-items:center}}.foot .logo{{display:flex;align-items:center;gap:14px}}
 .flow{{display:flex;gap:14px;margin-top:46px;align-items:stretch}}
 .flow div{{flex:1;border:1px solid rgba(237,192,106,.28);border-radius:10px;padding:20px 18px;position:relative;background:rgba(255,255,255,.02)}}
 .flow div+div::before{{content:"\\2192";position:absolute;left:-14px;top:50%;transform:translate(-50%,-50%);color:#EDC06A;font-size:20px}}
@@ -64,7 +66,7 @@ td:first-child{{color:rgba(237,250,242,.65)}}
 """
 
 def foot(right):
-    return f'<div class="foot"><b>leke.dev</b><span>{right}</span></div>'
+    return f'<div class="foot"><span class="logo"><img src="{IMGS}/logo-mark.webp" height="44"><img src="{IMGS}/logo-word.webp" height="20"></span><span>{right}</span></div>'
 
 def flow(items):
     return '<div class="flow">' + "".join(f'<div><i>{i+1:02d}</i><b>{a}</b><span>{b}</span></div>' for i, (a, b) in enumerate(items)) + '</div>'
