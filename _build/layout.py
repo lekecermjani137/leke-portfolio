@@ -114,7 +114,15 @@ NAV = {
 }
 FOOT = {
  "en": ("Web developer in Kosovo · WordPress, Prishtina", [("/services/","Services"),("/wordpress-developer-kosovo/","WordPress developer Kosovo"),("/blog/","Blog"),("/#contact","Contact")]),
- "sq": ("Web developer në Kosovë · WordPress, Prishtinë", [("/sq/#services","Shërbimet"),("/sq/#faq","Pyetje"),("/sq/#contact","Kontakt"),("/","English")]),
+ "sq": ("Web developer në Kosovë · WordPress, Prishtinë", [("/sq/#services","Shërbimet"),("/sq/sa-kushton-nje-faqe-interneti-ne-kosove/","Çmimet"),("/sq/#faq","Pyetje"),("/sq/#contact","Kontakt"),("/","English")]),
+}
+
+# Interface text around the page content
+UI = {
+ "en": dict(skip="Skip to content", home="/", home_label="leke.dev, Leke Cermjani, home", menu="Open menu", cta="Have a site in mind? <em>Let’s talk.</em>",
+            email="Send an email", call="Call", work="See my work", work_url="/#work", social="Social profiles"),
+ "sq": dict(skip="Kalo te përmbajtja", home="/sq/", home_label="leke.dev, Leke Cermjani, kryefaqja", menu="Hap menynë", cta="Keni një projekt në mendje? <em>Le të flasim.</em>",
+            email="Dërgo email", call="Telefono", work="Shiko punët e mia", work_url="/sq/#work", social="Profilet sociale"),
 }
 
 def esc(s): return H.escape(s, quote=True)
@@ -131,7 +139,7 @@ def crumbs_html(items):
 
 def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="en",
          alternates=None, og_type="website", meta_line="", ctas=True, image_alt=None, hero_fig=True):
-    url = SITE + path
+    url = SITE + path; t = UI[lang]
     ogi = img_url(path) if image_alt else OGI
     fig = ""
     if image_alt and hero_fig:
@@ -145,7 +153,7 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
     lang_link = '<li class="lang"><a href="/sq/" hreflang="sq" lang="sq">SQ</a></li>' if lang=="en" else '<li class="lang"><a href="/" hreflang="en" lang="en">EN</a></li>'
     ft, flinks = FOOT[lang]
     fnav = "".join(f'<a href="{u}">{n}</a>' for u,n in flinks)
-    social = '<nav aria-label="Social profiles" class="social">' + "".join(
+    social = f'<nav aria-label="{t["social"]}" class="social">' + "".join(
         f'<a href="{u}" rel="me noopener">{n}</a>' for u, n in zip(SAME_AS, SAME_AS_NAMES)) + '</nav>'
     if 'class="answer"' in body:
         for n in ld_nodes:
@@ -157,11 +165,11 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
         cta = f'''
   <section class="sec contact cta-band">
     <div class="wrap">
-      <h2>Have a site in mind? <em>Let’s talk.</em></h2>
+      <h2>{t["cta"]}</h2>
       <div class="contact-row">
-        <a class="btn solid" href="mailto:lekecermjani@gmail.com">Send an email</a>
-        <a class="btn ghost" href="tel:+38345665669">Call +383 45 665 669</a>
-        <a class="btn ghost" href="/#work">See my work</a>
+        <a class="btn solid" href="mailto:lekecermjani@gmail.com">{t["email"]}</a>
+        <a class="btn ghost" href="tel:+38345665669">{t["call"]} +383 45 665 669</a>
+        <a class="btn ghost" href="{t["work_url"]}">{t["work"]}</a>
       </div>
     </div>
   </section>'''
@@ -202,17 +210,17 @@ def page(*, path, title, desc, eyebrow, h1, lede, body, ld_nodes, crumbs, lang="
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{t["skip"]}</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="/" class="mono" aria-label="leke.dev, Leke Cermjani, home"><img class="logo-full" src="/images/logo-full.webp" alt="" width="330" height="256"></a>
+    <a href="{t["home"]}" class="mono" aria-label="{t["home_label"]}"><img class="logo-full" src="/images/logo-full.webp" alt="" width="330" height="256"></a>
     <nav aria-label="Main">
       <ul id="menu">
 {nav}
         {lang_link}
       </ul>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <button class="menu-btn" id="menuBtn" aria-label="{t["menu"]}" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
 

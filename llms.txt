@@ -43,6 +43,7 @@
 - [ACF Flexible Content Tutorial: Copy-Paste PHP Examples](https://leke.dev/blog/acf-flexible-content-guide/): Set up ACF flexible content step by step, with PHP you can copy: the have_rows() loop, a hero layout, nested repeaters, per-section CSS and common fixes.
 - [How to Hire a Web Developer in Kosovo (Checklist)](https://leke.dev/blog/how-to-hire-a-web-developer-in-kosovo/): A practical checklist for hiring a web developer in Kosovo: define scope, choose a platform, check portfolios, ask the right questions and agree on terms.
 - [WordPress Development Blog | Leke Cermjani](https://leke.dev/blog/): Practical guides on custom WordPress themes, ACF, WooCommerce, Core Web Vitals and hiring a web developer in Kosovo, written by developer Leke Cermjani.
+- [Sa kushton një faqe interneti në Kosovë? | Leke Cermjani](https://leke.dev/sq/sa-kushton-nje-faqe-interneti-ne-kosove/): Sa kushton krijimi i një faqeje interneti në Kosovë: faqe e thjeshtë nga rreth 200 €, WordPress nga rreth 500 €, dyqan online nga rreth 1.000 €.
 
 ## Contact
 - Email: lekecermjani@gmail.com

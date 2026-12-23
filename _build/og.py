@@ -109,6 +109,8 @@ IMAGES = {
  "services-woocommerce-development": ("Service", "WooCommerce <em>development</em>.",
     flow([("Shop", "Branded product listings"), ("Product", "Custom product templates"), ("Cart", "Clear totals &amp; upsells"), ("Checkout", "Simplified, on-brand steps"), ("Emails", "Styled order notifications")]), "Custom templates for every step"),
  "services-figma-to-wordpress": ("Service", "Figma &amp; Adobe XD to <em>WordPress</em>.", devices(), "Responsive, pixel-accurate, editable"),
+ "sq-sa-kushton-nje-faqe-interneti-ne-kosove": ("Udhëzues", "Sa kushton një faqe <em>interneti</em> në Kosovë?",
+    '<div class="metrics"><div><b>200 €</b><strong>Faqe e thjeshtë</strong><span>nga rreth</span></div><div><b>500 €</b><strong>Faqe WordPress</strong><span>nga rreth</span></div><div><b>1.000 €</b><strong>Dyqan online</strong><span>nga rreth</span></div></div>', "Çmime fillestare"),
  "services": ("Services", "WordPress development <em>services</em>.",
     grid(["Custom WordPress themes", "WooCommerce stores", "Figma &amp; Adobe XD to WordPress", "WordPress developer in Kosovo", "ACF flexible content &amp; blocks", "Speed &amp; technical SEO"]), "Leke Cermjani &middot; web developer"),
  "blog": ("Blog", "Notes on WordPress <em>development</em>.",

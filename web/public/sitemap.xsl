@@ -149,6 +149,7 @@
       <xsl:when test="$path = '/services/figma-to-wordpress/'">Figma to WordPress Development</xsl:when>
       <xsl:when test="$path = '/services/woocommerce-development/'">WooCommerce Development</xsl:when>
       <xsl:when test="$path = '/sq/'">Web Developer në Kosovë</xsl:when>
+      <xsl:when test="$path = '/sq/sa-kushton-nje-faqe-interneti-ne-kosove/'">Sa kushton një faqe interneti në Kosovë?</xsl:when>
       <xsl:when test="$path = '/wordpress-developer-kosovo/'">WordPress Developer in Kosovo</xsl:when>
       <xsl:otherwise><xsl:value-of select="$path"/></xsl:otherwise>
     </xsl:choose>
